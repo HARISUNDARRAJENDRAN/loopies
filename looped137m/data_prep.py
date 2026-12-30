@@ -109,6 +109,39 @@ void rolling_hashes_u64(const uint16_t* toks, size_t len, size_t n, uint64_t* ou
         out[i - n + 1] = h;
     }
 }
+void text_minhash_signature(const unsigned char* buf, size_t len,
+                            const uint64_t* keys, size_t n_perm,
+                            uint64_t* out){
+    for(size_t j=0;j<n_perm;j++) out[j] = UINT64_MAX;
+    uint64_t ring[5];
+    size_t wcount = 0;
+    size_t i = 0;
+    while(i < len){
+        while(i < len && (buf[i]==' ' || buf[i]=='\n' || buf[i]=='\r' || buf[i]=='\t' || buf[i]=='\v' || buf[i]=='\f')) i++;
+        if(i >= len) break;
+        uint64_t wh = 14695981039346656037ULL;
+        while(i < len && !(buf[i]==' ' || buf[i]=='\n' || buf[i]=='\r' || buf[i]=='\t' || buf[i]=='\v' || buf[i]=='\f')){
+            unsigned char c = buf[i++];
+            if(c >= 'A' && c <= 'Z') c = (unsigned char)(c + 32);
+            wh ^= (uint64_t)c;
+            wh *= 1099511628211ULL;
+        }
+        ring[wcount % 5] = wh;
+        wcount++;
+        if(wcount >= 5){
+            size_t base_idx = (wcount - 5) % 5;
+            uint64_t h = ring[base_idx];
+            for(int t=1;t<5;t++){
+                h = (h ^ ring[(base_idx + (size_t)t) % 5]) * 0x9E3779B97F4A7C15ULL;
+            }
+            h = splitmix64(h);
+            for(size_t j=0;j<n_perm;j++){
+                uint64_t v = splitmix64(h ^ keys[j]);
+                if(v < out[j]) out[j] = v;
+            }
+        }
+    }
+}
 """
 
 
@@ -142,6 +175,12 @@ def _try_load_c_lib():
         lib.rolling_hashes_u64.argtypes = [
             ctypes.POINTER(ctypes.c_uint16), ctypes.c_size_t,
             ctypes.c_size_t, ctypes.POINTER(ctypes.c_uint64),
+        ]
+        lib.text_minhash_signature.restype = None
+        lib.text_minhash_signature.argtypes = [
+            ctypes.c_char_p, ctypes.c_size_t,
+            ctypes.POINTER(ctypes.c_uint64), ctypes.c_size_t,
+            ctypes.POINTER(ctypes.c_uint64),
         ]
         return lib
     except Exception:
@@ -271,8 +310,14 @@ def normalize_text(text: str) -> str:
                 text = repaired
         except (UnicodeEncodeError, UnicodeDecodeError):
             pass
-    text = text.replace("\r\n", "\n").replace("\r", "\n")
-    return unicodedata.normalize("NFC", text)
+    if "\r" in text:
+        text = text.replace("\r\n", "\n").replace("\r", "\n")
+    if not text.isascii():
+        return unicodedata.normalize("NFC", text)
+    return text
+
+
+_NON_SYMBOL_RE = re.compile(r"[A-Za-z0-9\s]")
 
 
 def screen_document(text: str) -> Tuple[bool, str]:
@@ -283,21 +328,25 @@ def screen_document(text: str) -> Tuple[bool, str]:
     if len(s) < 50:
         return False, "too_short"
     words = s.split()
-    if len(words) >= 8 and len(set(words)) <= 2:
+    n_words = len(words)
+    if n_words >= 8 and len(set(words[:64])) <= 2:
         return False, "repeated_garbage"
-    lower = s.lower()
+    sample = s[:4096]
+    lower = sample.lower()
     marker_hits = sum(1 for m in _BOILERPLATE_MARKERS if m in lower)
-    if marker_hits >= 4 and len(words) < 400:
+    if marker_hits >= 4 and n_words < 400:
         return False, "boilerplate"
-    alnum = sum(ch.isalnum() for ch in s)
-    symbols = sum(1 for ch in s if not ch.isalnum() and not ch.isspace())
-    if len(s) >= 50 and symbols / max(len(s), 1) > 0.30:
+    non_sym = len(_NON_SYMBOL_RE.findall(sample))
+    symbols = len(sample) - non_sym
+    if len(sample) >= 50 and symbols / len(sample) > 0.30:
         return False, "high_symbol"
-    if len(words) >= 20:
-        stop_ratio = sum(1 for w in words if w.strip(".,;:!?()\"'").lower() in _EN_STOPWORDS) / len(words)
-        ascii_ratio = sum(1 for ch in s if ord(ch) < 128) / max(len(s), 1)
-        if stop_ratio < 0.02 and ascii_ratio < 0.85:
-            return False, "non_english"
+    if n_words >= 20:
+        w_sample = words[:200]
+        stop_hits = sum(1 for w in w_sample if w.strip(".,;:!?()\"'").lower() in _EN_STOPWORDS)
+        if stop_hits / len(w_sample) < 0.02 and not sample.isascii():
+            ascii_ratio = sum(1 for ch in sample if ord(ch) < 128) / max(len(sample), 1)
+            if ascii_ratio < 0.85:
+                return False, "non_english"
     return True, "ok"
 
 
@@ -900,12 +949,12 @@ def _stream_fineweb_texts(config: DataConfig, max_docs: Optional[int]):
 
 
 def _compute_band_hashes(sig: np.ndarray, bands: int, rows: int) -> np.ndarray:
-    """Hash each band of ``rows`` uint64 values into one uint64 bucket key."""
-    out = np.empty(bands, dtype=np.uint64)
-    for b in range(bands):
-        part = sig[b * rows: (b + 1) * rows]
-        out[b] = np.frombuffer(hashlib.blake2b(part.tobytes(), digest_size=8).digest(), dtype=np.uint64)[0]
-    return out
+    """Fast vectorized uint64 hash of each band of ``rows`` uint64 values."""
+    mat = sig.reshape(bands, rows)
+    h = mat[:, 0].copy()
+    for r in range(1, rows):
+        h = (h ^ mat[:, r]) * _GOLDEN64
+    return _splitmix64_np(h)
 
 
 class _StreamingShardWriter:
@@ -1006,10 +1055,49 @@ def prepare_corpus(
     lib = get_c_lib()
     approx_tokens = 0
     exact_dups = 0
+    t_start = __import__("time").perf_counter()
 
-    with open(raw_store_path, "wb") as raw_f:
+    def _fast_band_hash(b_utf8: bytes, text: str) -> np.ndarray:
+        if lib is not None and config.minhash_shingle_words == 5:
+            import ctypes
+
+            sig = np.empty(config.minhash_num_perm, dtype=np.uint64)
+            lib.text_minhash_signature(
+                b_utf8, ctypes.c_size_t(len(b_utf8)),
+                keys.ctypes.data_as(ctypes.POINTER(ctypes.c_uint64)), ctypes.c_size_t(config.minhash_num_perm),
+                sig.ctypes.data_as(ctypes.POINTER(ctypes.c_uint64)),
+            )
+            return _compute_band_hashes(sig, bands, rows)
+        words = word_hashes(text)
+        if len(words) < config.minhash_shingle_words:
+            sig = np.full(config.minhash_num_perm, np.uint64(np.iinfo(np.uint64).max), dtype=np.uint64)
+        else:
+            sh = shingle_hashes_from_words(words, config.minhash_shingle_words)
+            sig = np.empty(config.minhash_num_perm, dtype=np.uint64)
+            for j in range(config.minhash_num_perm):
+                sig[j] = _splitmix64_np(sh ^ keys[j]).min()
+        return _compute_band_hashes(sig, bands, rows)
+
+    from concurrent.futures import ThreadPoolExecutor
+
+    n_workers = min(16, max(1, (os.cpu_count() or 4)))
+    pending_batch: List[Tuple[bytes, str]] = []
+    docs_scanned = 0
+
+    def _flush_minhash_batch(pool: ThreadPoolExecutor) -> None:
+        if not pending_batch:
+            return
+        if n_workers > 1 and lib is not None:
+            res = list(pool.map(lambda item: _fast_band_hash(item[0], item[1]), pending_batch))
+        else:
+            res = [_fast_band_hash(b, t) for b, t in pending_batch]
+        band_rows.extend(res)
+        pending_batch.clear()
+
+    with open(raw_store_path, "wb") as raw_f, ThreadPoolExecutor(max_workers=n_workers) as pool:
         cur_off = 0
         for raw in _stream_fineweb_texts(config, max_docs):
+            docs_scanned += 1
             text = normalize_text(raw["text"])
             ok, reason = screen_document(text)
             if not ok:
@@ -1033,30 +1121,23 @@ def prepare_corpus(
             lengths.append(len(b_utf8))
             char_lens.append(len(text))
             cur_off += len(b_utf8)
-
-            # Compute compact 16-band uint64 keys immediately, discard text from RAM!
-            words = word_hashes(text)
-            if len(words) < config.minhash_shingle_words:
-                sig = np.full(config.minhash_num_perm, np.uint64(np.iinfo(np.uint64).max), dtype=np.uint64)
-            elif lib is not None and config.minhash_shingle_words == 5:
-                import ctypes
-
-                sig = np.empty(config.minhash_num_perm, dtype=np.uint64)
-                lib.minhash_signature(
-                    words.ctypes.data_as(ctypes.POINTER(ctypes.c_uint64)), ctypes.c_size_t(len(words)),
-                    keys.ctypes.data_as(ctypes.POINTER(ctypes.c_uint64)), ctypes.c_size_t(config.minhash_num_perm),
-                    sig.ctypes.data_as(ctypes.POINTER(ctypes.c_uint64)),
-                )
-            else:
-                sh = shingle_hashes_from_words(words, config.minhash_shingle_words)
-                sig = np.empty(config.minhash_num_perm, dtype=np.uint64)
-                for j in range(config.minhash_num_perm):
-                    sig[j] = _splitmix64_np(sh ^ keys[j]).min()
-            band_rows.append(_compute_band_hashes(sig, bands, rows))
+            pending_batch.append((b_utf8, text))
+            if len(pending_batch) >= 2048:
+                _flush_minhash_batch(pool)
 
             approx_tokens += max(1, len(b_utf8) // 4)
+            if docs_scanned % 50000 == 0:
+                dt = max(1e-6, __import__("time").perf_counter() - t_start)
+                print(
+                    f"[data_prep] Pass1 scanned={docs_scanned:,} unique={len(offsets):,} "
+                    f"approx_tok={approx_tokens/1e6:.1f}M rate={approx_tokens/dt/1e6:.2f}M tok/s ({dt:.1f}s)",
+                    flush=True,
+                )
             if approx_tokens >= approx_target:
                 break
+        _flush_minhash_batch(pool)
+    t_pass1 = __import__("time").perf_counter() - t_start
+    print(f"[data_prep] Pass1 done: {len(offsets):,} unique docs, {approx_tokens/1e6:.1f}M approx tok in {t_pass1:.1f}s", flush=True)
 
     seen_exact.clear()
     save_json(

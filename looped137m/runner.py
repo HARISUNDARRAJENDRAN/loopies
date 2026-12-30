@@ -225,3 +225,89 @@ def upload_artifacts_to_hf(
             path_or_fileobj=str(p), path_in_repo=path_in_repo, repo_id=hf_repo_id, repo_type="model"
         )
     return str(res)
+
+
+_BG_JOBS: Dict[str, Any] = {}
+
+
+def start_background_job(
+    name: str,
+    fn,
+    runs_dir: str = "/tmp/looped137m_runs",
+) -> Dict[str, Any]:
+    """Run a long stage in a daemon thread so marimo pair execute calls return immediately.
+
+    Writes live status to ``<runs_dir>/jobs/<name>_status.json`` and log lines
+    to ``<runs_dir>/jobs/<name>.log``.
+    """
+    import threading
+    import traceback
+
+    jobs_dir = Path(runs_dir) / "jobs"
+    jobs_dir.mkdir(parents=True, exist_ok=True)
+    log_path = jobs_dir / f"{name}.log"
+    status_path = jobs_dir / f"{name}_status.json"
+
+    prev = _BG_JOBS.get(name)
+    if prev is not None and prev["thread"].is_alive():
+        return {"started": False, "reason": "already_running", "status_path": str(status_path), "log_path": str(log_path)}
+
+    def log(msg: str) -> None:
+        line = f"[{time.strftime('%Y-%m-%d %H:%M:%S')}] {msg}"
+        try:
+            with open(log_path, "a", encoding="utf-8") as f:
+                f.write(line + "\n")
+                f.flush()
+        except Exception:
+            pass
+
+    state = {
+        "name": name,
+        "state": "running",
+        "started_at": time.time(),
+        "finished_at": None,
+        "result": None,
+        "error": None,
+        "log_path": str(log_path),
+    }
+    save_json(status_path, state)
+
+    def _worker():
+        log(f"=== START JOB: {name} ===")
+        try:
+            res = fn(log)
+            state["state"] = "completed"
+            state["finished_at"] = time.time()
+            state["elapsed_s"] = state["finished_at"] - state["started_at"]
+            state["result"] = res
+            log(f"=== COMPLETED JOB: {name} in {state['elapsed_s']:.1f}s ===")
+        except Exception as exc:
+            state["state"] = "failed"
+            state["finished_at"] = time.time()
+            state["elapsed_s"] = state["finished_at"] - state["started_at"]
+            state["error"] = repr(exc)
+            log(f"=== FAILED JOB: {name}: {exc!r} ===\n{traceback.format_exc()}")
+        finally:
+            save_json(status_path, state)
+
+    t = threading.Thread(target=_worker, name=f"bg-{name}", daemon=True)
+    _BG_JOBS[name] = {"thread": t, "status_path": status_path, "log_path": log_path}
+    t.start()
+    return {"started": True, "name": name, "status_path": str(status_path), "log_path": str(log_path)}
+
+
+def check_background_job(name: str, runs_dir: str = "/tmp/looped137m_runs", tail: int = 30) -> Dict[str, Any]:
+    """Read live status and tail logs of a background job in <10ms."""
+    jobs_dir = Path(runs_dir) / "jobs"
+    status_path = jobs_dir / f"{name}_status.json"
+    log_path = jobs_dir / f"{name}.log"
+    st = {}
+    if status_path.exists():
+        st = json.loads(status_path.read_text(encoding="utf-8"))
+    lines = []
+    if log_path.exists():
+        lines = log_path.read_text(encoding="utf-8").splitlines()[-tail:]
+    info = _BG_JOBS.get(name)
+    st["thread_alive"] = bool(info is not None and info["thread"].is_alive())
+    st["log_tail"] = lines
+    return st
