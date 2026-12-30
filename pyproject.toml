@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "looped137m"
+version = "0.1.0"
+description = "137M-parameter recurrent-depth (looped) transformer pretraining and evaluation suite"
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.5.0",
+    "numpy>=1.26.0",
+    "transformers>=4.45.0",
+    "tokenizers>=0.20.0",
+    "huggingface_hub>=0.25.0",
+    "pyarrow>=17.0.0",
+    "plotly>=5.22.0",
+    "marimo>=0.10.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["looped137m*"]
