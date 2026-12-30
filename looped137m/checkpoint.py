@@ -135,12 +135,17 @@ class CheckpointManager:
         hf_repo_id: Optional[str],
         upload_to_hf: bool = True,
         keep_local: int = 2,
+        hf_rolling_tag: Optional[str] = "latest",
+        hf_squash_every: int = 3,
     ):
         self.output_dir = Path(output_dir)
         self.run_name = run_name
         self.hf_repo_id = hf_repo_id
         self.upload_to_hf = bool(upload_to_hf and hf_repo_id)
         self.keep_local = int(keep_local)
+        self.hf_rolling_tag = hf_rolling_tag
+        self.hf_squash_every = int(hf_squash_every)
+        self._upload_count = 0
         self.run_dir = self.output_dir / run_name
         self.ckpt_root = self.run_dir / "checkpoints"
         self.ckpt_root.mkdir(parents=True, exist_ok=True)
@@ -202,13 +207,29 @@ class CheckpointManager:
 
                 api = HfApi()
                 api.create_repo(repo_id=self.hf_repo_id, private=True, exist_ok=True)
-                remote_prefix = f"checkpoints/{self.run_name}/{tag}"
+                remote_tag = (
+                    self.hf_rolling_tag
+                    if (self.hf_rolling_tag and tag.startswith("step-"))
+                    else tag
+                )
+                remote_prefix = f"checkpoints/{self.run_name}/{remote_tag}"
                 api.upload_folder(
                     folder_path=str(stage_dir),
                     repo_id=self.hf_repo_id,
                     path_in_repo=remote_prefix,
                     repo_type="model",
+                    delete_patterns=["*"],
                 )
+                self._upload_count += 1
+                if self.hf_squash_every > 0 and self._upload_count % self.hf_squash_every == 0:
+                    try:
+                        api.super_squash_history(
+                            repo_id=self.hf_repo_id,
+                            repo_type="model",
+                            commit_message=f"Squash history after {self.run_name}/{remote_tag} (step {step})",
+                        )
+                    except Exception:
+                        pass
                 self._set_status(state="uploaded", last_tag=tag, last_uploaded_step=step, last_error=None)
                 # Verify critical remote files exist before marking verified.
                 verified = True
