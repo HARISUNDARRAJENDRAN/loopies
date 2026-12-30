@@ -1,12 +1,12 @@
 {
   "state": "verified",
-  "last_uploaded_step": 8000,
-  "last_best_step": 7000,
+  "last_uploaded_step": 10000,
+  "last_best_step": 10000,
   "last_final_step": -1,
-  "last_artifact": "hsundar080506-sri-ramachandra-institute-of-higher-educa/looped-137m-pretrain/looped_137m_3b-ckpt:v7",
-  "last_best_artifact": "hsundar080506-sri-ramachandra-institute-of-higher-educa/looped-137m-pretrain/looped_137m_3b-best:v5",
-  "last_size_bytes": 1642511987,
+  "last_artifact": "hsundar080506-sri-ramachandra-institute-of-higher-educa/looped-137m-pretrain/looped_137m_3b-ckpt:v9",
+  "last_best_artifact": "hsundar080506-sri-ramachandra-institute-of-higher-educa/looped-137m-pretrain/looped_137m_3b-best:v8",
+  "last_size_bytes": 1642511925,
   "failed_uploads": 0,
   "last_error": null,
-  "updated_at": 1798658835.1587918
+  "updated_at": 1798660190.9127254
 }
