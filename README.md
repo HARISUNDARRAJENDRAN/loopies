@@ -36,16 +36,27 @@ Implementation, optimization, audited data pipeline, and pretraining metrics for
 | `screen_lr6e4_reinj0` | `6e-4` | No | 5.3237 | 5.2972 | 5.2961 | 5.3026 | 5.3049 |
 | `screen_lr3e4_reinj0` | `3e-4` | No | 5.4270 | 5.4041 | 5.4031 | 5.4085 | 5.4107 |
 
-### 3. 250M-Token Pilot (`pilot_looped_250m` Complete; `pilot_plain_445m` Running)
-- **`pilot_looped_250m`** (`3,815` updates, `250.0M` tokens, checkpoints synced to private HF repo):
-  - Step `3,500` (`229.4M` tokens) held-out validation across depths on identical `2.09M`-token subset:
-    - **`T=1`**: NLL `3.6897` (PPL `40.03`)
-    - **`T=2`**: NLL `3.6389` (PPL `38.05`, `-0.0508` nats)
-    - **`T=3`**: NLL **`3.6312`** (PPL **`37.76`**, `-0.0585` nats)
-    - **`T=4`**: NLL `3.6334` (PPL `37.84`, `-0.0563` nats)
-- **`pilot_plain_445m`** (`looped=False`, FLOP-matched control): actively running (`step 1,259 / 6,790` @ `164.7k tok/s`).
+### 3. Completed 250M vs 445M Pilots (Full 4.99M Val + 301k WikiText-103 Targets)
+Evaluated from frozen checkpoints on the **entire** held-out validation split (`4,990,619` targets) and WikiText-103 transfer split (`301,654` targets):
+
+| Model & Budget | Updates | Tokens | Train FLOPs | Eval Depth | Full Val NLL (PPL) | WikiText-103 NLL (PPL) |
+|---|---:|---:|---:|---:|---:|---:|
+| **`pilot_looped_250m`** | 3,815 | 250.0M | 3.822×10¹⁷ | `T=1` | 3.6007 (36.63) | 4.3868 (80.38) |
+| **`pilot_looped_250m`** | 3,815 | 250.0M | 3.822×10¹⁷ | `T=2` | 3.5530 (34.92) | 4.3315 (76.06) |
+| **`pilot_looped_250m` (Best)** | 3,815 | 250.0M | 3.822×10¹⁷ | **`T=3`** | **3.5457 (34.66)** | **4.3225 (75.38)** |
+| **`pilot_looped_250m`** | 3,815 | 250.0M | 3.822×10¹⁷ | `T=4` | 3.5479 (34.74) | 4.3249 (75.56) |
+| **`pilot_looped_250m`** | 3,815 | 250.0M | 3.822×10¹⁷ | `T=6` / `T=8` | 3.5609 / 3.5757 | 4.3388 / 4.3559 |
+| `pilot_plain_445m` (token-matched) | 3,814 | 250.0M | 2.135×10¹⁷ | `T=1` | 3.7007 (40.48) | 4.5474 (94.39) |
+| `pilot_plain_445m` (FLOP-matched) | 6,790 | 445.0M | 3.801×10¹⁷ | `T=1` | **3.4153 (30.43)** | **4.1649 (64.38)** |
+
+- **Token-matched**: Looped `T=3` outperforms Plain 14L by **-0.155 nats** (`-14.4%` Val PPL, `-20.1%` WikiText-103 PPL).
+- **FLOP-matched**: Plain 14L (`445M` tokens) leads by `-0.130 nats` per training FLOP at 250M-token pilot scale.
+
+### 4. Full 3B-Token Pretraining (`looped_137m_3b` — Running Live!)
+- **Target**: `45,777` updates × `64` seqs × `1,024` tokens = **`3,000,041,472` positions** (~22 tokens/parameter)
+- **Frozen Recipe**: `lr_peak=6e-4`, `use_reinjection=True`, `varlen` compiled BF16 (`mb=64`, `ce_chunk=4096`, `~105–120k tok/s`, **~7.9h total**), rolling verified HF checkpoints (`latest` + `best` + `final`), live W&B telemetry.
 
 ## Live Monitoring & Interactive Dashboard
-- Open `docs/index.html` locally (or via GitHub Pages) to inspect all interactive training/validation/screening charts.
+- **Public Live Dashboard (GitHub Pages)**: https://harisundarrajendran.github.io/loopies/
 - Inside MoLab, open [notebooks/looped_137m_molab.py](notebooks/looped_137m_molab.py) for the native 6-tab Marimo dashboard.
 - Optional **Weights & Biases** logging is built directly into `looped137m/trainer.py` (enabled automatically whenever `WANDB_API_KEY` is set in `.env`).

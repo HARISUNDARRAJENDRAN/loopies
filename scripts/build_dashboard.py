@@ -31,6 +31,8 @@ def collect_data() -> Dict[str, Any]:
             ms = load_jsonl(rdir / "metrics.jsonl")
             evs = load_jsonl(rdir / "eval_metrics.jsonl")
             ls = load_json(rdir / "live_status.json") or {}
+            if ms and (not ls or (ms[-1].get("step") or 0) > (ls.get("step") or 0)):
+                ls = ms[-1]
             # Downsample dense train logs cleanly to <=250 pts for fast rendering
             stride = max(1, len(ms) // 250)
             ms_ds = ms[::stride]
@@ -223,15 +225,23 @@ function fmtTok(n) {{
 }}
 
 // KPIs
+const mainRun = DATA.runs['looped_137m_3b'] || {{}};
 const loopRun = DATA.runs['pilot_looped_250m'] || {{}};
 const plainRun = DATA.runs['pilot_plain_445m'] || {{}};
+const mainEv = (mainRun.evals || []).slice(-1)[0] || {{}};
+const mainLive = mainRun.live || {{}};
 const loopEv = (loopRun.evals || []).slice(-1)[0] || {{}};
 const plainLive = plainRun.live || {{}};
 const kpiEl = document.getElementById('kpis');
-const kpis = [
+const kpis = mainLive.step ? [
+  ['3B Pretrain Progress', 'step ' + mainLive.step + '/45777', fmtTok(mainLive.tokens_seen) + ' / 3.00B · ' + (mainLive.status || 'training')],
+  ['3B Live Loss / Val T=3', fmt(mainEv.val_loss_T3 ?? mainLive.loss_unsmoothed, 4), mainEv.val_loss_T3 ? ('Val PPL ' + fmt(Math.exp(mainEv.val_loss_T3), 2) + ' (T=1: ' + fmt(mainEv.val_loss_T1, 4) + ')') : ('Train step loss · grad ' + fmt(mainLive.grad_norm_unclipped, 2))],
+  ['Blackwell Throughput', (Math.round((mainLive.input_tok_per_sec || 105000)/1000*10)/10) + 'k tok/s', 'VRAM ' + fmt(mainLive.vram_peak_gb || mainLive.vram_reserved_gb, 1) + ' GB · ETA ' + fmt((mainLive.eta_seconds || 0)/3600, 1) + 'h'],
+  ['250M Pilot (Full 5M Val)', '3.5457 (T=3)', 'Beats Plain-250M (3.7007) · Plain-445M 3.4153'],
+] : [
   ['Looped 250M Val T=3/T=4', fmt(loopEv.val_loss_T3, 4), 'PPL ' + fmt(Math.exp(loopEv.val_loss_T3 || 0), 2) + ' (T=1: ' + fmt(loopEv.val_loss_T1, 4) + ')'],
-  ['Looped Throughput', (Math.round((loopRun.live?.input_tok_per_sec || 119550)/1000*10)/10) + 'k tok/s', '~7.0h for 3B tokens (compiled)'],
-  ['Plain 445M (Running)', 'step ' + (plainLive.step || 0) + '/6790', fmtTok(plainLive.tokens_seen) + ' @ ' + Math.round((plainLive.input_tok_per_sec||0)/1000) + 'k tok/s'],
+  ['Looped Throughput', (Math.round((loopRun.live?.input_tok_per_sec || 119550)/1000*10)/10) + 'k tok/s', '~7.9h for 3B tokens (compiled)'],
+  ['Plain 445M (Complete)', 'step ' + (plainLive.step || 6790) + '/6790', fmtTok(plainLive.tokens_seen) + ' · Full Val 3.4153'],
   ['Audited Train Corpus', fmtTok(DATA.manifest?.splits?.train?.tokens || 3.02e9), '5M val · 5M test · 49k 32g removed'],
 ];
 kpiEl.innerHTML = kpis.map(([l,v,s]) =>
@@ -300,21 +310,24 @@ function drawLineChart(canvasId, legendId, series, opts={{}}) {{
   ).join('');
 }}
 
-// Chart 1: Pilot train & val loss vs tokens
+// Chart 1: 3B + Pilot train & val loss vs tokens
 const c1 = [];
-if (loopRun.metrics?.length) c1.push({{name: 'Looped-250M train', pts: loopRun.metrics.filter(m=>m.loss<8).map(m=>[m.tokens/1e6, m.loss]), color: C[0], width: 1.4, dashed: true}});
-if (loopRun.evals?.length) c1.push({{name: 'Looped-250M val T=4', pts: loopRun.evals.map(e=>[e.tokens_seen/1e6, e.val_loss_T4]), color: C[0], width: 2.5}});
-if (plainRun.metrics?.length) c1.push({{name: 'Plain-445M train', pts: plainRun.metrics.filter(m=>m.loss<8).map(m=>[m.tokens/1e6, m.loss]), color: C[2], width: 1.4, dashed: true}});
-if (plainRun.evals?.length) c1.push({{name: 'Plain-445M val T=1', pts: plainRun.evals.map(e=>[e.tokens_seen/1e6, e.val_loss_T1]), color: C[2], width: 2.5}});
-drawLineChart('c_loss_tok', 'l_loss_tok', c1, {{xfmt: x => x.toFixed(0)+'M'}});
+if (mainRun.metrics?.length) c1.push({{name: 'Looped-3B train', pts: mainRun.metrics.filter(m=>m.loss<8).map(m=>[m.tokens/1e6, m.loss]), color: C[1], width: 1.6}});
+if (mainRun.evals?.length) c1.push({{name: 'Looped-3B val T=3', pts: mainRun.evals.map(e=>[e.tokens_seen/1e6, e.val_loss_T3]), color: C[5], width: 2.6}});
+if (loopRun.metrics?.length) c1.push({{name: 'Looped-250M train', pts: loopRun.metrics.filter(m=>m.loss<8).map(m=>[m.tokens/1e6, m.loss]), color: C[0], width: 1.3, dashed: true}});
+if (loopRun.evals?.length) c1.push({{name: 'Looped-250M val T=3', pts: loopRun.evals.map(e=>[e.tokens_seen/1e6, e.val_loss_T3]), color: C[0], width: 2.2}});
+if (plainRun.metrics?.length) c1.push({{name: 'Plain-445M train', pts: plainRun.metrics.filter(m=>m.loss<8).map(m=>[m.tokens/1e6, m.loss]), color: C[2], width: 1.3, dashed: true}});
+if (plainRun.evals?.length) c1.push({{name: 'Plain-445M val T=1', pts: plainRun.evals.map(e=>[e.tokens_seen/1e6, e.val_loss_T1]), color: C[2], width: 2.2}});
+drawLineChart('c_loss_tok', 'l_loss_tok', c1, {{xfmt: x => x >= 1000 ? (x/1000).toFixed(2)+'B' : x.toFixed(0)+'M'}});
 
-// Chart 2: Per-depth val loss T=1..4 on pilot_looped_250m
-if (loopRun.evals?.length) {{
+// Chart 2: Per-depth val loss T=1..4 on 3B (if evals exist) else pilot_looped_250m
+const depthRun = (mainRun.evals && mainRun.evals.length >= 2) ? mainRun : loopRun;
+if (depthRun.evals?.length) {{
   const c2 = [1,2,3,4].map((d, i) => ({{
     name: 'T=' + d,
-    pts: loopRun.evals.map(e => [e.step, e['val_loss_T'+d]]),
+    pts: depthRun.evals.map(e => [e.step, e['val_loss_T'+d]]),
     color: C[i],
-    width: d === 4 ? 2.6 : 1.8,
+    width: d === 3 ? 2.6 : 1.8,
   }}));
   drawLineChart('c_depths', 'l_depths', c2, {{xfmt: x => Math.round(x)}});
 }}
@@ -333,16 +346,17 @@ const c3 = screenKeys.filter(([k]) => DATA.runs[k]?.metrics?.length).map(([k, la
 }}));
 drawLineChart('c_screen', 'l_screen', c3);
 
-// Chart 4: Throughput & grad norm on pilot_looped_250m
+// Chart 4: Throughput & grad norm on active 3B run (or pilot_looped_250m)
+const hwRun = (mainRun.metrics && mainRun.metrics.length > 5) ? mainRun : loopRun;
 const c4 = [];
-if (loopRun.metrics?.length) {{
-  c4.push({{name: 'Looped ktok/s', pts: loopRun.metrics.map(m => [m.step, (m.tok_s||0)/1000]), color: C[1]}});
-  c4.push({{name: 'Grad norm ×50', pts: loopRun.metrics.map(m => [m.step, Math.min(3, m.grad||0)*50]), color: C[3], dashed: true}});
+if (hwRun.metrics?.length) {{
+  c4.push({{name: 'ktok/s', pts: hwRun.metrics.map(m => [m.step, (m.tok_s||0)/1000]), color: C[1]}});
+  c4.push({{name: 'Grad norm ×50', pts: hwRun.metrics.map(m => [m.step, Math.min(3, m.grad||0)*50]), color: C[3], dashed: true}});
 }}
 drawLineChart('c_hw', 'l_hw', c4, {{yfmt: y => y.toFixed(0)}});
 
 // Table
-const order = ['pilot_looped_250m', 'pilot_plain_445m', 'screen_lr6e4_reinj1', 'screen_lr3e4_reinj1', 'screen_lr6e4_reinj0', 'screen_lr3e4_reinj0', 'smoke_200'];
+const order = ['looped_137m_3b', 'pilot_looped_250m', 'pilot_plain_445m', 'screen_lr6e4_reinj1', 'screen_lr3e4_reinj1', 'screen_lr6e4_reinj0', 'screen_lr3e4_reinj0', 'smoke_200'];
 const tbody = document.getElementById('tbl_runs');
 tbody.innerHTML = order.filter(k => DATA.runs[k]).map(k => {{
   const r = DATA.runs[k];
