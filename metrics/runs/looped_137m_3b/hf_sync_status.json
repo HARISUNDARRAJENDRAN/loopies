@@ -1,11 +1,11 @@
 {
-  "failed_uploads": 26,
+  "failed_uploads": 32,
   "hf_repo_id": "Harisundar/looped-137m-pretrain",
-  "last_error": "BadRequestError('(Request ID: Root=1-6b3567b5-0a7100714c71df445555df8d;ee85b707-71f7-4ab4-b3b9-48240e7e3242)\\n\\nBad request for commit endpoint:\\nPrivate storage limit reached for user Harisundar, please upgrade your plan to increase your private storage limit')",
-  "last_tag": "step-13000",
+  "last_error": "BadRequestError('(Request ID: Root=1-6b356f4d-4cf48fe8149b152c52c68b81;a75d13d2-9e44-4776-8485-7cd8bed4f111)\\n\\nBad request for commit endpoint:\\nPrivate storage limit reached for user Harisundar, please upgrade your plan to increase your private storage limit')",
+  "last_tag": "step-16000",
   "last_uploaded_step": null,
   "pending_uploads": 0,
   "run_name": "looped_137m_3b",
   "state": "failed",
-  "updated_at": 1798662069.849007
+  "updated_at": 1798664013.7767572
 }
