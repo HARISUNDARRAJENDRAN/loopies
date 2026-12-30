@@ -36,9 +36,10 @@ def sync_code() -> None:
     # Upload looped137m package and notebooks
     allow = [
         "pyproject.toml",
+        "looped137m/*.py",
         "looped137m/**/*.py",
-        "notebooks/**/*.py",
-        "scripts/**/*.py",
+        "notebooks/*.py",
+        "scripts/*.py",
     ]
     ignore = ["**/__pycache__/**", "**/*.pyc", ".git/**", "*.docx"]
     info = api.upload_folder(

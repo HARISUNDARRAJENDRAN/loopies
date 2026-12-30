@@ -10,9 +10,33 @@ def _imports():
     import json
     import math
     import os
+    import subprocess
+    import sys
     import threading
     import time
+    import traceback
     from pathlib import Path
+
+    # Bootstrap looped137m package from private HF repo if not already on disk
+    _CODE_ROOT = Path(os.environ.get("LOOPED_CODE_DIR", "/tmp/looped137m_code"))
+    if not (_CODE_ROOT / "looped137m" / "model.py").exists():
+        try:
+            from huggingface_hub import snapshot_download
+
+            _repo = os.environ.get("LOOPED_HF_REPO", "Harisundar/looped-137m-pretrain")
+            _dl = snapshot_download(
+                repo_id=_repo,
+                repo_type="model",
+                allow_patterns=["code/**"],
+                local_dir=str(_CODE_ROOT.parent / "_hf_code_dl"),
+            )
+            _src = Path(_dl) / "code"
+            if (_src / "looped137m").exists():
+                _CODE_ROOT = _src
+        except Exception as _exc:
+            print(f"[bootstrap] HF code sync skipped/failed: {_exc!r}")
+    if str(_CODE_ROOT) not in sys.path and (_CODE_ROOT / "looped137m").exists():
+        sys.path.insert(0, str(_CODE_ROOT))
 
     try:
         import plotly.graph_objects as go
@@ -24,7 +48,22 @@ def _imports():
         torch = None
 
     BASE_RUNS_DIR = Path(os.environ.get("LOOPED_RUNS_DIR", "/tmp/looped137m_runs"))
-    STATE = {"run_dir": None, "trainer": None, "thread": None, "train_error": None, "starter": None}
+    BASE_DATA_DIR = Path(os.environ.get("LOOPED_DATA_DIR", "/tmp/looped137m_data"))
+    BASE_RUNS_DIR.mkdir(parents=True, exist_ok=True)
+    BASE_DATA_DIR.mkdir(parents=True, exist_ok=True)
+
+    STATE = {
+        "run_dir": None,
+        "active_run_dir": None,
+        "trainer": None,
+        "thread": None,
+        "train_error": None,
+        "starter": None,
+        "stage_thread": None,
+        "stage_name": "idle",
+        "stage_status": "ready",
+        "stage_log_path": str(BASE_RUNS_DIR / "pipeline_stage.log"),
+    }
 
     def load_json(path):
         try:
@@ -87,13 +126,111 @@ def _imports():
         return fig
 
     return (
-        mo, json, math, os, threading, time, Path, go, torch, BASE_RUNS_DIR, STATE,
+        mo, json, math, os, subprocess, sys, threading, time, traceback, Path,
+        go, torch, BASE_RUNS_DIR, BASE_DATA_DIR, STATE,
         load_json, load_jsonl, tail_lines, list_run_names, fmt_num, make_line_fig,
     )
 
 
 @app.cell
-def _controls(mo, STATE, Path, BASE_RUNS_DIR, list_run_names):
+def _pipeline_actions(STATE, BASE_RUNS_DIR, BASE_DATA_DIR, Path, json, os, sys, threading, time, traceback):
+    def _stage_log(msg):
+        line = f"[{time.strftime('%H:%M:%S')}] {msg}"
+        print(line, flush=True)
+        try:
+            with open(STATE["stage_log_path"], "a", encoding="utf-8") as f:
+                f.write(line + "\n")
+        except Exception:
+            pass
+
+    def launch_stage(name, fn):
+        t = STATE.get("stage_thread")
+        if t is not None and t.is_alive():
+            _stage_log(f"Stage '{STATE['stage_name']}' is already running; ignoring '{name}'.")
+            return
+        STATE["stage_name"] = name
+        STATE["stage_status"] = "running"
+
+        def _worker():
+            _stage_log(f"=== START STAGE: {name} ===")
+            try:
+                res = fn(_stage_log)
+                STATE["stage_status"] = "completed"
+                _stage_log(f"=== DONE STAGE: {name} -> {str(res)[:400]} ===")
+            except Exception as exc:
+                STATE["stage_status"] = f"failed: {exc!r}"
+                _stage_log(f"=== FAILED STAGE: {name}: {exc!r} ===\n{traceback.format_exc()}")
+
+        th = threading.Thread(target=_worker, name=f"stage-{name}", daemon=True)
+        STATE["stage_thread"] = th
+        th.start()
+
+    def stage_probe_and_tests(log):
+        from looped137m.runner import probe_environment, upload_artifacts_to_hf
+        from looped137m.config import save_json
+        from looped137m.tests import test_integrity
+
+        env = probe_environment()
+        save_json(BASE_RUNS_DIR / "env_probe.json", env)
+        log(f"Environment: {json.dumps({k: v for k, v in env.items() if k not in ('disk', 'ram')})}")
+        passed, failed = 0, []
+        for fn in test_integrity.ALL_TESTS:
+            try:
+                fn()
+                passed += 1
+                log(f"PASS {fn.__name__}")
+            except Exception as exc:
+                failed.append((fn.__name__, repr(exc)))
+                log(f"FAIL {fn.__name__}: {exc!r}")
+        report = {"env": env, "passed": passed, "total": len(test_integrity.ALL_TESTS), "failed": failed}
+        save_json(BASE_RUNS_DIR / "integrity_report.json", report)
+        try:
+            upload_artifacts_to_hf(BASE_RUNS_DIR / "integrity_report.json", "logs/integrity_report.json")
+        except Exception as exc:
+            log(f"HF upload skipped: {exc!r}")
+        return f"{passed}/{len(test_integrity.ALL_TESTS)} passed"
+
+    def stage_data_prep(max_tokens):
+        def _fn(log):
+            from looped137m.config import DataConfig
+            from looped137m.data_prep import prepare_corpus
+            from looped137m.runner import upload_artifacts_to_hf
+
+            cfg = DataConfig(data_dir=str(BASE_DATA_DIR))
+            t0 = time.perf_counter()
+            manifest = prepare_corpus(cfg, max_tokens=max_tokens, output_dir=str(BASE_DATA_DIR))
+            elapsed = time.perf_counter() - t0
+            log(f"Corpus prepared in {elapsed:.1f}s: splits={manifest.get('splits')}, contamination={manifest.get('contamination')}")
+            try:
+                upload_artifacts_to_hf(BASE_DATA_DIR / "manifest.json", "data_audit/manifest.json")
+                upload_artifacts_to_hf(BASE_DATA_DIR / "tokenizer_manifest.json", "data_audit/tokenizer_manifest.json")
+                upload_artifacts_to_hf(BASE_DATA_DIR / "audit_samples.json", "data_audit/audit_samples.json")
+                upload_artifacts_to_hf(BASE_DATA_DIR / "val", "data_audit/val")
+                upload_artifacts_to_hf(BASE_DATA_DIR / "test", "data_audit/test")
+            except Exception as exc:
+                log(f"HF audit upload warning: {exc!r}")
+            return manifest.get("splits")
+        return _fn
+
+    def stage_benchmarks(log):
+        from looped137m.runner import run_stage_benchmarks, upload_artifacts_to_hf
+
+        out_path = str(BASE_RUNS_DIR / "benchmark_results.json")
+        ranked = run_stage_benchmarks(str(BASE_DATA_DIR), output_path=out_path)
+        if ranked:
+            top = ranked[0]
+            log(f"Top config: {top['config']} -> {top['median_input_tok_per_sec']:.0f} tok/s, MFU={top['mfu_pct']:.1f}%, VRAM={top['peak_vram_gb_t4']:.2f} GB, 3B ETA={top['eta_3b_hours']:.2f}h")
+        try:
+            upload_artifacts_to_hf(out_path, "logs/benchmark_results.json")
+        except Exception as exc:
+            log(f"HF benchmark upload warning: {exc!r}")
+        return ranked[0] if ranked else {}
+
+    return (launch_stage, stage_probe_and_tests, stage_data_prep, stage_benchmarks)
+
+
+@app.cell
+def _controls(mo, STATE, Path, BASE_RUNS_DIR, list_run_names, launch_stage, stage_probe_and_tests, stage_data_prep, stage_benchmarks):
     refresh = mo.ui.refresh(options=["2s", "5s", "10s", "30s"], default_interval="5s")
     _run_names = list_run_names(BASE_RUNS_DIR)
     run_dropdown = mo.ui.dropdown(
@@ -130,7 +267,12 @@ def _controls(mo, STATE, Path, BASE_RUNS_DIR, list_run_names):
         if starter is not None:
             starter()
 
-    start_button = mo.ui.button(label="Start / Resume Training", on_change=_start)
+    btn_probe = mo.ui.button(label="0. Probe & Integrity Tests", on_change=lambda _v: launch_stage("probe_and_tests", stage_probe_and_tests))
+    btn_data_pilot = mo.ui.button(label="1a. Prep 300M Pilot Data", on_change=lambda _v: launch_stage("data_300m", stage_data_prep(300_000_000)))
+    btn_data_full = mo.ui.button(label="1b. Prep 3.1B Full Data", on_change=lambda _v: launch_stage("data_3b", stage_data_prep(3_100_000_000)))
+    btn_bench = mo.ui.button(label="2. Run GPU Benchmarks", on_change=lambda _v: launch_stage("benchmarks", stage_benchmarks))
+
+    start_button = mo.ui.button(label="Start / Resume 3B Training", on_change=_start)
     stop_button = mo.ui.button(label="Stop (graceful)", on_change=lambda _v: _flag("STOP"))
     ckpt_button = mo.ui.button(label="Checkpoint Now", on_change=lambda _v: _flag("CHECKPOINT_NOW"))
     pause_button = mo.ui.button(label="Pause / Resume", on_change=_toggle_pause)
@@ -138,6 +280,7 @@ def _controls(mo, STATE, Path, BASE_RUNS_DIR, list_run_names):
         [
             mo.md("## Looped-137M — Live Training Dashboard (MoLab-native Marimo)"),
             mo.hstack([run_dropdown, refresh]),
+            mo.hstack([btn_probe, btn_data_pilot, btn_data_full, btn_bench]),
             mo.hstack([start_button, pause_button, ckpt_button, stop_button]),
         ]
     )
@@ -156,8 +299,6 @@ def _training_setup(STATE, threading, time, os):
         train_cfg = TrainConfig()
         data_cfg = DataConfig()
         data_dir = os.environ.get("LOOPED_DATA_DIR", data_cfg.data_dir)
-        if train_cfg.compile_model:
-            pass  # compiled below via compile_modules when available
         model = LoopedDecoderLM(model_cfg)
         if hasattr(model, "compile_modules") and train_cfg.compile_model:
             try:
@@ -174,7 +315,6 @@ def _training_setup(STATE, threading, time, os):
         )
         trainer = Trainer(model, model_cfg, train_cfg, train_loader, val_loader)
         STATE["active_run_dir"] = str(trainer.run_dir)
-        # Resume from the numerically newest local step checkpoint (or HF tag if env specifies).
         ckpt_root = trainer.run_dir / "checkpoints"
         step_candidates = []
         if ckpt_root.exists():
@@ -187,7 +327,6 @@ def _training_setup(STATE, threading, time, os):
         step_candidates.sort(key=lambda x: x[0])
         resume_target = step_candidates[-1][1] if step_candidates else os.environ.get("LOOPED_RESUME_HF_TAG")
         if resume_target:
-            # Never silently start from step 0 if resume fails!
             trainer.resume_from_checkpoint(resume_target)
         return trainer
 
@@ -222,12 +361,15 @@ def _data(refresh, run_dropdown, BASE_RUNS_DIR, STATE, Path, load_json, load_jso
     if run_name and not str(run_name).startswith("("):
         candidate = Path(BASE_RUNS_DIR) / str(run_name)
         run_dir = candidate if candidate.exists() else None
+    elif STATE.get("active_run_dir") and Path(STATE["active_run_dir"]).exists():
+        run_dir = Path(STATE["active_run_dir"])
+        run_name = run_dir.name
     STATE["run_dir"] = str(run_dir) if run_dir else None
     metrics = load_jsonl(run_dir / "metrics.jsonl") if run_dir else []
     eval_rows = load_jsonl(run_dir / "eval_metrics.jsonl") if run_dir else []
     live_status = load_json(run_dir / "live_status.json") if run_dir else None
     hf_status = load_json(run_dir / "hf_sync_status.json") if run_dir else None
-    log_tail = tail_lines(run_dir / "train.log", 80) if run_dir else []
+    log_tail = tail_lines(run_dir / "train.log", 80) if run_dir else tail_lines(STATE["stage_log_path"], 80)
     ckpt_rows = []
     if run_dir:
         ckpt_root = run_dir / "checkpoints"
@@ -248,7 +390,7 @@ def _data(refresh, run_dropdown, BASE_RUNS_DIR, STATE, Path, load_json, load_jso
 
 
 @app.cell
-def _overview(mo, controls_ui, live_status, metrics, hf_status, torch, fmt_num, run_name):
+def _overview(mo, controls_ui, live_status, metrics, hf_status, torch, fmt_num, run_name, STATE):
     latest = live_status or (metrics[-1] if metrics else {})
     gpu_line = "GPU: unavailable"
     if torch is not None:
@@ -265,7 +407,7 @@ def _overview(mo, controls_ui, live_status, metrics, hf_status, torch, fmt_num, 
     overview_ui = mo.vstack(
         [
             controls_ui,
-            mo.md(f"**Run:** `{run_name}`  \n{gpu_line}"),
+            mo.md(f"**Run:** `{run_name}` | **Pipeline stage:** `{STATE['stage_name']}` ({STATE['stage_status']})  \n{gpu_line}"),
             mo.hstack(
                 [
                     mo.stat(value=fmt_num(latest.get("step"), 0), label="Step"),
@@ -291,7 +433,6 @@ def _overview(mo, controls_ui, live_status, metrics, hf_status, torch, fmt_num, 
                     mo.stat(value=str(hf_state), label="HF Sync Status"),
                 ]
             ),
-            mo.md("Start runs training in a background thread inside this notebook kernel. Stop / Pause / Checkpoint write flag files consumed by the Trainer, so the Marimo UI never freezes."),
         ]
     )
     return (overview_ui,)
@@ -332,7 +473,6 @@ def _recurrence_tab(mo, go, metrics, eval_rows, make_line_fig):
             passes = list(range(1, len(h_norms) + 1))
             parts.append(mo.ui.plotly(make_line_fig([("||h_t||", passes, h_norms)], "Recurrent-State Norms (latest diagnostic)", "pass", "norm")))
             if delta_norms:
-                # model.py already reports relative delta ||h_t - h_{t-1}|| / ||h_{t-1}||
                 parts.append(mo.ui.plotly(make_line_fig([("||h_t-h_prev||/||h_prev||", list(range(1, len(delta_norms) + 1)), delta_norms)], "Delta Convergence", "pass", "relative delta")))
             cos_val = last.get("cos_h_h0")
             act_val = last.get("act_rms")
@@ -386,14 +526,14 @@ def _compare_tab(mo, go, BASE_RUNS_DIR, Path, load_jsonl, make_line_fig, fmt_num
                     "run": run_path.name,
                     "evals": rows,
                     "last_step": last.get("step"),
-                    "val_T4": last.get("val_loss_T4"),
+                    "val_T4": last.get("val_loss_T4", last.get("val_loss_T1")),
                     "val_mean": last.get("val_loss_mean"),
                 }
             )
     if not all_runs:
         compare_ui = mo.md("No runs with `eval_metrics.jsonl` found yet. Runs appear here automatically for LR / reinjection / plain-vs-looped / BF16-vs-FP8 comparisons.")
     else:
-        header = "| Run | Last step | Val loss T=4 | Val loss mean |\n|---|---|---|---|\n"
+        header = "| Run | Last step | Val loss (primary) | Val loss mean |\n|---|---|---|---|\n"
         body = "".join(
             f"| {r['run']} | {r['last_step']} | {fmt_num(r['val_T4'], 4)} | {fmt_num(r['val_mean'], 4)} |\n" for r in all_runs
         )
@@ -413,15 +553,15 @@ def _compare_tab(mo, go, BASE_RUNS_DIR, Path, load_jsonl, make_line_fig, fmt_num
                     traces_tokens.append((r["run"], xs, ys))
                     traces_flops.append((r["run"], flops_xs, ys))
             if traces_tokens:
-                parts.append(mo.ui.plotly(make_line_fig(traces_tokens, "Validation Loss (T=4) vs Tokens", "tokens seen", "NLL / token")))
-                parts.append(mo.ui.plotly(make_line_fig(traces_flops, "Validation Loss (T=4) vs FLOPs (approx)", "training FLOPs", "NLL / token")))
+                parts.append(mo.ui.plotly(make_line_fig(traces_tokens, "Validation Loss vs Tokens", "tokens seen", "NLL / token")))
+                parts.append(mo.ui.plotly(make_line_fig(traces_flops, "Validation Loss vs Cumulative Training FLOPs", "training FLOPs", "NLL / token")))
         compare_ui = mo.vstack(parts)
     return (compare_ui,)
 
 
 @app.cell
 def _logs_tab(mo, log_tail, ckpt_rows, hf_status):
-    log_text = "\n".join(log_tail) if log_tail else "(no train.log yet)"
+    log_text = "\n".join(log_tail) if log_tail else "(no logs yet)"
     if ckpt_rows:
         header = "| Tag | Step | Checksums | Model |\n|---|---|---|---|\n"
         body = "".join(
