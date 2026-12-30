@@ -1,0 +1,2 @@
+{"step": 500, "timestamp": 1798648589.2847188, "tokens_seen": 32768000, "cumulative_flops": 2.7986006900736e+16, "val_loss_T1": 4.91594910061631, "val_ppl_T1": 136.44875196059246, "val_targets_T1": 2093100, "val_loss_mean": 4.91594910061631}
+{"step": 1000, "timestamp": 1798648824.1928484, "tokens_seen": 65536000, "cumulative_flops": 5.5972013801472e+16, "val_loss_T1": 4.3697556106970525, "val_ppl_T1": 79.02431664180385, "val_targets_T1": 2093100, "val_loss_mean": 4.3697556106970525}

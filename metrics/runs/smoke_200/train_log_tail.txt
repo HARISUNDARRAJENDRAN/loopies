@@ -1,0 +1,32 @@
+[2026-12-30 15:20:55] Trainer init: device=cuda run=smoke_200 param_groups decay=99090432 no_decay=37771008 total=136861440
+[2026-12-30 15:20:55] training from step=0 to step=200 (device=cuda)
+[2026-12-30 15:21:01] step 1/200 T=3 loss=10.9543 ppl=57200.67 grad_norm=12.661 lr=1.20e-05 tok/s=9938 step_ms=6595
+[2026-12-30 15:21:07] step 10/200 T=1 loss=9.3237 ppl=11200.31 grad_norm=2.408 lr=1.20e-04 tok/s=166054 step_ms=395
+[2026-12-30 15:21:14] step 20/200 T=1 loss=8.0112 ppl=3014.43 grad_norm=1.456 lr=2.40e-04 tok/s=167778 step_ms=391
+[2026-12-30 15:21:20] step 30/200 T=1 loss=7.0926 ppl=1203.03 grad_norm=0.797 lr=3.60e-04 tok/s=167861 step_ms=390
+[2026-12-30 15:21:25] step 40/200 T=3 loss=7.3153 ppl=1503.12 grad_norm=1.163 lr=4.80e-04 tok/s=96305 step_ms=681
+[2026-12-30 15:21:31] step 50/200 T=1 loss=6.7764 ppl=876.95 grad_norm=1.200 lr=6.00e-04 tok/s=167730 step_ms=391
+[2026-12-30 15:21:37] step 60/200 T=1 loss=6.7493 ppl=853.46 grad_norm=0.502 lr=6.00e-04 tok/s=167798 step_ms=391
+[2026-12-30 15:21:43] step 70/200 T=3 loss=6.5715 ppl=714.45 grad_norm=0.897 lr=6.00e-04 tok/s=96208 step_ms=681
+[2026-12-30 15:21:50] step 80/200 T=2 loss=6.5042 ppl=667.91 grad_norm=0.611 lr=6.00e-04 tok/s=122114 step_ms=537
+[2026-12-30 15:21:56] step 90/200 T=2 loss=6.2789 ppl=533.20 grad_norm=0.575 lr=6.00e-04 tok/s=122326 step_ms=536
+[2026-12-30 15:22:03] step 100/200 T=1 loss=6.1961 ppl=490.82 grad_norm=0.493 lr=6.00e-04 tok/s=167220 step_ms=392
+[2026-12-30 15:22:40] eval step=100: {'val_loss_T1': 6.270506186995366, 'val_ppl_T1': 528.74495396977, 'val_targets_T1': 2093100, 'val_loss_T2': 6.269273222134633, 'val_ppl_T2': 528.0934317557702, 'val_targets_T2': 2093100, 'val_loss_T3': 6.271366319693278, 'val_ppl_T3': 529.1999404398542, 'val_targets_T3': 2093100, 'val_loss_T4': 6.273412760976542, 'val_ppl_T4': 530.2840259253785, 'val_targets_T4': 2093100, 'val_loss_mean': 6.2711396224499545}
+[2026-12-30 15:22:40] new best val loss 6.2734 at step=100; saving best
+[2026-12-30 15:22:45] checkpoint saved: /tmp/looped137m_runs/smoke_200/checkpoints/best (tag=best, step=100)
+[2026-12-30 15:22:53] step 110/200 T=4 loss=6.1605 ppl=473.67 grad_norm=0.537 lr=6.00e-04 tok/s=79575 step_ms=824
+[2026-12-30 15:22:59] step 120/200 T=1 loss=5.9733 ppl=392.79 grad_norm=0.570 lr=6.00e-04 tok/s=167560 step_ms=391
+[2026-12-30 15:23:05] step 130/200 T=2 loss=6.1164 ppl=453.23 grad_norm=0.632 lr=6.00e-04 tok/s=121998 step_ms=537
+[2026-12-30 15:23:11] step 140/200 T=1 loss=5.7973 ppl=329.41 grad_norm=0.824 lr=6.00e-04 tok/s=166799 step_ms=393
+[2026-12-30 15:23:17] step 150/200 T=1 loss=5.7815 ppl=324.24 grad_norm=0.617 lr=6.00e-04 tok/s=167188 step_ms=392
+[2026-12-30 15:23:24] step 160/200 T=3 loss=5.8625 ppl=351.60 grad_norm=0.465 lr=6.00e-04 tok/s=96287 step_ms=681
+[2026-12-30 15:23:29] step 170/200 T=2 loss=5.8197 ppl=336.88 grad_norm=0.524 lr=5.21e-04 tok/s=122264 step_ms=536
+[2026-12-30 15:23:35] step 180/200 T=2 loss=5.8090 ppl=333.30 grad_norm=0.445 lr=3.30e-04 tok/s=122087 step_ms=537
+[2026-12-30 15:23:41] step 190/200 T=3 loss=5.7843 ppl=325.17 grad_norm=0.422 lr=1.39e-04 tok/s=96284 step_ms=681
+[2026-12-30 15:23:47] step 200/200 T=3 loss=5.9106 ppl=368.94 grad_norm=0.422 lr=6.00e-05 tok/s=95978 step_ms=683
+[2026-12-30 15:24:12] eval step=200: {'val_loss_T1': 5.708994867063208, 'val_ppl_T1': 301.5678001673127, 'val_targets_T1': 2093100, 'val_loss_T2': 5.701325127800869, 'val_ppl_T2': 299.2637009849501, 'val_targets_T2': 2093100, 'val_loss_T3': 5.701198118221776, 'val_ppl_T3': 299.22569404192416, 'val_targets_T3': 2093100, 'val_loss_T4': 5.702485876212316, 'val_ppl_T4': 299.6112725330086, 'val_targets_T4': 2093100, 'val_loss_mean': 5.703500997324542}
+[2026-12-30 15:24:12] new best val loss 5.7025 at step=200; saving best
+[2026-12-30 15:24:16] checkpoint saved: /tmp/looped137m_runs/smoke_200/checkpoints/best (tag=best, step=200)
+[2026-12-30 15:24:19] checkpoint saved: /tmp/looped137m_runs/smoke_200/checkpoints/step-200 (tag=step-200, step=200)
+[2026-12-30 15:24:22] checkpoint saved: /tmp/looped137m_runs/smoke_200/checkpoints/final (tag=final, step=200)
+[2026-12-30 15:24:26] training finished: {'run_name': 'smoke_200', 'step': 200, 'tokens_seen': 13107200, 'valid_targets_seen': 13081676, 'cumulative_flops': 2.009580838060032e+16, 'best_val_loss': 5.702485876212316, 'halted': False, 'stop_reason': None, 'elapsed_train_seconds': 128.74266999401698}

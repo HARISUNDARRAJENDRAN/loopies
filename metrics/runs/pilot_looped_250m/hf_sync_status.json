@@ -1,0 +1,11 @@
+{
+  "failed_uploads": 0,
+  "hf_repo_id": "Harisundar/looped-137m-pretrain",
+  "last_error": null,
+  "last_tag": "final",
+  "last_uploaded_step": 3815,
+  "pending_uploads": 0,
+  "run_name": "pilot_looped_250m",
+  "state": "verified",
+  "updated_at": 1798648345.541892
+}

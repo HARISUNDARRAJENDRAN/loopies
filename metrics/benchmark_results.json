@@ -1,0 +1,1236 @@
+{
+  "screen": [
+    {
+      "config": {
+        "looped": true,
+        "attn_backend": "varlen",
+        "compile_model": true,
+        "micro_batch_seqs": 16,
+        "ce_chunk_size": 2048,
+        "use_liger_ce": false
+      },
+      "ok": true,
+      "oom": false,
+      "error": null,
+      "peak_vram_gb_t4": 23.67363452911377,
+      "median_input_tok_per_sec": 115883.28924508738,
+      "median_valid_tok_per_sec": 115648.11350244826,
+      "median_step_time_ms": 565.5345168999702,
+      "peak_vram_gb": 23.67363452911377,
+      "mfu_pct": 35.097565191757376,
+      "eta_3b_hours": 7.191143250782906,
+      "dynamo_before": {
+        "frames": {},
+        "stats": {
+          "calls_captured": 4,
+          "unique_graphs": 1
+        },
+        "graph_break": {}
+      },
+      "dynamo_after": {
+        "frames": {
+          "total": 3,
+          "ok": 3
+        },
+        "stats": {
+          "calls_captured": 1676,
+          "unique_graphs": 4
+        },
+        "graph_break": {}
+      },
+      "repeats": [
+        {
+          "elapsed_s": 11.310690337999404,
+          "input_tok_per_sec": 115883.28924508738,
+          "valid_tok_per_sec": 115648.11350244826,
+          "step_time_ms": 565.5345168999702,
+          "peak_vram_gb": 23.67363452911377
+        }
+      ],
+      "rank": 1,
+      "guard_failures": 3,
+      "graph_breaks": 0
+    },
+    {
+      "config": {
+        "looped": true,
+        "attn_backend": "varlen",
+        "compile_model": true,
+        "micro_batch_seqs": 16,
+        "ce_chunk_size": 4096,
+        "use_liger_ce": false
+      },
+      "ok": true,
+      "oom": false,
+      "error": null,
+      "peak_vram_gb_t4": 24.80363941192627,
+      "median_input_tok_per_sec": 118621.49485159486,
+      "median_valid_tok_per_sec": 118380.76214262175,
+      "median_step_time_ms": 552.4799707000057,
+      "peak_vram_gb": 24.80363941192627,
+      "mfu_pct": 35.9268853673314,
+      "eta_3b_hours": 7.025146111806305,
+      "dynamo_before": {
+        "frames": {},
+        "stats": {},
+        "graph_break": {}
+      },
+      "dynamo_after": {
+        "frames": {
+          "total": 3,
+          "ok": 3
+        },
+        "stats": {
+          "calls_captured": 1672,
+          "unique_graphs": 3
+        },
+        "graph_break": {}
+      },
+      "repeats": [
+        {
+          "elapsed_s": 11.049599414000113,
+          "input_tok_per_sec": 118621.49485159486,
+          "valid_tok_per_sec": 118380.76214262175,
+          "step_time_ms": 552.4799707000057,
+          "peak_vram_gb": 24.80363941192627
+        }
+      ],
+      "rank": 1,
+      "guard_failures": 3,
+      "graph_breaks": 0
+    },
+    {
+      "config": {
+        "looped": true,
+        "attn_backend": "varlen",
+        "compile_model": true,
+        "micro_batch_seqs": 16,
+        "ce_chunk_size": 8192,
+        "use_liger_ce": false
+      },
+      "ok": true,
+      "oom": false,
+      "error": null,
+      "peak_vram_gb_t4": 27.05522584915161,
+      "median_input_tok_per_sec": 119565.47327275373,
+      "median_valid_tok_per_sec": 119322.82483608875,
+      "median_step_time_ms": 548.1180997000592,
+      "peak_vram_gb": 27.05522584915161,
+      "mfu_pct": 36.212788057806165,
+      "eta_3b_hours": 6.969682053884624,
+      "dynamo_before": {
+        "frames": {},
+        "stats": {},
+        "graph_break": {}
+      },
+      "dynamo_after": {
+        "frames": {
+          "total": 3,
+          "ok": 3
+        },
+        "stats": {
+          "calls_captured": 1672,
+          "unique_graphs": 3
+        },
+        "graph_break": {}
+      },
+      "repeats": [
+        {
+          "elapsed_s": 10.962361994001185,
+          "input_tok_per_sec": 119565.47327275373,
+          "valid_tok_per_sec": 119322.82483608875,
+          "step_time_ms": 548.1180997000592,
+          "peak_vram_gb": 27.05522584915161
+        }
+      ],
+      "rank": 1,
+      "guard_failures": 3,
+      "graph_breaks": 0
+    },
+    {
+      "config": {
+        "looped": true,
+        "attn_backend": "varlen",
+        "compile_model": true,
+        "micro_batch_seqs": 32,
+        "ce_chunk_size": 2048,
+        "use_liger_ce": false
+      },
+      "ok": true,
+      "oom": false,
+      "error": null,
+      "peak_vram_gb_t4": 43.35258960723877,
+      "median_input_tok_per_sec": 117258.33559849054,
+      "median_valid_tok_per_sec": 117020.36931073116,
+      "median_step_time_ms": 558.902696899986,
+      "peak_vram_gb": 43.35258960723877,
+      "mfu_pct": 35.51402540223851,
+      "eta_3b_hours": 7.106815298716049,
+      "dynamo_before": {
+        "frames": {},
+        "stats": {},
+        "graph_break": {}
+      },
+      "dynamo_after": {
+        "frames": {
+          "total": 3,
+          "ok": 3
+        },
+        "stats": {
+          "calls_captured": 1672,
+          "unique_graphs": 3
+        },
+        "graph_break": {}
+      },
+      "repeats": [
+        {
+          "elapsed_s": 11.17805393799972,
+          "input_tok_per_sec": 117258.33559849054,
+          "valid_tok_per_sec": 117020.36931073116,
+          "step_time_ms": 558.902696899986,
+          "peak_vram_gb": 43.35258960723877
+        }
+      ],
+      "rank": 1,
+      "guard_failures": 3,
+      "graph_breaks": 0
+    },
+    {
+      "config": {
+        "looped": true,
+        "attn_backend": "varlen",
+        "compile_model": true,
+        "micro_batch_seqs": 32,
+        "ce_chunk_size": 4096,
+        "use_liger_ce": false
+      },
+      "ok": true,
+      "oom": false,
+      "error": null,
+      "peak_vram_gb_t4": 44.48125171661377,
+      "median_input_tok_per_sec": 119935.59623920426,
+      "median_valid_tok_per_sec": 119692.19666797906,
+      "median_step_time_ms": 546.4265994000016,
+      "peak_vram_gb": 44.48125171661377,
+      "mfu_pct": 36.324887179505154,
+      "eta_3b_hours": 6.948173515319844,
+      "dynamo_before": {
+        "frames": {},
+        "stats": {},
+        "graph_break": {}
+      },
+      "dynamo_after": {
+        "frames": {
+          "total": 3,
+          "ok": 3
+        },
+        "stats": {
+          "calls_captured": 1672,
+          "unique_graphs": 3
+        },
+        "graph_break": {}
+      },
+      "repeats": [
+        {
+          "elapsed_s": 10.928531988000032,
+          "input_tok_per_sec": 119935.59623920426,
+          "valid_tok_per_sec": 119692.19666797906,
+          "step_time_ms": 546.4265994000016,
+          "peak_vram_gb": 44.48125171661377
+        }
+      ],
+      "rank": 1,
+      "guard_failures": 3,
+      "graph_breaks": 0
+    },
+    {
+      "config": {
+        "looped": true,
+        "attn_backend": "varlen",
+        "compile_model": true,
+        "micro_batch_seqs": 32,
+        "ce_chunk_size": 8192,
+        "use_liger_ce": false
+      },
+      "ok": true,
+      "oom": false,
+      "error": null,
+      "peak_vram_gb_t4": 46.73882007598877,
+      "median_input_tok_per_sec": 121089.6487809725,
+      "median_valid_tok_per_sec": 120843.90715365515,
+      "median_step_time_ms": 541.2188461999904,
+      "peak_vram_gb": 46.73882007598877,
+      "mfu_pct": 36.67441500688464,
+      "eta_3b_hours": 6.881953509012735,
+      "dynamo_before": {
+        "frames": {},
+        "stats": {},
+        "graph_break": {}
+      },
+      "dynamo_after": {
+        "frames": {
+          "total": 3,
+          "ok": 3
+        },
+        "stats": {
+          "calls_captured": 1672,
+          "unique_graphs": 3
+        },
+        "graph_break": {}
+      },
+      "repeats": [
+        {
+          "elapsed_s": 10.824376923999807,
+          "input_tok_per_sec": 121089.6487809725,
+          "valid_tok_per_sec": 120843.90715365515,
+          "step_time_ms": 541.2188461999904,
+          "peak_vram_gb": 46.73882007598877
+        }
+      ],
+      "rank": 1,
+      "guard_failures": 3,
+      "graph_breaks": 0
+    },
+    {
+      "config": {
+        "looped": true,
+        "attn_backend": "varlen",
+        "compile_model": true,
+        "micro_batch_seqs": 64,
+        "ce_chunk_size": 2048,
+        "use_liger_ce": false
+      },
+      "ok": true,
+      "oom": false,
+      "error": null,
+      "peak_vram_gb_t4": 82.2430100440979,
+      "median_input_tok_per_sec": 118444.39153465076,
+      "median_valid_tok_per_sec": 118204.01824250432,
+      "median_step_time_ms": 553.3060632999877,
+      "peak_vram_gb": 82.2430100440979,
+      "mfu_pct": 35.87324609584873,
+      "eta_3b_hours": 7.035650422413988,
+      "dynamo_before": {
+        "frames": {},
+        "stats": {},
+        "graph_break": {}
+      },
+      "dynamo_after": {
+        "frames": {
+          "total": 3,
+          "ok": 3
+        },
+        "stats": {
+          "calls_captured": 1672,
+          "unique_graphs": 3
+        },
+        "graph_break": {}
+      },
+      "repeats": [
+        {
+          "elapsed_s": 11.066121265999755,
+          "input_tok_per_sec": 118444.39153465076,
+          "valid_tok_per_sec": 118204.01824250432,
+          "step_time_ms": 553.3060632999877,
+          "peak_vram_gb": 82.2430100440979
+        }
+      ],
+      "rank": 1,
+      "guard_failures": 3,
+      "graph_breaks": 0
+    },
+    {
+      "config": {
+        "looped": true,
+        "attn_backend": "varlen",
+        "compile_model": true,
+        "micro_batch_seqs": 64,
+        "ce_chunk_size": 4096,
+        "use_liger_ce": false
+      },
+      "ok": true,
+      "oom": false,
+      "error": null,
+      "peak_vram_gb_t4": 83.3689866065979,
+      "median_input_tok_per_sec": 122221.63438246379,
+      "median_valid_tok_per_sec": 121973.59548212096,
+      "median_step_time_ms": 536.2062152999897,
+      "peak_vram_gb": 83.3689866065979,
+      "mfu_pct": 37.01725942132341,
+      "eta_3b_hours": 6.818214611053336,
+      "dynamo_before": {
+        "frames": {},
+        "stats": {},
+        "graph_break": {}
+      },
+      "dynamo_after": {
+        "frames": {
+          "total": 3,
+          "ok": 3
+        },
+        "stats": {
+          "calls_captured": 1672,
+          "unique_graphs": 3
+        },
+        "graph_break": {}
+      },
+      "repeats": [
+        {
+          "elapsed_s": 10.724124305999794,
+          "input_tok_per_sec": 122221.63438246379,
+          "valid_tok_per_sec": 121973.59548212096,
+          "step_time_ms": 536.2062152999897,
+          "peak_vram_gb": 83.3689866065979
+        }
+      ],
+      "rank": 1,
+      "guard_failures": 3,
+      "graph_breaks": 0
+    },
+    {
+      "config": {
+        "looped": true,
+        "attn_backend": "varlen",
+        "compile_model": true,
+        "micro_batch_seqs": 64,
+        "ce_chunk_size": 8192,
+        "use_liger_ce": false
+      },
+      "ok": true,
+      "oom": false,
+      "error": null,
+      "peak_vram_gb_t4": 85.6264328956604,
+      "median_input_tok_per_sec": 123846.76192664307,
+      "median_valid_tok_per_sec": 123595.42496167353,
+      "median_step_time_ms": 529.1700726000272,
+      "peak_vram_gb": 85.6264328956604,
+      "mfu_pct": 37.509461707764565,
+      "eta_3b_hours": 6.7287454299930225,
+      "dynamo_before": {
+        "frames": {},
+        "stats": {},
+        "graph_break": {}
+      },
+      "dynamo_after": {
+        "frames": {
+          "total": 3,
+          "ok": 3
+        },
+        "stats": {
+          "calls_captured": 1672,
+          "unique_graphs": 3
+        },
+        "graph_break": {}
+      },
+      "repeats": [
+        {
+          "elapsed_s": 10.583401452000544,
+          "input_tok_per_sec": 123846.76192664307,
+          "valid_tok_per_sec": 123595.42496167353,
+          "step_time_ms": 529.1700726000272,
+          "peak_vram_gb": 85.6264328956604
+        }
+      ],
+      "rank": 1,
+      "guard_failures": 3,
+      "graph_breaks": 0
+    },
+    {
+      "config": {
+        "looped": true,
+        "attn_backend": "varlen",
+        "compile_model": false,
+        "micro_batch_seqs": 16,
+        "ce_chunk_size": 2048,
+        "use_liger_ce": false
+      },
+      "ok": true,
+      "oom": false,
+      "error": null,
+      "peak_vram_gb_t4": 33.69951343536377,
+      "median_input_tok_per_sec": 83214.1987757503,
+      "median_valid_tok_per_sec": 83045.32230423579,
+      "median_step_time_ms": 787.5579043500693,
+      "peak_vram_gb": 33.69951343536377,
+      "mfu_pct": 25.203079628114416,
+      "eta_3b_hours": 10.01431661415188,
+      "dynamo_before": {
+        "frames": {},
+        "stats": {},
+        "graph_break": {}
+      },
+      "dynamo_after": {
+        "frames": {},
+        "stats": {},
+        "graph_break": {}
+      },
+      "repeats": [
+        {
+          "elapsed_s": 15.751158087001386,
+          "input_tok_per_sec": 83214.1987757503,
+          "valid_tok_per_sec": 83045.32230423579,
+          "step_time_ms": 787.5579043500693,
+          "peak_vram_gb": 33.69951343536377
+        }
+      ],
+      "rank": 1,
+      "guard_failures": 0,
+      "graph_breaks": 0
+    },
+    {
+      "config": {
+        "looped": true,
+        "attn_backend": "varlen",
+        "compile_model": false,
+        "micro_batch_seqs": 16,
+        "ce_chunk_size": 4096,
+        "use_liger_ce": false
+      },
+      "ok": true,
+      "oom": false,
+      "error": null,
+      "peak_vram_gb_t4": 34.83293628692627,
+      "median_input_tok_per_sec": 84239.64437603213,
+      "median_valid_tok_per_sec": 84068.68684578902,
+      "median_step_time_ms": 777.9709955500039,
+      "peak_vram_gb": 34.83293628692627,
+      "mfu_pct": 25.513656278474883,
+      "eta_3b_hours": 9.892412764867196,
+      "dynamo_before": {
+        "frames": {},
+        "stats": {},
+        "graph_break": {}
+      },
+      "dynamo_after": {
+        "frames": {},
+        "stats": {},
+        "graph_break": {}
+      },
+      "repeats": [
+        {
+          "elapsed_s": 15.559419911000077,
+          "input_tok_per_sec": 84239.64437603213,
+          "valid_tok_per_sec": 84068.68684578902,
+          "step_time_ms": 777.9709955500039,
+          "peak_vram_gb": 34.83293628692627
+        }
+      ],
+      "rank": 1,
+      "guard_failures": 0,
+      "graph_breaks": 0
+    },
+    {
+      "config": {
+        "looped": true,
+        "attn_backend": "varlen",
+        "compile_model": false,
+        "micro_batch_seqs": 16,
+        "ce_chunk_size": 8192,
+        "use_liger_ce": false
+      },
+      "ok": true,
+      "oom": false,
+      "error": null,
+      "peak_vram_gb_t4": 37.09392213821411,
+      "median_input_tok_per_sec": 84660.5390116602,
+      "median_valid_tok_per_sec": 84488.72730986957,
+      "median_step_time_ms": 774.1032689500571,
+      "peak_vram_gb": 37.09392213821411,
+      "mfu_pct": 25.64113261271644,
+      "eta_3b_hours": 9.843232077917188,
+      "dynamo_before": {
+        "frames": {},
+        "stats": {},
+        "graph_break": {}
+      },
+      "dynamo_after": {
+        "frames": {},
+        "stats": {},
+        "graph_break": {}
+      },
+      "repeats": [
+        {
+          "elapsed_s": 15.482065379001142,
+          "input_tok_per_sec": 84660.5390116602,
+          "valid_tok_per_sec": 84488.72730986957,
+          "step_time_ms": 774.1032689500571,
+          "peak_vram_gb": 37.09392213821411
+        }
+      ],
+      "rank": 1,
+      "guard_failures": 0,
+      "graph_breaks": 0
+    },
+    {
+      "config": {
+        "looped": true,
+        "attn_backend": "varlen",
+        "compile_model": false,
+        "micro_batch_seqs": 32,
+        "ce_chunk_size": 2048,
+        "use_liger_ce": false
+      },
+      "ok": true,
+      "oom": false,
+      "error": null,
+      "peak_vram_gb_t4": 63.83684253692627,
+      "median_input_tok_per_sec": 74290.32588677961,
+      "median_valid_tok_per_sec": 74139.55969197153,
+      "median_step_time_ms": 882.1606207499826,
+      "peak_vram_gb": 63.83684253692627,
+      "mfu_pct": 22.50030675616746,
+      "eta_3b_hours": 11.217252359390036,
+      "dynamo_before": {
+        "frames": {},
+        "stats": {},
+        "graph_break": {}
+      },
+      "dynamo_after": {
+        "frames": {},
+        "stats": {},
+        "graph_break": {}
+      },
+      "repeats": [
+        {
+          "elapsed_s": 17.643212414999653,
+          "input_tok_per_sec": 74290.32588677961,
+          "valid_tok_per_sec": 74139.55969197153,
+          "step_time_ms": 882.1606207499826,
+          "peak_vram_gb": 63.83684253692627
+        }
+      ],
+      "rank": 1,
+      "guard_failures": 0,
+      "graph_breaks": 0
+    },
+    {
+      "config": {
+        "looped": true,
+        "attn_backend": "varlen",
+        "compile_model": false,
+        "micro_batch_seqs": 32,
+        "ce_chunk_size": 4096,
+        "use_liger_ce": false
+      },
+      "ok": true,
+      "oom": false,
+      "error": null,
+      "peak_vram_gb_t4": 64.96245288848877,
+      "median_input_tok_per_sec": 75334.99823924374,
+      "median_valid_tok_per_sec": 75182.11196657193,
+      "median_step_time_ms": 869.9276768000345,
+      "peak_vram_gb": 64.96245288848877,
+      "mfu_pct": 22.81670661186271,
+      "eta_3b_hours": 11.061702433268668,
+      "dynamo_before": {
+        "frames": {},
+        "stats": {},
+        "graph_break": {}
+      },
+      "dynamo_after": {
+        "frames": {},
+        "stats": {},
+        "graph_break": {}
+      },
+      "repeats": [
+        {
+          "elapsed_s": 17.39855353600069,
+          "input_tok_per_sec": 75334.99823924374,
+          "valid_tok_per_sec": 75182.11196657193,
+          "step_time_ms": 869.9276768000345,
+          "peak_vram_gb": 64.96245288848877
+        }
+      ],
+      "rank": 1,
+      "guard_failures": 0,
+      "graph_breaks": 0
+    },
+    {
+      "config": {
+        "looped": true,
+        "attn_backend": "varlen",
+        "compile_model": false,
+        "micro_batch_seqs": 32,
+        "ce_chunk_size": 8192,
+        "use_liger_ce": false
+      },
+      "ok": true,
+      "oom": false,
+      "error": null,
+      "peak_vram_gb_t4": 67.22148609161377,
+      "median_input_tok_per_sec": 75762.86658934804,
+      "median_valid_tok_per_sec": 75609.11199254043,
+      "median_step_time_ms": 865.0147882500278,
+      "peak_vram_gb": 67.22148609161377,
+      "mfu_pct": 22.94629507460918,
+      "eta_3b_hours": 10.999231824875231,
+      "dynamo_before": {
+        "frames": {},
+        "stats": {},
+        "graph_break": {}
+      },
+      "dynamo_after": {
+        "frames": {},
+        "stats": {},
+        "graph_break": {}
+      },
+      "repeats": [
+        {
+          "elapsed_s": 17.300295765000556,
+          "input_tok_per_sec": 75762.86658934804,
+          "valid_tok_per_sec": 75609.11199254043,
+          "step_time_ms": 865.0147882500278,
+          "peak_vram_gb": 67.22148609161377
+        }
+      ],
+      "rank": 1,
+      "guard_failures": 0,
+      "graph_breaks": 0
+    },
+    {
+      "config": {
+        "looped": true,
+        "attn_backend": "varlen",
+        "compile_model": false,
+        "micro_batch_seqs": 64,
+        "ce_chunk_size": 2048,
+        "use_liger_ce": false
+      },
+      "ok": false,
+      "oom": true,
+      "error": "OutOfMemoryError('CUDA out of memory. Tried to allocate 96.00 MiB. GPU 0 has a total capacity of 94.97 GiB of which 97.50 MiB is free. Process 1 has 94.87 GiB memory in use. Of the allocated memory 94.14 GiB is allocated by PyTorch, and 34.40 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)')",
+      "peak_vram_gb_t4": null,
+      "median_input_tok_per_sec": null,
+      "median_valid_tok_per_sec": null,
+      "median_step_time_ms": null,
+      "peak_vram_gb": null,
+      "mfu_pct": null,
+      "eta_3b_hours": null,
+      "dynamo_before": {
+        "frames": {},
+        "stats": {},
+        "graph_break": {}
+      },
+      "dynamo_after": {
+        "frames": {},
+        "stats": {},
+        "graph_break": {}
+      },
+      "repeats": [],
+      "rank": 1,
+      "guard_failures": 0,
+      "graph_breaks": 0
+    },
+    {
+      "config": {
+        "looped": true,
+        "attn_backend": "varlen",
+        "compile_model": false,
+        "micro_batch_seqs": 64,
+        "ce_chunk_size": 4096,
+        "use_liger_ce": false
+      },
+      "ok": false,
+      "oom": true,
+      "error": "OutOfMemoryError('CUDA out of memory. Tried to allocate 96.00 MiB. GPU 0 has a total capacity of 94.97 GiB of which 97.50 MiB is free. Process 1 has 94.87 GiB memory in use. Of the allocated memory 94.14 GiB is allocated by PyTorch, and 34.40 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)')",
+      "peak_vram_gb_t4": null,
+      "median_input_tok_per_sec": null,
+      "median_valid_tok_per_sec": null,
+      "median_step_time_ms": null,
+      "peak_vram_gb": null,
+      "mfu_pct": null,
+      "eta_3b_hours": null,
+      "dynamo_before": {
+        "frames": {},
+        "stats": {},
+        "graph_break": {}
+      },
+      "dynamo_after": {
+        "frames": {},
+        "stats": {},
+        "graph_break": {}
+      },
+      "repeats": [],
+      "rank": 1,
+      "guard_failures": 0,
+      "graph_breaks": 0
+    },
+    {
+      "config": {
+        "looped": true,
+        "attn_backend": "varlen",
+        "compile_model": false,
+        "micro_batch_seqs": 64,
+        "ce_chunk_size": 8192,
+        "use_liger_ce": false
+      },
+      "ok": false,
+      "oom": true,
+      "error": "OutOfMemoryError('CUDA out of memory. Tried to allocate 96.00 MiB. GPU 0 has a total capacity of 94.97 GiB of which 97.50 MiB is free. Process 1 has 94.87 GiB memory in use. Of the allocated memory 94.14 GiB is allocated by PyTorch, and 34.40 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)')",
+      "peak_vram_gb_t4": null,
+      "median_input_tok_per_sec": null,
+      "median_valid_tok_per_sec": null,
+      "median_step_time_ms": null,
+      "peak_vram_gb": null,
+      "mfu_pct": null,
+      "eta_3b_hours": null,
+      "dynamo_before": {
+        "frames": {},
+        "stats": {},
+        "graph_break": {}
+      },
+      "dynamo_after": {
+        "frames": {},
+        "stats": {},
+        "graph_break": {}
+      },
+      "repeats": [],
+      "rank": 1,
+      "guard_failures": 0,
+      "graph_breaks": 0
+    },
+    {
+      "config": {
+        "looped": true,
+        "attn_backend": "flex",
+        "compile_model": true,
+        "micro_batch_seqs": 32,
+        "ce_chunk_size": 2048,
+        "use_liger_ce": false
+      },
+      "ok": true,
+      "oom": false,
+      "error": null,
+      "peak_vram_gb_t4": 43.3505277633667,
+      "median_input_tok_per_sec": 116073.78710221485,
+      "median_valid_tok_per_sec": 115838.22475961543,
+      "median_step_time_ms": 564.606373550032,
+      "peak_vram_gb": 43.3505277633667,
+      "mfu_pct": 35.15526126685997,
+      "eta_3b_hours": 7.1793412977858475,
+      "dynamo_before": {
+        "frames": {},
+        "stats": {},
+        "graph_break": {}
+      },
+      "dynamo_after": {
+        "frames": {
+          "total": 3,
+          "ok": 3
+        },
+        "stats": {
+          "calls_captured": 1456,
+          "unique_graphs": 4
+        },
+        "graph_break": {}
+      },
+      "repeats": [
+        {
+          "elapsed_s": 11.29212747100064,
+          "input_tok_per_sec": 116073.78710221485,
+          "valid_tok_per_sec": 115838.22475961543,
+          "step_time_ms": 564.606373550032,
+          "peak_vram_gb": 43.3505277633667
+        }
+      ],
+      "rank": 1,
+      "guard_failures": 3,
+      "graph_breaks": 0
+    },
+    {
+      "config": {
+        "looped": true,
+        "attn_backend": "flex",
+        "compile_model": true,
+        "micro_batch_seqs": 32,
+        "ce_chunk_size": 4096,
+        "use_liger_ce": false
+      },
+      "ok": true,
+      "oom": false,
+      "error": null,
+      "peak_vram_gb_t4": 44.4819974899292,
+      "median_input_tok_per_sec": 118605.76888465286,
+      "median_valid_tok_per_sec": 118365.068090255,
+      "median_step_time_ms": 552.5532241499604,
+      "peak_vram_gb": 44.4819974899292,
+      "mfu_pct": 35.9221224446223,
+      "eta_3b_hours": 7.026077577590439,
+      "dynamo_before": {
+        "frames": {},
+        "stats": {},
+        "graph_break": {}
+      },
+      "dynamo_after": {
+        "frames": {
+          "total": 3,
+          "ok": 3
+        },
+        "stats": {
+          "calls_captured": 1452,
+          "unique_graphs": 3
+        },
+        "graph_break": {}
+      },
+      "repeats": [
+        {
+          "elapsed_s": 11.051064482999209,
+          "input_tok_per_sec": 118605.76888465286,
+          "valid_tok_per_sec": 118365.068090255,
+          "step_time_ms": 552.5532241499604,
+          "peak_vram_gb": 44.4819974899292
+        }
+      ],
+      "rank": 1,
+      "guard_failures": 3,
+      "graph_breaks": 0
+    },
+    {
+      "config": {
+        "looped": true,
+        "attn_backend": "flex",
+        "compile_model": true,
+        "micro_batch_seqs": 32,
+        "ce_chunk_size": 8192,
+        "use_liger_ce": false
+      },
+      "ok": true,
+      "oom": false,
+      "error": null,
+      "peak_vram_gb_t4": 46.7366361618042,
+      "median_input_tok_per_sec": 119947.81817103985,
+      "median_valid_tok_per_sec": 119704.39379639464,
+      "median_step_time_ms": 546.3709219499833,
+      "peak_vram_gb": 46.7366361618042,
+      "mfu_pct": 36.3285888353018,
+      "eta_3b_hours": 6.947465539932038,
+      "dynamo_before": {
+        "frames": {},
+        "stats": {},
+        "graph_break": {}
+      },
+      "dynamo_after": {
+        "frames": {
+          "total": 3,
+          "ok": 3
+        },
+        "stats": {
+          "calls_captured": 1452,
+          "unique_graphs": 3
+        },
+        "graph_break": {}
+      },
+      "repeats": [
+        {
+          "elapsed_s": 10.927418438999666,
+          "input_tok_per_sec": 119947.81817103985,
+          "valid_tok_per_sec": 119704.39379639464,
+          "step_time_ms": 546.3709219499833,
+          "peak_vram_gb": 46.7366361618042
+        }
+      ],
+      "rank": 1,
+      "guard_failures": 3,
+      "graph_breaks": 0
+    },
+    {
+      "config": {
+        "looped": false,
+        "attn_backend": "varlen",
+        "compile_model": true,
+        "micro_batch_seqs": 64,
+        "ce_chunk_size": 4096,
+        "use_liger_ce": false
+      },
+      "ok": true,
+      "oom": false,
+      "error": null,
+      "peak_vram_gb_t4": 29.649978160858154,
+      "median_input_tok_per_sec": 167132.13501389913,
+      "median_valid_tok_per_sec": 166792.9538927314,
+      "median_step_time_ms": 392.12088085005234,
+      "peak_vram_gb": 29.649978160858154,
+      "mfu_pct": 28.32177228070045,
+      "eta_3b_hours": 4.986074839910537,
+      "dynamo_before": {
+        "frames": {},
+        "stats": {},
+        "graph_break": {}
+      },
+      "dynamo_after": {
+        "frames": {
+          "total": 2,
+          "ok": 2
+        },
+        "stats": {
+          "calls_captured": 912,
+          "unique_graphs": 2
+        },
+        "graph_break": {}
+      },
+      "repeats": [
+        {
+          "elapsed_s": 7.842417617001047,
+          "input_tok_per_sec": 167132.13501389913,
+          "valid_tok_per_sec": 166792.9538927314,
+          "step_time_ms": 392.12088085005234,
+          "peak_vram_gb": 29.649978160858154
+        }
+      ],
+      "rank": 1,
+      "guard_failures": 1,
+      "graph_breaks": 0
+    }
+  ],
+  "strict": [
+    {
+      "config": {
+        "looped": true,
+        "attn_backend": "varlen",
+        "compile_model": true,
+        "micro_batch_seqs": 64,
+        "ce_chunk_size": 8192,
+        "use_liger_ce": false
+      },
+      "ok": true,
+      "oom": false,
+      "error": null,
+      "peak_vram_gb_t4": 85.6264328956604,
+      "median_input_tok_per_sec": 105750.41832244155,
+      "median_valid_tok_per_sec": 105533.78939086519,
+      "median_step_time_ms": 619.7233168399907,
+      "peak_vram_gb": 85.6264328956604,
+      "mfu_pct": 32.02862315443682,
+      "eta_3b_hours": 7.88018947397856,
+      "dynamo_before": {
+        "frames": {},
+        "stats": {},
+        "graph_break": {}
+      },
+      "dynamo_after": {
+        "frames": {
+          "total": 3,
+          "ok": 3
+        },
+        "stats": {
+          "calls_captured": 1672,
+          "unique_graphs": 3
+        },
+        "graph_break": {}
+      },
+      "repeats": [
+        {
+          "elapsed_s": 59.740495156998804,
+          "input_tok_per_sec": 109701.1329212631,
+          "valid_tok_per_sec": 109477.33162927743,
+          "step_time_ms": 597.404951569988,
+          "peak_vram_gb": 85.6264328956604
+        },
+        {
+          "elapsed_s": 61.97233168399907,
+          "input_tok_per_sec": 105750.41832244155,
+          "valid_tok_per_sec": 105533.78939086519,
+          "step_time_ms": 619.7233168399907,
+          "peak_vram_gb": 85.6264328956604
+        },
+        {
+          "elapsed_s": 62.27013677600007,
+          "input_tok_per_sec": 105244.67006672554,
+          "valid_tok_per_sec": 105035.01900963919,
+          "step_time_ms": 622.7013677600007,
+          "peak_vram_gb": 85.6264328956604
+        }
+      ],
+      "rank": 1,
+      "guard_failures": 3,
+      "graph_breaks": 0
+    },
+    {
+      "config": {
+        "looped": true,
+        "attn_backend": "varlen",
+        "compile_model": true,
+        "micro_batch_seqs": 64,
+        "ce_chunk_size": 4096,
+        "use_liger_ce": false
+      },
+      "ok": true,
+      "oom": false,
+      "error": null,
+      "peak_vram_gb_t4": 83.3689866065979,
+      "median_input_tok_per_sec": 104511.79087966436,
+      "median_valid_tok_per_sec": 104297.69926703016,
+      "median_step_time_ms": 627.0680030299991,
+      "peak_vram_gb": 83.3689866065979,
+      "mfu_pct": 31.653480131621606,
+      "eta_3b_hours": 7.973581988398222,
+      "dynamo_before": {
+        "frames": {},
+        "stats": {},
+        "graph_break": {}
+      },
+      "dynamo_after": {
+        "frames": {
+          "total": 3,
+          "ok": 3
+        },
+        "stats": {
+          "calls_captured": 1672,
+          "unique_graphs": 3
+        },
+        "graph_break": {}
+      },
+      "repeats": [
+        {
+          "elapsed_s": 60.48006327799885,
+          "input_tok_per_sec": 108359.67498704714,
+          "valid_tok_per_sec": 108138.61040352406,
+          "step_time_ms": 604.8006327799885,
+          "peak_vram_gb": 83.3689866065979
+        },
+        {
+          "elapsed_s": 62.70680030299991,
+          "input_tok_per_sec": 104511.79087966436,
+          "valid_tok_per_sec": 104297.69926703016,
+          "step_time_ms": 627.0680030299991,
+          "peak_vram_gb": 83.3689866065979
+        },
+        {
+          "elapsed_s": 63.00893867299965,
+          "input_tok_per_sec": 104010.63941120348,
+          "valid_tok_per_sec": 103803.44658626553,
+          "step_time_ms": 630.0893867299965,
+          "peak_vram_gb": 83.3689866065979
+        }
+      ],
+      "rank": 1,
+      "guard_failures": 3,
+      "graph_breaks": 0
+    },
+    {
+      "config": {
+        "looped": true,
+        "attn_backend": "varlen",
+        "compile_model": true,
+        "micro_batch_seqs": 32,
+        "ce_chunk_size": 8192,
+        "use_liger_ce": false
+      },
+      "ok": true,
+      "oom": false,
+      "error": null,
+      "peak_vram_gb_t4": 46.73882007598877,
+      "median_input_tok_per_sec": 103182.33390335883,
+      "median_valid_tok_per_sec": 102970.96567327877,
+      "median_step_time_ms": 635.1474862100076,
+      "peak_vram_gb": 46.73882007598877,
+      "mfu_pct": 31.25082757317692,
+      "eta_3b_hours": 8.076317929713028,
+      "dynamo_before": {
+        "frames": {},
+        "stats": {},
+        "graph_break": {}
+      },
+      "dynamo_after": {
+        "frames": {
+          "total": 3,
+          "ok": 3
+        },
+        "stats": {
+          "calls_captured": 1672,
+          "unique_graphs": 3
+        },
+        "graph_break": {}
+      },
+      "repeats": [
+        {
+          "elapsed_s": 61.22253867499967,
+          "input_tok_per_sec": 107045.54469375793,
+          "valid_tok_per_sec": 106827.16106757452,
+          "step_time_ms": 612.2253867499967,
+          "peak_vram_gb": 46.73882007598877
+        },
+        {
+          "elapsed_s": 63.51474862100076,
+          "input_tok_per_sec": 103182.33390335883,
+          "valid_tok_per_sec": 102970.96567327877,
+          "step_time_ms": 635.1474862100076,
+          "peak_vram_gb": 46.73882007598877
+        },
+        {
+          "elapsed_s": 63.827394883001034,
+          "input_tok_per_sec": 102676.91501451834,
+          "valid_tok_per_sec": 102472.37901514173,
+          "step_time_ms": 638.2739488300103,
+          "peak_vram_gb": 46.73882007598877
+        }
+      ],
+      "rank": 1,
+      "guard_failures": 3,
+      "graph_breaks": 0
+    },
+    {
+      "config": {
+        "looped": false,
+        "attn_backend": "varlen",
+        "compile_model": true,
+        "micro_batch_seqs": 64,
+        "ce_chunk_size": 4096,
+        "use_liger_ce": false
+      },
+      "ok": true,
+      "oom": false,
+      "error": null,
+      "peak_vram_gb_t4": 29.649978160858154,
+      "median_input_tok_per_sec": 166965.38624993074,
+      "median_valid_tok_per_sec": 166626.36473812212,
+      "median_step_time_ms": 392.51249299000847,
+      "peak_vram_gb": 29.649978160858154,
+      "mfu_pct": 28.29351547346941,
+      "eta_3b_hours": 4.991054445775458,
+      "dynamo_before": {
+        "frames": {},
+        "stats": {},
+        "graph_break": {}
+      },
+      "dynamo_after": {
+        "frames": {
+          "total": 2,
+          "ok": 2
+        },
+        "stats": {
+          "calls_captured": 912,
+          "unique_graphs": 2
+        },
+        "graph_break": {}
+      },
+      "repeats": [
+        {
+          "elapsed_s": 39.23149403499883,
+          "input_tok_per_sec": 167049.46271364184,
+          "valid_tok_per_sec": 166708.66508844632,
+          "step_time_ms": 392.3149403499883,
+          "peak_vram_gb": 29.649978160858154
+        },
+        {
+          "elapsed_s": 39.25124929900085,
+          "input_tok_per_sec": 166965.38624993074,
+          "valid_tok_per_sec": 166623.3589198518,
+          "step_time_ms": 392.51249299000847,
+          "peak_vram_gb": 29.649978160858154
+        },
+        {
+          "elapsed_s": 39.25276177200067,
+          "input_tok_per_sec": 166958.95280099093,
+          "valid_tok_per_sec": 166626.36473812212,
+          "step_time_ms": 392.5276177200067,
+          "peak_vram_gb": 29.649978160858154
+        }
+      ],
+      "rank": 1,
+      "guard_failures": 1,
+      "graph_breaks": 0
+    }
+  ],
+  "capacity_gib": 94.972412109375
+}

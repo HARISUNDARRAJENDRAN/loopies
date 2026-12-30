@@ -103,6 +103,8 @@ class Trainer:
         self._gpu_util_step = -100
         self._nvml_handle = None
         self._init_nvml()
+        self._wandb_run = None
+        self._init_wandb()
         self._log(
             f"Trainer init: device={self.device} run={train_cfg.run_name} "
             f"param_groups decay={self.param_group_summary['decay']['num_params']} "
@@ -144,7 +146,50 @@ class Trainer:
         except Exception:
             pass
 
-    # -- GPU telemetry ------------------------------------------------------
+    # -- GPU telemetry & optional Weights & Biases --------------------------
+    def _init_wandb(self) -> None:
+        import os
+
+        if not os.environ.get("WANDB_API_KEY"):
+            return
+        try:
+            import wandb
+
+            project = os.environ.get("WANDB_PROJECT", "looped-137m-pretrain")
+            entity = os.environ.get("WANDB_ENTITY") or None
+            self._wandb_run = wandb.init(
+                project=project,
+                entity=entity,
+                name=self.train_cfg.run_name,
+                id=self.train_cfg.run_name,
+                resume="allow",
+                config={
+                    "model": self.model_cfg.to_dict(),
+                    "train": self.train_cfg.to_dict(),
+                },
+                reinit=True,
+            )
+            self._log(f"W&B run active: {getattr(self._wandb_run, 'url', 'initialized')}")
+        except Exception as exc:
+            self._wandb_run = None
+            self._log(f"WARNING: W&B init skipped: {exc!r}")
+
+    def _log_wandb(self, payload: Dict[str, Any], step: int) -> None:
+        if self._wandb_run is None:
+            return
+        try:
+            clean = {}
+            for k, v in payload.items():
+                if isinstance(v, (int, float)) and math.isfinite(v):
+                    clean[k] = v
+                elif isinstance(v, list) and v and all(isinstance(x, (int, float)) and math.isfinite(x) for x in v):
+                    for idx, val in enumerate(v, start=1):
+                        clean[f"{k}_pass{idx}"] = val
+            if clean:
+                self._wandb_run.log(clean, step=int(step))
+        except Exception:
+            pass
+
     def _init_nvml(self) -> None:
         try:
             import pynvml
@@ -529,6 +574,7 @@ class Trainer:
             if self.step % max(1, cfg.log_interval) == 0 or self.step == 1:
                 self._append_jsonl(self.metrics_path, row)
                 self._write_live_status(row)
+                self._log_wandb(row, step=self.step)
                 self._log(
                     f"step {self.step}/{target_step} T={depth} loss={loss_unsmoothed:.4f} "
                     f"ppl={row['ppl_step']:.2f} grad_norm={grad_norm:.3f} lr={row['lr']:.2e} "
@@ -578,6 +624,7 @@ class Trainer:
             **results,
         }
         self._append_jsonl(self.eval_metrics_path, row)
+        self._log_wandb({f"eval/{k}": v for k, v in results.items()}, step=self.step)
         self._log(f"eval step={self.step}: {results}")
         self.model.train()
         return row

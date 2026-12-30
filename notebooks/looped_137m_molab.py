@@ -361,9 +361,26 @@ def _data(refresh, run_dropdown, BASE_RUNS_DIR, STATE, Path, load_json, load_jso
     if run_name and not str(run_name).startswith("("):
         candidate = Path(BASE_RUNS_DIR) / str(run_name)
         run_dir = candidate if candidate.exists() else None
-    elif STATE.get("active_run_dir") and Path(STATE["active_run_dir"]).exists():
+    if run_dir is None and STATE.get("active_run_dir") and Path(STATE["active_run_dir"]).exists():
         run_dir = Path(STATE["active_run_dir"])
         run_name = run_dir.name
+    if run_dir is None:
+        # Auto-select the most recently updated run directory under BASE_RUNS_DIR
+        try:
+            run_candidates = [
+                p for p in Path(BASE_RUNS_DIR).iterdir()
+                if p.is_dir() and p.name != "jobs" and ((p / "live_status.json").exists() or (p / "metrics.jsonl").exists())
+            ]
+            if run_candidates:
+                run_dir = max(
+                    run_candidates,
+                    key=lambda p: (p / "live_status.json").stat().st_mtime
+                    if (p / "live_status.json").exists()
+                    else p.stat().st_mtime,
+                )
+                run_name = run_dir.name
+        except Exception:
+            pass
     STATE["run_dir"] = str(run_dir) if run_dir else None
     metrics = load_jsonl(run_dir / "metrics.jsonl") if run_dir else []
     eval_rows = load_jsonl(run_dir / "eval_metrics.jsonl") if run_dir else []
