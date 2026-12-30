@@ -96,6 +96,19 @@ void shingle_hashes(const uint64_t* words, size_t n_words, uint64_t* out, size_t
     }
     *out_n = m;
 }
+void rolling_hashes_u64(const uint16_t* toks, size_t len, size_t n, uint64_t* out){
+    if(len < n || n == 0) return;
+    const uint64_t base = 1000003ULL;
+    uint64_t bn = 1ULL;
+    for(size_t i=0;i<n;i++) bn *= base;
+    uint64_t h = 0ULL;
+    for(size_t i=0;i<n;i++) h = h * base + (uint64_t)toks[i];
+    out[0] = h;
+    for(size_t i=n;i<len;i++){
+        h = (h * base + (uint64_t)toks[i]) - (uint64_t)toks[i-n] * bn;
+        out[i - n + 1] = h;
+    }
+}
 """
 
 
@@ -124,6 +137,11 @@ def _try_load_c_lib():
         lib.shingle_hashes.argtypes = [
             ctypes.POINTER(ctypes.c_uint64), ctypes.c_size_t,
             ctypes.POINTER(ctypes.c_uint64), ctypes.POINTER(ctypes.c_size_t),
+        ]
+        lib.rolling_hashes_u64.restype = None
+        lib.rolling_hashes_u64.argtypes = [
+            ctypes.POINTER(ctypes.c_uint16), ctypes.c_size_t,
+            ctypes.c_size_t, ctypes.POINTER(ctypes.c_uint64),
         ]
         return lib
     except Exception:
@@ -613,10 +631,19 @@ def _doc_rolling_hashes_u64(doc_tokens: np.ndarray, n: int) -> np.ndarray:
     L = len(doc_tokens)
     if L < n:
         return np.empty(0, dtype=np.uint64)
-    # Vectorized prefix polynomial hash mod 2^64 using uint64 wrap-around arithmetic:
-    # H[i] = sum_{k=0}^{i-1} t[k] * B^{i-1-k}; window [j, j+n) = H[j+n] - H[j] * B^n
-    # Compute in bounded chunks of 65536 if a single doc is huge.
     out = np.empty(L - n + 1, dtype=np.uint64)
+    lib = get_c_lib()
+    if lib is not None:
+        import ctypes
+
+        u16 = np.ascontiguousarray(doc_tokens, dtype=np.uint16)
+        lib.rolling_hashes_u64(
+            u16.ctypes.data_as(ctypes.POINTER(ctypes.c_uint16)),
+            ctypes.c_size_t(L),
+            ctypes.c_size_t(n),
+            out.ctypes.data_as(ctypes.POINTER(ctypes.c_uint64)),
+        )
+        return out
     b = int(_ROLLING_BASE)
     mask64 = (1 << 64) - 1
     bn = pow(b, n, 1 << 64)

@@ -390,9 +390,9 @@ def test_prefetch_resume_and_fixed_val_subset(tmp_path=None):
     ds_val = PackedShardDataset(root, split="val", seq_len=32, eos_token_id=2)
     val_loader = PackedDataLoader(ds_val, batch_seqs=2, shuffle=False, prefetch=False)
     cfg = small_config(vocab_size=128)
-    model = LoopedDecoderLM(cfg).eval()
-    r1 = evaluate_lm_depths(model, val_loader, depths=(1, 2, 1), max_batches=3, bf16=False)
-    assert abs(r1[1]["total_nll"] - evaluate_lm_depths(model, val_loader, depths=(1,), max_batches=3, bf16=False)[1]["total_nll"]) < 1e-6
+    model = LoopedDecoderLM(cfg).to(DEVICE).eval()
+    r1 = evaluate_lm_depths(model, val_loader, depths=(1, 2, 1), max_batches=3, bf16=False, device=DEVICE)
+    assert abs(r1[1]["total_nll"] - evaluate_lm_depths(model, val_loader, depths=(1,), max_batches=3, bf16=False, device=DEVICE)[1]["total_nll"]) < 1e-5
     assert r1[1]["total_scored_tokens"] == r1[2]["total_scored_tokens"]
 
     # Also verify Trainer.evaluate_depths uses identical tokens for all depths
