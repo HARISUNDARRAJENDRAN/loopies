@@ -110,7 +110,12 @@ def build_model_and_loaders(
     model = LoopedDecoderLM(model_cfg).to(device)
     if model_cfg.use_fp8_core:
         fp8_status = maybe_enable_fp8_core(model, model_cfg)
-        print("[runner] FP8 status:", fp8_status, flush=True)
+        try:
+            _out = getattr(sys, "__stdout__", None) or sys.stdout
+            _out.write(f"[runner] FP8 status: {fp8_status}\n")
+            _out.flush()
+        except Exception:
+            pass
     if train_cfg.compile_model and device.type == "cuda":
         model.compile_modules(mode="default")
 

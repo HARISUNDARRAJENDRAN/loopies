@@ -623,5 +623,11 @@ def finetune_on_reasoning(
             "steps": steps,
         }
         history.append(row)
-        print(f"[reasoning-ft] epoch {epoch}: loss={row['loss']} steps={steps}", flush=True)
+        try:
+            import sys
+            _out = getattr(sys, "__stdout__", None) or sys.stdout
+            _out.write(f"[reasoning-ft] epoch {epoch}: loss={row['loss']} steps={steps}\n")
+            _out.flush()
+        except Exception:
+            pass
     return history

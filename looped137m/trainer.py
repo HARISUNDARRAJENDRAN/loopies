@@ -113,7 +113,13 @@ class Trainer:
     # -- logging / status -------------------------------------------------
     def _log(self, msg: str) -> None:
         line = f"[{time.strftime('%Y-%m-%d %H:%M:%S')}] {msg}"
-        print(line, flush=True)
+        try:
+            import sys
+            out = getattr(sys, "__stdout__", None) or sys.stdout
+            out.write(line + "\n")
+            out.flush()
+        except Exception:
+            pass
         try:
             with open(self.train_log_path, "a", encoding="utf-8") as f:
                 f.write(line + "\n")

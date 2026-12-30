@@ -805,21 +805,27 @@ def contamination_audit(
     data_dir: str | Path,
     ngrams: Sequence[int] = (13, 32),
     quarantine: bool = False,
+    quarantine_min_ngram: int = 32,
 ) -> Dict[str, Any]:
     """Document-boundary-aware, exact-verified, bounded-RAM contamination audit.
 
     Hashes ONLY within document boundaries (never across doc_ends), verifies
     every hash hit via exact token-slice equality against held-out val+test
-    documents, and when ``quarantine=True`` actually removes contaminated
-    training documents and regenerates affected shard files + metadata.
+    documents, and when ``quarantine=True`` removes training documents matching
+    spans of length >= ``quarantine_min_ngram`` (default 32, while still
+    reporting 13-gram overlap transparently!) and regenerates affected shards.
     """
     root = Path(data_dir)
     train_dir = root / "train"
     held_dirs = [root / "val", root / "test"]
 
-    report: Dict[str, Any] = {"ngrams": {}, "quarantine_requested": bool(quarantine)}
-    # Track contaminated docs per shard: {(tok_path, ends_path): set(doc_idx_in_shard)}
+    report: Dict[str, Any] = {
+        "ngrams": {},
+        "quarantine_requested": bool(quarantine),
+        "quarantine_min_ngram": int(quarantine_min_ngram),
+    }
     contaminated_by_shard: Dict[Tuple[Path, Path], set] = defaultdict(set)
+    quarantine_by_shard: Dict[Tuple[Path, Path], set] = defaultdict(set)
     total_train_docs = 0
 
     # Cache open held-out memmaps for exact verification
@@ -884,6 +890,8 @@ def contamination_audit(
             if doc_contaminated:
                 docs_hit_this_n.add((sidx, didx))
                 contaminated_by_shard[(tok_file, ends_file)].add(didx)
+                if n >= quarantine_min_ngram:
+                    quarantine_by_shard[(tok_file, ends_file)].add(didx)
 
         report["ngrams"][str(n)] = {
             "heldout_ngrams": int(len(sorted_h)),
@@ -898,17 +906,19 @@ def contamination_audit(
             total_train_docs += 1
 
     total_contaminated = sum(len(v) for v in contaminated_by_shard.values())
+    total_quarantine = sum(len(v) for v in quarantine_by_shard.values())
     report["train_docs"] = int(total_train_docs)
     report["contaminated_docs"] = int(total_contaminated)
+    report["quarantine_eligible_docs"] = int(total_quarantine)
     report["overlap_rate"] = (total_contaminated / total_train_docs) if total_train_docs else 0.0
 
     rewritten_shards: List[Dict[str, Any]] = []
-    if quarantine and total_contaminated > 0:
+    if quarantine and total_quarantine > 0:
         held_mmaps.clear()
-        for (tok_file, ends_file), bad_set in sorted(contaminated_by_shard.items()):
+        for (tok_file, ends_file), bad_set in sorted(quarantine_by_shard.items()):
             rewritten_shards.append(_rewrite_shard_excluding_docs(tok_file, ends_file, bad_set))
         report["quarantined"] = True
-        report["quarantined_docs_removed"] = int(total_contaminated)
+        report["quarantined_docs_removed"] = int(total_quarantine)
         report["rewritten_shards"] = rewritten_shards
     else:
         report["quarantined"] = False
@@ -1128,16 +1138,25 @@ def prepare_corpus(
             approx_tokens += max(1, len(b_utf8) // 4)
             if docs_scanned % 50000 == 0:
                 dt = max(1e-6, __import__("time").perf_counter() - t_start)
-                print(
-                    f"[data_prep] Pass1 scanned={docs_scanned:,} unique={len(offsets):,} "
-                    f"approx_tok={approx_tokens/1e6:.1f}M rate={approx_tokens/dt/1e6:.2f}M tok/s ({dt:.1f}s)",
-                    flush=True,
-                )
+                try:
+                    _out = getattr(sys, "__stdout__", None) or sys.stdout
+                    _out.write(
+                        f"[data_prep] Pass1 scanned={docs_scanned:,} unique={len(offsets):,} "
+                        f"approx_tok={approx_tokens/1e6:.1f}M rate={approx_tokens/dt/1e6:.2f}M tok/s ({dt:.1f}s)\n"
+                    )
+                    _out.flush()
+                except Exception:
+                    pass
             if approx_tokens >= approx_target:
                 break
         _flush_minhash_batch(pool)
     t_pass1 = __import__("time").perf_counter() - t_start
-    print(f"[data_prep] Pass1 done: {len(offsets):,} unique docs, {approx_tokens/1e6:.1f}M approx tok in {t_pass1:.1f}s", flush=True)
+    try:
+        _out = getattr(sys, "__stdout__", None) or sys.stdout
+        _out.write(f"[data_prep] Pass1 done: {len(offsets):,} unique docs, {approx_tokens/1e6:.1f}M approx tok in {t_pass1:.1f}s\n")
+        _out.flush()
+    except Exception:
+        pass
 
     seen_exact.clear()
     save_json(

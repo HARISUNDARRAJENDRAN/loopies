@@ -224,6 +224,16 @@ def expand_config_matrix(matrix: Optional[Dict[str, List[Any]]] = None) -> List[
     return combos
 
 
+def _safe_print(msg: str) -> None:
+    try:
+        import sys
+        out = getattr(sys, "__stdout__", None) or sys.stdout
+        out.write(msg + "\n")
+        out.flush()
+    except Exception:
+        pass
+
+
 def benchmark_matrix(
     model_factory: Callable[[ModelConfig, TrainConfig], torch.nn.Module],
     loader_factory: Callable[[TrainConfig], Any],
@@ -260,7 +270,7 @@ def benchmark_matrix(
             model_cfg.attn_backend = combo["attn_backend"]
         if "compile_model" in combo:
             train_cfg.compile_model = bool(combo["compile_model"])
-        print(f"[benchmark] config: {combo}", flush=True)
+        _safe_print(f"[benchmark] config: {combo}")
         try:
             model = model_factory(model_cfg, train_cfg)
             loader = loader_factory(train_cfg)
@@ -275,7 +285,7 @@ def benchmark_matrix(
         except Exception as exc:
             result = BenchmarkResult(config=dict(combo), error=repr(exc))
         results.append(result)
-        print(f"[benchmark] -> ok={result.ok} oom={result.oom} tok/s={result.median_input_tok_per_sec} err={result.error}", flush=True)
+        _safe_print(f"[benchmark] -> ok={result.ok} oom={result.oom} tok/s={result.median_input_tok_per_sec} err={result.error}")
         del_model = None  # keep reference until next iteration frees it implicitly
         _ = del_model
 
@@ -288,7 +298,7 @@ def benchmark_matrix(
         entry["rank"] = rank
     if output_path is not None:
         save_json(output_path, {"results": ranked})
-        print(f"[benchmark] ranked results saved to {output_path}", flush=True)
+        _safe_print(f"[benchmark] ranked results saved to {output_path}")
     return ranked
 
 
