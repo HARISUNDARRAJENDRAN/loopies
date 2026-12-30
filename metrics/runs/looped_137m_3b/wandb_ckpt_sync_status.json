@@ -1,0 +1,12 @@
+{
+  "state": "uploading",
+  "last_uploaded_step": 2000,
+  "last_best_step": 2000,
+  "last_final_step": -1,
+  "last_artifact": "hsundar080506-sri-ramachandra-institute-of-higher-educa/looped-137m-pretrain/looped_137m_3b-ckpt:v1",
+  "last_best_artifact": "hsundar080506-sri-ramachandra-institute-of-higher-educa/looped-137m-pretrain/looped_137m_3b-best:v0",
+  "last_size_bytes": 1642511987,
+  "failed_uploads": 0,
+  "last_error": null,
+  "updated_at": 1798655205.1300159
+}

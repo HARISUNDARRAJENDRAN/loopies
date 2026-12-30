@@ -23,6 +23,7 @@ out = {
     "job": json.loads(job_p.read_text()) if job_p.exists() else None,
     "live": json.loads((run_dir / "live_status.json").read_text()) if (run_dir / "live_status.json").exists() else None,
     "hf_sync": json.loads((run_dir / "hf_sync_status.json").read_text()) if (run_dir / "hf_sync_status.json").exists() else None,
+    "wandb_sync": json.loads((run_dir / "wandb_ckpt_sync_status.json").read_text()) if (run_dir / "wandb_ckpt_sync_status.json").exists() else None,
     "evals": [],
     "metrics": [],
 }
@@ -79,6 +80,8 @@ def main() -> int:
         (run_dir / "live_status.json").write_text(json.dumps(data["live"], indent=2), encoding="utf-8")
     if data.get("hf_sync"):
         (run_dir / "hf_sync_status.json").write_text(json.dumps(data["hf_sync"], indent=2), encoding="utf-8")
+    if data.get("wandb_sync"):
+        (run_dir / "wandb_ckpt_sync_status.json").write_text(json.dumps(data["wandb_sync"], indent=2), encoding="utf-8")
     if data.get("evals") is not None:
         (run_dir / "eval_metrics.jsonl").write_text(
             "\n".join(json.dumps(x) for x in data["evals"]) + ("\n" if data["evals"] else ""),
@@ -92,12 +95,15 @@ def main() -> int:
 
     live = data.get("live") or {}
     hf = data.get("hf_sync") or {}
+    wb = data.get("wandb_sync") or {}
     job = data.get("job") or {}
     print(
         f"Synced looped_137m_3b: job={job.get('state')} step={live.get('step')}/45777 "
         f"tokens={live.get('tokens_seen')} loss={live.get('loss_unsmoothed')} "
         f"tok_s={live.get('input_tok_per_sec')} vram={live.get('vram_peak_gb')} "
-        f"evals={len(data.get('evals') or [])} hf_state={hf.get('state')} hf_step={hf.get('last_uploaded_step')} hf_err={hf.get('last_error')}"
+        f"evals={len(data.get('evals') or [])} "
+        f"wandb_ckpt_state={wb.get('state')} wandb_step={wb.get('last_uploaded_step')} wandb_best={wb.get('last_best_step')} "
+        f"hf_state={hf.get('state')} hf_step={hf.get('last_uploaded_step')}"
     )
     subprocess.check_call([sys.executable, str(ROOT / "scripts" / "build_dashboard.py")])
     return 0
