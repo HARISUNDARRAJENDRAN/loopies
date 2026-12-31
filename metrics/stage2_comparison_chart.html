@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans, system-ui, -apple-system, sans-serif);
+    color: var(--foreground);
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  @media (max-width: 580px) {
+    .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius, 8px);
+    padding: 12px 14px;
+  }
+  .kpi-label {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted-foreground);
+  }
+  .kpi-val {
+    font-size: 19px;
+    font-weight: 700;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    margin-top: 4px;
+    color: var(--foreground);
+  }
+  .kpi-delta {
+    font-size: 11px;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    color: var(--success, #22c55e);
+    margin-top: 2px;
+  }
+  .charts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+  @media (max-width: 640px) {
+    .charts { grid-template-columns: 1fr; }
+  }
+  .chart-title {
+    font-size: 12.5px;
+    font-weight: 600;
+    margin: 0 0 4px 0;
+  }
+  .chart-sub {
+    font-size: 11px;
+    color: var(--muted-foreground);
+    margin: 0 0 8px 0;
+  }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 11px;
+    color: var(--muted-foreground);
+    margin-top: 6px;
+  }
+  .leg-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .swatch {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    display: inline-block;
+  }
+  svg text {
+    fill: var(--muted-foreground);
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 10px;
+  }
+  svg .grid {
+    stroke: var(--border);
+    stroke-width: 1;
+    stroke-dasharray: 3,3;
+  }
+  svg .axis {
+    stroke: var(--border);
+    stroke-width: 1;
+  }
+</style>
+</head>
+<body>
+  <div class="kpis">
+    <div class="card">
+      <div class="kpi-label">FineWeb-Edu 5M Val (T=3)</div>
+      <div class="kpi-val">3.0027</div>
+      <div class="kpi-delta">-0.0241 nats · PPL 20.63→20.14</div>
+    </div>
+    <div class="card">
+      <div class="kpi-label">WikiText-103 Full (T=3)</div>
+      <div class="kpi-val">3.5616</div>
+      <div class="kpi-delta">-0.1665 nats · PPL 41.60→35.22</div>
+    </div>
+    <div class="card">
+      <div class="kpi-label">96-Item Base Bench (SWA)</div>
+      <div class="kpi-val">11.46%</div>
+      <div class="kpi-delta">2.2× baseline (5/96 → 11/96)</div>
+    </div>
+    <div class="card">
+      <div class="kpi-label">Greedy-32 rep4 (SWA, T=3)</div>
+      <div class="kpi-val">20.69%</div>
+      <div class="kpi-delta">-23.8% rel (27.16% → 20.69%)</div>
+    </div>
+  </div>
+
+  <div class="charts">
+    <div class="card">
+      <div class="chart-title">Full 5M FineWeb-Edu Val Loss vs Recurrent Depth (T=1..16)</div>
+      <div class="chart-sub">4,990,362 identical targets · Stage-1 3.000B vs Stage-2 3.500B</div>
+      <svg id="svg-val-depth" width="100%" height="200" viewBox="0 0 340 200"></svg>
+      <div class="legend">
+        <span class="leg-item"><span class="swatch" style="background:var(--chart-1)"></span>Stage-1 3.0B (step 45,777)</span>
+        <span class="leg-item"><span class="swatch" style="background:var(--chart-2)"></span>Stage-2 3.5B (step 53,407)</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="chart-title">Full WikiText-103 Loss vs Recurrent Depth (T=1..16)</div>
+      <div class="chart-sub">301,079 targets · strictly stride-1 13-gram decontaminated</div>
+      <svg id="svg-wt-depth" width="100%" height="200" viewBox="0 0 340 200"></svg>
+      <div class="legend">
+        <span class="leg-item"><span class="swatch" style="background:var(--chart-1)"></span>Stage-1 3.0B (step 45,777)</span>
+        <span class="leg-item"><span class="swatch" style="background:var(--chart-2)"></span>Stage-2 3.5B (step 53,407)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="charts">
+    <div class="card">
+      <div class="chart-title">Stage-2 Cooldown Val Trajectory (2.09M Identical Targets)</div>
+      <div class="chart-sub">Continuous cosine 6e-5 → 1e-5 · monotonic drop across T=1..4</div>
+      <svg id="svg-traj" width="100%" height="190" viewBox="0 0 340 190"></svg>
+      <div class="legend">
+        <span class="leg-item"><span class="swatch" style="background:var(--chart-1)"></span>T=1</span>
+        <span class="leg-item"><span class="swatch" style="background:var(--chart-3)"></span>T=2</span>
+        <span class="leg-item"><span class="swatch" style="background:var(--chart-2)"></span>T=3 (opt)</span>
+        <span class="leg-item"><span class="swatch" style="background:var(--chart-4)"></span>T=4</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="chart-title">Baseline vs Final vs 5-Ckpt FP32 SWA (T=3)</div>
+      <div class="chart-sub">96-item exact match (↑ higher better) &amp; greedy-32 rep4 (↓ lower better)</div>
+      <svg id="svg-bars" width="100%" height="190" viewBox="0 0 340 190"></svg>
+      <div class="legend">
+        <span class="leg-item"><span class="swatch" style="background:var(--chart-1)"></span>3.0B Base</span>
+        <span class="leg-item"><span class="swatch" style="background:var(--chart-3)"></span>3.5B Final</span>
+        <span class="leg-item"><span class="swatch" style="background:var(--chart-2)"></span>3.5B SWA (Winner)</span>
+      </div>
+    </div>
+  </div>
+
+<script>
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, text) {
+  const n = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, String(v));
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+
+function drawLineChart(svgId, seriesList, xTicks, yMin, yMax, xFmt) {
+  const svg = document.getElementById(svgId);
+  const W = 340, H = parseInt(svg.getAttribute("height"), 10);
+  const pad = { l: 42, r: 12, t: 10, b: 26 };
+  const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+  const xMin = Math.min(...xTicks), xMax = Math.max(...xTicks);
+  const sx = x => pad.l + ((x - xMin) / (xMax - xMin)) * pw;
+  const sy = y => pad.t + (1 - (y - yMin) / (yMax - yMin)) * ph;
+
+  // Grid & Y labels
+  for (let i = 0; i <= 4; i++) {
+    const yv = yMin + (i / 4) * (yMax - yMin);
+    const yp = sy(yv);
+    svg.appendChild(el("line", { x1: pad.l, y1: yp, x2: W - pad.r, y2: yp, class: "grid" }));
+    svg.appendChild(el("text", { x: pad.l - 5, y: yp + 3, "text-anchor": "end" }, yv.toFixed(2)));
+  }
+  svg.appendChild(el("line", { x1: pad.l, y1: H - pad.b, x2: W - pad.r, y2: H - pad.b, class: "axis" }));
+  xTicks.forEach(xt => {
+    const xp = sx(xt);
+    svg.appendChild(el("text", { x: xp, y: H - 8, "text-anchor": "middle" }, xFmt ? xFmt(xt) : String(xt)));
+  });
+
+  seriesList.forEach(s => {
+    const d = s.pts.map((p, i) => `${i === 0 ? "M" : "L"}${sx(p[0]).toFixed(1)},${sy(p[1]).toFixed(1)}`).join(" ");
+    svg.appendChild(el("path", { d, fill: "none", stroke: s.color, "stroke-width": s.w || 2.2 }));
+    s.pts.forEach(p => {
+      svg.appendChild(el("circle", { cx: sx(p[0]), cy: sy(p[1]), r: s.r || 2.8, fill: s.color }));
+    });
+  });
+}
+
+// 1. FineWeb-Edu 5M Val T=1..16
+drawLineChart("svg-val-depth", [
+  { color: "var(--chart-1)", pts: [[1,3.1021],[2,3.0368],[3,3.0268],[4,3.0284],[6,3.0416],[8,3.0578],[12,3.0858],[16,3.1051]] },
+  { color: "var(--chart-2)", pts: [[1,3.0781],[2,3.0127],[3,3.0027],[4,3.0043],[6,3.0176],[8,3.0338],[12,3.0615],[16,3.0805]] },
+], [1, 2, 4, 8, 12, 16], 2.99, 3.12, t => "T=" + t);
+
+// 2. WikiText-103 Full T=1..16
+drawLineChart("svg-wt-depth", [
+  { color: "var(--chart-1)", pts: [[1,3.8304],[2,3.7434],[3,3.7281],[4,3.7297],[6,3.7468],[8,3.7684],[12,3.8066],[15,3.8263],[16,3.8313]] },
+  { color: "var(--chart-2)", pts: [[1,3.6688],[2,3.5773],[3,3.5616],[4,3.5627],[6,3.5800],[8,3.6020],[12,3.6402],[15,3.6597]] },
+], [1, 2, 4, 8, 12, 16], 3.53, 3.86, t => "T=" + t);
+
+// 3. Stage-2 cooldown trajectory
+const steps = [45.0, 46.0, 47.0, 48.0, 48.5, 49.0, 49.5, 50.0, 50.5, 51.0, 51.5, 52.0, 52.5];
+const t1 = [3.1281, 3.1206, 3.1170, 3.1153, 3.1128, 3.1108, 3.1085, 3.1067, 3.1041, 3.1025, 3.1009, 3.0992, 3.0984];
+const t2 = [3.0637, 3.0562, 3.0525, 3.0505, 3.0478, 3.0457, 3.0436, 3.0415, 3.0387, 3.0371, 3.0357, 3.0342, 3.0331];
+const t3 = [3.0536, 3.0463, 3.0426, 3.0408, 3.0380, 3.0358, 3.0337, 3.0313, 3.0287, 3.0268, 3.0256, 3.0243, 3.0231];
+const t4 = [3.0550, 3.0479, 3.0443, 3.0427, 3.0397, 3.0376, 3.0354, 3.0328, 3.0304, 3.0282, 3.0273, 3.0259, 3.0246];
+drawLineChart("svg-traj", [
+  { color: "var(--chart-1)", pts: steps.map((s,i)=>[s,t1[i]]), r: 2.0 },
+  { color: "var(--chart-3)", pts: steps.map((s,i)=>[s,t2[i]]), r: 2.0 },
+  { color: "var(--chart-2)", pts: steps.map((s,i)=>[s,t3[i]]), r: 2.5, w: 2.6 },
+  { color: "var(--chart-4)", pts: steps.map((s,i)=>[s,t4[i]]), r: 1.8, w: 1.6 },
+], [45, 47, 49, 51, 52.5], 3.015, 3.135, s => s + "k");
+
+// 4. Grouped Bar Chart: Entity Binding, 96-Bench Agg, Greedy rep4
+const bsvg = document.getElementById("svg-bars");
+const groups = [
+  { label: "Entity Bind ↑", vals: [6.25, 21.88, 21.88] },
+  { label: "96-Bench ↑",    vals: [5.21,  9.38, 11.46] },
+  { label: "Python Pre ↑",  vals: [9.38,  6.25, 12.50] },
+  { label: "rep4 Loop ↓",   vals: [27.16, 21.55, 20.69] },
+];
+const colors = ["var(--chart-1)", "var(--chart-3)", "var(--chart-2)"];
+const bw = 340, bh = 190, bp = { l: 34, r: 8, t: 14, b: 28 };
+const yMaxB = 30;
+const syB = v => bp.t + (1 - v / yMaxB) * (bh - bp.t - bp.b);
+for (let v = 0; v <= 30; v += 10) {
+  const yp = syB(v);
+  bsvg.appendChild(el("line", { x1: bp.l, y1: yp, x2: bw - bp.r, y2: yp, class: "grid" }));
+  bsvg.appendChild(el("text", { x: bp.l - 4, y: yp + 3, "text-anchor": "end" }, v + "%"));
+}
+const gw = (bw - bp.l - bp.r) / groups.length;
+groups.forEach((g, gi) => {
+  const gx = bp.l + gi * gw + 8;
+  const barW = 16;
+  g.vals.forEach((v, vi) => {
+    const h = (v / yMaxB) * (bh - bp.t - bp.b);
+    const x = gx + vi * (barW + 3);
+    const y = syB(v);
+    bsvg.appendChild(el("rect", { x, y, width: barW, height: h, rx: 2, fill: colors[vi] }));
+    bsvg.appendChild(el("text", { x: x + barW / 2, y: y - 3, "text-anchor": "middle", style: "font-size:8.5px" }, v.toFixed(1)));
+  });
+  bsvg.appendChild(el("text", { x: gx + 26, y: bh - 8, "text-anchor": "middle", style: "font-size:9.5px" }, g.label));
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+{
+  "created_at": 1798703053.4938738,
+  "elapsed_s": 640.7,
+  "tokenizer": "HuggingFaceTB/SmolLM2-135M",
+  "tokenizer_revision": "93efa2f097d58c2a74874c7e644dbc9b0cee75a2",
+  "eos_token_id": 0,
+  "total_tokens": 510001028,
+  "shards": [
+    {
+      "index": 0,
+      "tokens": 100576859,
+      "docs": 98323
+    },
+    {
+      "index": 1,
+      "tokens": 101704670,
+      "docs": 98698
+    },
+    {
+      "index": 2,
+      "tokens": 102072551,
+      "docs": 99078
+    },
+    {
+      "index": 3,
+      "tokens": 103752984,
+      "docs": 99768
+    },
+    {
+      "index": 4,
+      "tokens": 101893964,
+      "docs": 98760
+    }
+  ],
+  "sources_tokens": {
+    "fineweb_fresh": 435983388,
+    "wikipedia_decontam": 35700427,
+    "finemath": 25500484,
+    "python_raw": 12816729
+  },
+  "sources_docs_kept": {
+    "fineweb_fresh": 419628,
+    "wikipedia_decontam": 49629,
+    "finemath": 16425,
+    "python_raw": 8945
+  },
+  "sources_dropped_contam": {
+    "fineweb_fresh": 7355,
+    "wikipedia_decontam": 1795,
+    "finemath": 177,
+    "python_raw": 18
+  },
+  "sources_dropped_rep": {
+    "fineweb_fresh": 1,
+    "wikipedia_decontam": 47,
+    "finemath": 169,
+    "python_raw": 34
+  },
+  "sources_dropped_dup": {
+    "fineweb_fresh": 725,
+    "wikipedia_decontam": 0,
+    "finemath": 0,
+    "python_raw": 0
+  },
+  "decontam_eval_tokens": {
+    "val": 5000450,
+    "test": 5000816,
+    "wikitext103": 302656
+  },
+  "decontam_index_sizes": {
+    "ngram_13": 10116943,
+    "ngram_32": 9961216
+  }
+}

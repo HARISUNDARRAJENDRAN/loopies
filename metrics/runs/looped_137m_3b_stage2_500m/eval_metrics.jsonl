@@ -1,0 +1,14 @@
+{"step": 46000, "tokens_seen": 3014656000, "val_loss_T1": 3.120618, "val_loss_T2": 3.056175, "val_loss_T3": 3.046309, "val_loss_T4": 3.047875, "val_loss_mean": 3.067744}
+{"step": 46500, "tokens_seen": 3047424000, "val_loss_T1": 3.121267, "val_loss_T2": 3.056386, "val_loss_T3": 3.046619, "val_loss_T4": 3.048396, "val_loss_mean": 3.068167}
+{"step": 47000, "tokens_seen": 3080192000, "val_loss_T1": 3.117011, "val_loss_T2": 3.052475, "val_loss_T3": 3.042639, "val_loss_T4": 3.04427, "val_loss_mean": 3.064099}
+{"step": 47500, "tokens_seen": 3112960000, "val_loss_T1": 3.117134, "val_loss_T2": 3.052921, "val_loss_T3": 3.043232, "val_loss_T4": 3.044963, "val_loss_mean": 3.064563}
+{"step": 48000, "tokens_seen": 3145728000, "val_loss_T1": 3.115262, "val_loss_T2": 3.050457, "val_loss_T3": 3.040821, "val_loss_T4": 3.042717, "val_loss_mean": 3.062314}
+{"step": 48500, "tokens_seen": 3178496000, "val_loss_T1": 3.112764, "val_loss_T2": 3.047826, "val_loss_T3": 3.037976, "val_loss_T4": 3.039703, "val_loss_mean": 3.059567}
+{"step": 49000, "tokens_seen": 3211264000, "val_loss_T1": 3.110816, "val_loss_T2": 3.045684, "val_loss_T3": 3.035839, "val_loss_T4": 3.037586, "val_loss_mean": 3.057481}
+{"step": 49500, "tokens_seen": 3244032000, "val_loss_T1": 3.108458, "val_loss_T2": 3.043616, "val_loss_T3": 3.033742, "val_loss_T4": 3.035446, "val_loss_mean": 3.055315}
+{"step": 50000, "tokens_seen": 3276800000, "val_loss_T1": 3.106651, "val_loss_T2": 3.041492, "val_loss_T3": 3.031339, "val_loss_T4": 3.032757, "val_loss_mean": 3.05306}
+{"step": 50500, "tokens_seen": 3309568000, "val_loss_T1": 3.104124, "val_loss_T2": 3.038722, "val_loss_T3": 3.028729, "val_loss_T4": 3.030403, "val_loss_mean": 3.050495}
+{"step": 51000, "tokens_seen": 3342336000, "val_loss_T1": 3.102545, "val_loss_T2": 3.037075, "val_loss_T3": 3.026821, "val_loss_T4": 3.028209, "val_loss_mean": 3.048663}
+{"step": 51500, "tokens_seen": 3375104000, "val_loss_T1": 3.100873, "val_loss_T2": 3.035659, "val_loss_T3": 3.025641, "val_loss_T4": 3.027276, "val_loss_mean": 3.047362}
+{"step": 52000, "tokens_seen": 3407872000, "val_loss_T1": 3.099243, "val_loss_T2": 3.034233, "val_loss_T3": 3.024253, "val_loss_T4": 3.025877, "val_loss_mean": 3.045901}
+{"step": 52500, "tokens_seen": 3440640000, "val_loss_T1": 3.098403, "val_loss_T2": 3.033114, "val_loss_T3": 3.023073, "val_loss_T4": 3.024619, "val_loss_mean": 3.044802}
