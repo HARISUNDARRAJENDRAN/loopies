@@ -19,7 +19,11 @@ import torch
 
 
 class ContinuousCosineCooldownScheduler:
-    """Zero-warmup continuous cosine decay over `total_cooldown_steps` updates."""
+    """Zero-warmup continuous cosine decay over `total_cooldown_steps` updates.
+
+    Matches `WSDScheduler`'s exact Trainer interface (`step()` with no args,
+    `get_lr()`, `get_last_lr()`, `step_count`, `state_dict()`, `load_state_dict()`).
+    """
 
     def __init__(
         self,
@@ -34,6 +38,7 @@ class ContinuousCosineCooldownScheduler:
         self.lr_end = float(lr_end)
         self.total_cooldown_steps = max(1, int(total_cooldown_steps))
         self.start_global_step = int(start_global_step)
+        self._step_count = 0
         self.last_step = start_global_step
         self.last_lr = self.lr_for_step(start_global_step)
         self._apply(self.last_lr)
@@ -49,7 +54,12 @@ class ContinuousCosineCooldownScheduler:
         for group in self.optimizer.param_groups:
             group["lr"] = lr
 
-    def step(self, global_step: int) -> float:
+    def step(self, global_step: int | None = None) -> float:
+        if global_step is None:
+            self._step_count += 1
+            global_step = self.start_global_step + self._step_count
+        else:
+            self._step_count = max(0, int(global_step) - self.start_global_step)
         lr = self.lr_for_step(global_step)
         self._apply(lr)
         self.last_step = int(global_step)
@@ -57,7 +67,16 @@ class ContinuousCosineCooldownScheduler:
         return lr
 
     def get_lr(self) -> float:
+        if self.optimizer.param_groups:
+            return float(self.optimizer.param_groups[0]["lr"])
         return self.last_lr
+
+    def get_last_lr(self) -> List[float]:
+        return [float(g["lr"]) for g in self.optimizer.param_groups]
+
+    @property
+    def step_count(self) -> int:
+        return self._step_count
 
     def state_dict(self) -> Dict[str, object]:
         return {
@@ -66,6 +85,7 @@ class ContinuousCosineCooldownScheduler:
             "lr_end": self.lr_end,
             "total_cooldown_steps": self.total_cooldown_steps,
             "start_global_step": self.start_global_step,
+            "step_count": self._step_count,
             "last_step": self.last_step,
             "last_lr": self.last_lr,
         }
@@ -76,7 +96,8 @@ class ContinuousCosineCooldownScheduler:
             self.lr_end = float(state["lr_end"])
             self.total_cooldown_steps = int(state["total_cooldown_steps"])
             self.start_global_step = int(state["start_global_step"])
-            self.last_step = int(state.get("last_step", self.start_global_step))
+            self._step_count = int(state.get("step_count", 0))
+            self.last_step = int(state.get("last_step", self.start_global_step + self._step_count))
             self.last_lr = self.lr_for_step(self.last_step)
             self._apply(self.last_lr)
         # Deliberately ignore legacy WSDScheduler state_dict when transitioning into Stage-2 cooldown.
