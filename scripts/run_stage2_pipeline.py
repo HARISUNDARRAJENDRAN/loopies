@@ -95,11 +95,11 @@ def eval_corpus_depths(
             with torch.amp.autocast("cuda", dtype=torch.bfloat16, enabled=(dev.type == "cuda")):
                 hidden, _ = model.forward_hidden(
                     b.tokens,
-                    num_passes=int(T),
+                    positions=b.positions,
                     cu_seqlens=b.cu_seqlens,
-                    max_seqlen=b.max_seqlen,
                     doc_ids=b.doc_ids,
-                    position_ids=b.position_ids,
+                    num_passes=int(T),
+                    max_seqlen=b.max_seqlen,
                 )
             # Chunk over sequence dimension to avoid huge [B, L, V] float32 allocation
             B, L, D = hidden.shape
@@ -182,8 +182,8 @@ def run_p0_eval_and_p1_stage2(log: Callable[[str], None] = print) -> Dict[str, A
     wt_dir = find_wt103_dir(data_root)
     val_ds = PackedShardDataset(data_root / "val", seq_len=1024, eos_token_id=eos_id)
     wt_ds = PackedShardDataset(wt_dir, seq_len=1024, eos_token_id=eos_id)
-    val_loader_eval = PackedDataLoader(val_ds, micro_batch_seqs=32, shuffle=False, shuffle_seed=0)
-    wt_loader_eval = PackedDataLoader(wt_ds, micro_batch_seqs=32, shuffle=False, shuffle_seed=0)
+    val_loader_eval = PackedDataLoader(val_ds, batch_seqs=32, shuffle=False, shuffle_seed=0, drop_last=False)
+    wt_loader_eval = PackedDataLoader(wt_ds, batch_seqs=32, shuffle=False, shuffle_seed=0, drop_last=False)
 
     block_depths = (1, 2, 3, 4, 6, 8, 12, 16)
     all_depths = tuple(range(1, 17))
@@ -317,35 +317,32 @@ def run_p0_eval_and_p1_stage2(log: Callable[[str], None] = print) -> Dict[str, A
     start_step = 45777
     target_step = start_step + cooldown_steps  # 53,407 (+500,039,680 tokens -> 3.500B total)
 
+    os.environ["WANDB_PROJECT"] = "looped-137m-pretrain"
     tcfg_d = dict(base_cfg_d["train_config"])
     tcfg_d.update(
         {
             "run_name": "looped_137m_3b_stage2_500m",
+            "output_dir": "/tmp/looped137m_runs",
             "total_updates": target_step,
+            "global_batch_seqs": 64,
             "micro_batch_seqs": 64,
-            "grad_accum_steps": 1,
             "min_depth": 1,
             "max_depth": 4,
             "eval_interval": 500,
             "eval_batches": 32,
             "eval_depths": (1, 2, 3, 4),
             "checkpoint_interval": 1000,
-            "keep_last_checkpoints": 3,
+            "keep_local_checkpoints": 3,
             "upload_to_hf": True,
             "hf_repo_id": REPO_ID,
-            "hf_rolling_only": True,
-            "hf_squash_every": 3,
-            "wandb_enabled": True,
-            "wandb_project": "looped-137m-pretrain",
-            "wandb_run_name": "looped_137m_3b_stage2_500m",
             "max_session_seconds": 36000,
         }
     )
-    tcfg = TrainConfig(**tcfg_d)
+    tcfg = TrainConfig.from_dict(tcfg_d)
 
     s2_train_ds = PackedShardDataset(s2_data_dir / "train", seq_len=1024, eos_token_id=eos_id)
-    s2_train_loader = PackedDataLoader(s2_train_ds, micro_batch_seqs=64, shuffle=True, shuffle_seed=20261231)
-    s2_val_loader = PackedDataLoader(val_ds, micro_batch_seqs=64, shuffle=False, shuffle_seed=0)
+    s2_train_loader = PackedDataLoader(s2_train_ds, batch_seqs=64, shuffle=True, shuffle_seed=20261231, drop_last=True)
+    s2_val_loader = PackedDataLoader(val_ds, batch_seqs=64, shuffle=False, shuffle_seed=0, drop_last=False)
 
     model = LoopedDecoderLM(mcfg).to("cuda")
     model.compile_modules(mode="default")
@@ -356,14 +353,12 @@ def run_p0_eval_and_p1_stage2(log: Callable[[str], None] = print) -> Dict[str, A
         train_cfg=tcfg,
         train_loader=s2_train_loader,
         val_loader=s2_val_loader,
-        run_dir=run_s2,
-        device=torch.device("cuda"),
     )
     trainer.resume_from_checkpoint(baseline_ckpt)
     assert trainer.step == start_step, f"Expected step {start_step}, got {trainer.step}"
 
     # CRITICAL: Reset dataloader to fresh Stage-2 510M corpus (never inherit Stage-1 shard cursor)
-    trainer.train_loader = PackedDataLoader(s2_train_ds, micro_batch_seqs=64, shuffle=True, shuffle_seed=20261231)
+    trainer.train_loader = PackedDataLoader(s2_train_ds, batch_seqs=64, shuffle=True, shuffle_seed=20261231, drop_last=True)
     trainer._train_iter = None
     # CRITICAL: Install ContinuousCosineCooldownScheduler (6e-5 -> 1e-5, zero warmup, ignoring legacy WSD)
     trainer.scheduler = ContinuousCosineCooldownScheduler(
