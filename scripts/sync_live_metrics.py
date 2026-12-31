@@ -83,13 +83,41 @@ def main() -> int:
     if data.get("wandb_sync"):
         (run_dir / "wandb_ckpt_sync_status.json").write_text(json.dumps(data["wandb_sync"], indent=2), encoding="utf-8")
     if data.get("evals") is not None:
-        (run_dir / "eval_metrics.jsonl").write_text(
-            "\n".join(json.dumps(x) for x in data["evals"]) + ("\n" if data["evals"] else ""),
+        ev_path = run_dir / "eval_metrics.jsonl"
+        merged_ev = {}
+        if ev_path.exists():
+            for line in ev_path.read_text(encoding="utf-8").splitlines():
+                if line.strip():
+                    row = json.loads(line)
+                    if row.get("step") is not None:
+                        merged_ev[int(row["step"])] = row
+        for row in data["evals"]:
+            if row.get("step") is not None:
+                merged_ev[int(row["step"])] = row
+        ev_sorted = [merged_ev[k] for k in sorted(merged_ev)]
+        ev_path.write_text(
+            "\n".join(json.dumps(x) for x in ev_sorted) + ("\n" if ev_sorted else ""),
             encoding="utf-8",
         )
     if data.get("metrics") is not None:
-        (run_dir / "metrics.jsonl").write_text(
-            "\n".join(json.dumps(x) for x in data["metrics"]) + ("\n" if data["metrics"] else ""),
+        m_path = run_dir / "metrics.jsonl"
+        merged_m = {}
+        if m_path.exists():
+            for line in m_path.read_text(encoding="utf-8").splitlines():
+                if line.strip():
+                    row = json.loads(line)
+                    if row.get("step") is not None:
+                        merged_m[int(row["step"])] = row
+        for row in data["metrics"]:
+            if row.get("step") is not None:
+                merged_m[int(row["step"])] = row
+        m_sorted = [merged_m[k] for k in sorted(merged_m)]
+        stride = max(1, len(m_sorted) // 450)
+        m_out = m_sorted[::stride]
+        if m_sorted and m_out[-1]["step"] != m_sorted[-1]["step"]:
+            m_out.append(m_sorted[-1])
+        m_path.write_text(
+            "\n".join(json.dumps(x) for x in m_out) + ("\n" if m_out else ""),
             encoding="utf-8",
         )
 
