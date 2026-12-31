@@ -1,0 +1,776 @@
+{
+  "step": 45000,
+  "val_16k": {
+    "1": {
+      "loss": 3.78237,
+      "ppl": 43.92,
+      "scored_tokens": 16358,
+      "top1_acc": 0.3532,
+      "top5_acc": 0.5669,
+      "mean_entropy": 3.7887,
+      "mean_max_prob": 0.3641,
+      "calibration_gap_maxp_minus_top1": 0.0109,
+      "h_norms_mean": [
+        6.451
+      ],
+      "delta_norms_mean": [
+        2.5928
+      ],
+      "buckets": {
+        "pos_0_63": {
+          "nll": 4.0419,
+          "count": 1660
+        },
+        "pos_64_255": {
+          "nll": 3.6909,
+          "count": 4452
+        },
+        "pos_256_511": {
+          "nll": 3.6839,
+          "count": 4598
+        },
+        "pos_512_1023": {
+          "nll": 3.8584,
+          "count": 5648
+        },
+        "in_ctx_repeat_tok": {
+          "nll": 2.2142,
+          "count": 8630
+        },
+        "in_ctx_new_tok": {
+          "nll": 5.5335,
+          "count": 7728
+        },
+        "digit_tok": {
+          "nll": 1.5218,
+          "count": 1166
+        },
+        "code_sym_tok": {
+          "nll": 1.7421,
+          "count": 815
+        },
+        "eos_tok": {
+          "nll": 3.492,
+          "count": 10
+        },
+        "rare_id_gt15k": {
+          "nll": 6.5088,
+          "count": 1774
+        }
+      }
+    },
+    "2": {
+      "loss": 3.73506,
+      "ppl": 41.891,
+      "scored_tokens": 16358,
+      "top1_acc": 0.3587,
+      "top5_acc": 0.5725,
+      "mean_entropy": 3.7128,
+      "mean_max_prob": 0.3718,
+      "calibration_gap_maxp_minus_top1": 0.0131,
+      "h_norms_mean": [
+        6.451,
+        8.079
+      ],
+      "delta_norms_mean": [
+        2.5928,
+        0.3699
+      ],
+      "buckets": {
+        "pos_0_63": {
+          "nll": 3.9856,
+          "count": 1660
+        },
+        "pos_64_255": {
+          "nll": 3.6401,
+          "count": 4452
+        },
+        "pos_256_511": {
+          "nll": 3.6352,
+          "count": 4598
+        },
+        "pos_512_1023": {
+          "nll": 3.8176,
+          "count": 5648
+        },
+        "in_ctx_repeat_tok": {
+          "nll": 2.1734,
+          "count": 8630
+        },
+        "in_ctx_new_tok": {
+          "nll": 5.479,
+          "count": 7728
+        },
+        "digit_tok": {
+          "nll": 1.492,
+          "count": 1166
+        },
+        "code_sym_tok": {
+          "nll": 1.7087,
+          "count": 815
+        },
+        "eos_tok": {
+          "nll": 3.5817,
+          "count": 10
+        },
+        "rare_id_gt15k": {
+          "nll": 6.4502,
+          "count": 1774
+        }
+      }
+    },
+    "3": {
+      "loss": 3.72809,
+      "ppl": 41.599,
+      "scored_tokens": 16358,
+      "top1_acc": 0.3612,
+      "top5_acc": 0.5724,
+      "mean_entropy": 3.7118,
+      "mean_max_prob": 0.3722,
+      "calibration_gap_maxp_minus_top1": 0.011,
+      "h_norms_mean": [
+        6.451,
+        8.079,
+        9.122
+      ],
+      "delta_norms_mean": [
+        2.5928,
+        0.3699,
+        0.1744
+      ],
+      "buckets": {
+        "pos_0_63": {
+          "nll": 3.9738,
+          "count": 1660
+        },
+        "pos_64_255": {
+          "nll": 3.6343,
+          "count": 4452
+        },
+        "pos_256_511": {
+          "nll": 3.6259,
+          "count": 4598
+        },
+        "pos_512_1023": {
+          "nll": 3.8129,
+          "count": 5648
+        },
+        "in_ctx_repeat_tok": {
+          "nll": 2.1673,
+          "count": 8630
+        },
+        "in_ctx_new_tok": {
+          "nll": 5.471,
+          "count": 7728
+        },
+        "digit_tok": {
+          "nll": 1.4822,
+          "count": 1166
+        },
+        "code_sym_tok": {
+          "nll": 1.7112,
+          "count": 815
+        },
+        "eos_tok": {
+          "nll": 3.663,
+          "count": 10
+        },
+        "rare_id_gt15k": {
+          "nll": 6.4399,
+          "count": 1774
+        }
+      }
+    },
+    "4": {
+      "loss": 3.73061,
+      "ppl": 41.705,
+      "scored_tokens": 16358,
+      "top1_acc": 0.3621,
+      "top5_acc": 0.5727,
+      "mean_entropy": 3.7145,
+      "mean_max_prob": 0.372,
+      "calibration_gap_maxp_minus_top1": 0.0099,
+      "h_norms_mean": [
+        6.451,
+        8.079,
+        9.122,
+        9.786
+      ],
+      "delta_norms_mean": [
+        2.5928,
+        0.3699,
+        0.1744,
+        0.1011
+      ],
+      "buckets": {
+        "pos_0_63": {
+          "nll": 3.9707,
+          "count": 1660
+        },
+        "pos_64_255": {
+          "nll": 3.6374,
+          "count": 4452
+        },
+        "pos_256_511": {
+          "nll": 3.6271,
+          "count": 4598
+        },
+        "pos_512_1023": {
+          "nll": 3.8178,
+          "count": 5648
+        },
+        "in_ctx_repeat_tok": {
+          "nll": 2.1676,
+          "count": 8630
+        },
+        "in_ctx_new_tok": {
+          "nll": 5.476,
+          "count": 7728
+        },
+        "digit_tok": {
+          "nll": 1.4794,
+          "count": 1166
+        },
+        "code_sym_tok": {
+          "nll": 1.7154,
+          "count": 815
+        },
+        "eos_tok": {
+          "nll": 3.7239,
+          "count": 10
+        },
+        "rare_id_gt15k": {
+          "nll": 6.4481,
+          "count": 1774
+        }
+      }
+    },
+    "6": {
+      "loss": 3.74421,
+      "ppl": 42.276,
+      "scored_tokens": 16358,
+      "top1_acc": 0.3591,
+      "top5_acc": 0.5705,
+      "mean_entropy": 3.7109,
+      "mean_max_prob": 0.3719,
+      "calibration_gap_maxp_minus_top1": 0.0128,
+      "h_norms_mean": [
+        6.451,
+        8.079,
+        9.122,
+        9.786,
+        10.22,
+        10.516
+      ],
+      "delta_norms_mean": [
+        2.5928,
+        0.3699,
+        0.1744,
+        0.1011,
+        0.0659,
+        0.0466
+      ],
+      "buckets": {
+        "pos_0_63": {
+          "nll": 3.9758,
+          "count": 1660
+        },
+        "pos_64_255": {
+          "nll": 3.652,
+          "count": 4452
+        },
+        "pos_256_511": {
+          "nll": 3.6395,
+          "count": 4598
+        },
+        "pos_512_1023": {
+          "nll": 3.834,
+          "count": 5648
+        },
+        "in_ctx_repeat_tok": {
+          "nll": 2.1749,
+          "count": 8630
+        },
+        "in_ctx_new_tok": {
+          "nll": 5.4966,
+          "count": 7728
+        },
+        "digit_tok": {
+          "nll": 1.4806,
+          "count": 1166
+        },
+        "code_sym_tok": {
+          "nll": 1.7167,
+          "count": 815
+        },
+        "eos_tok": {
+          "nll": 3.7977,
+          "count": 10
+        },
+        "rare_id_gt15k": {
+          "nll": 6.4796,
+          "count": 1774
+        }
+      }
+    },
+    "8": {
+      "loss": 3.75997,
+      "ppl": 42.947,
+      "scored_tokens": 16358,
+      "top1_acc": 0.3585,
+      "top5_acc": 0.5701,
+      "mean_entropy": 3.7094,
+      "mean_max_prob": 0.3716,
+      "calibration_gap_maxp_minus_top1": 0.0131,
+      "h_norms_mean": [
+        6.451,
+        8.079,
+        9.122,
+        9.786,
+        10.22,
+        10.516,
+        10.725,
+        10.873
+      ],
+      "delta_norms_mean": [
+        2.5928,
+        0.3699,
+        0.1744,
+        0.1011,
+        0.0659,
+        0.0466,
+        0.0348,
+        0.0269
+      ],
+      "buckets": {
+        "pos_0_63": {
+          "nll": 3.9859,
+          "count": 1660
+        },
+        "pos_64_255": {
+          "nll": 3.6685,
+          "count": 4452
+        },
+        "pos_256_511": {
+          "nll": 3.6551,
+          "count": 4598
+        },
+        "pos_512_1023": {
+          "nll": 3.851,
+          "count": 5648
+        },
+        "in_ctx_repeat_tok": {
+          "nll": 2.1863,
+          "count": 8630
+        },
+        "in_ctx_new_tok": {
+          "nll": 5.5174,
+          "count": 7728
+        },
+        "digit_tok": {
+          "nll": 1.4845,
+          "count": 1166
+        },
+        "code_sym_tok": {
+          "nll": 1.718,
+          "count": 815
+        },
+        "eos_tok": {
+          "nll": 3.8425,
+          "count": 10
+        },
+        "rare_id_gt15k": {
+          "nll": 6.5112,
+          "count": 1774
+        }
+      }
+    }
+  },
+  "wt103_16k": {
+    "1": {
+      "loss": 3.76396,
+      "ppl": 43.119,
+      "scored_tokens": 16326,
+      "top1_acc": 0.3477,
+      "top5_acc": 0.5665,
+      "mean_entropy": 3.7476,
+      "mean_max_prob": 0.3619,
+      "calibration_gap_maxp_minus_top1": 0.0141,
+      "h_norms_mean": [
+        8.321
+      ],
+      "delta_norms_mean": [
+        3.4195
+      ],
+      "buckets": {
+        "pos_0_63": {
+          "nll": 5.0581,
+          "count": 3158
+        },
+        "pos_64_255": {
+          "nll": 3.675,
+          "count": 7424
+        },
+        "pos_256_511": {
+          "nll": 3.305,
+          "count": 4264
+        },
+        "pos_512_1023": {
+          "nll": 2.771,
+          "count": 1480
+        },
+        "in_ctx_repeat_tok": {
+          "nll": 2.3047,
+          "count": 8736
+        },
+        "in_ctx_new_tok": {
+          "nll": 5.4436,
+          "count": 7590
+        },
+        "digit_tok": {
+          "nll": 1.7945,
+          "count": 1580
+        },
+        "code_sym_tok": {
+          "nll": 3.5433,
+          "count": 728
+        },
+        "eos_tok": {
+          "nll": 5.5589,
+          "count": 42
+        },
+        "rare_id_gt15k": {
+          "nll": 7.2515,
+          "count": 1670
+        }
+      }
+    },
+    "2": {
+      "loss": 3.67825,
+      "ppl": 39.577,
+      "scored_tokens": 16326,
+      "top1_acc": 0.358,
+      "top5_acc": 0.5786,
+      "mean_entropy": 3.6459,
+      "mean_max_prob": 0.3732,
+      "calibration_gap_maxp_minus_top1": 0.0152,
+      "h_norms_mean": [
+        8.321,
+        9.465
+      ],
+      "delta_norms_mean": [
+        3.4195,
+        0.2884
+      ],
+      "buckets": {
+        "pos_0_63": {
+          "nll": 4.9644,
+          "count": 3158
+        },
+        "pos_64_255": {
+          "nll": 3.593,
+          "count": 7424
+        },
+        "pos_256_511": {
+          "nll": 3.2272,
+          "count": 4264
+        },
+        "pos_512_1023": {
+          "nll": 2.6612,
+          "count": 1480
+        },
+        "in_ctx_repeat_tok": {
+          "nll": 2.2448,
+          "count": 8736
+        },
+        "in_ctx_new_tok": {
+          "nll": 5.3281,
+          "count": 7590
+        },
+        "digit_tok": {
+          "nll": 1.7553,
+          "count": 1580
+        },
+        "code_sym_tok": {
+          "nll": 3.4753,
+          "count": 728
+        },
+        "eos_tok": {
+          "nll": 5.3975,
+          "count": 42
+        },
+        "rare_id_gt15k": {
+          "nll": 7.1003,
+          "count": 1670
+        }
+      }
+    },
+    "3": {
+      "loss": 3.66397,
+      "ppl": 39.016,
+      "scored_tokens": 16326,
+      "top1_acc": 0.3603,
+      "top5_acc": 0.5799,
+      "mean_entropy": 3.6367,
+      "mean_max_prob": 0.374,
+      "calibration_gap_maxp_minus_top1": 0.0137,
+      "h_norms_mean": [
+        8.321,
+        9.465,
+        10.244
+      ],
+      "delta_norms_mean": [
+        3.4195,
+        0.2884,
+        0.1473
+      ],
+      "buckets": {
+        "pos_0_63": {
+          "nll": 4.9464,
+          "count": 3158
+        },
+        "pos_64_255": {
+          "nll": 3.5826,
+          "count": 7424
+        },
+        "pos_256_511": {
+          "nll": 3.2126,
+          "count": 4264
+        },
+        "pos_512_1023": {
+          "nll": 2.6361,
+          "count": 1480
+        },
+        "in_ctx_repeat_tok": {
+          "nll": 2.2308,
+          "count": 8736
+        },
+        "in_ctx_new_tok": {
+          "nll": 5.3136,
+          "count": 7590
+        },
+        "digit_tok": {
+          "nll": 1.7406,
+          "count": 1580
+        },
+        "code_sym_tok": {
+          "nll": 3.4198,
+          "count": 728
+        },
+        "eos_tok": {
+          "nll": 5.402,
+          "count": 42
+        },
+        "rare_id_gt15k": {
+          "nll": 7.0859,
+          "count": 1670
+        }
+      }
+    },
+    "4": {
+      "loss": 3.66634,
+      "ppl": 39.109,
+      "scored_tokens": 16326,
+      "top1_acc": 0.3586,
+      "top5_acc": 0.5786,
+      "mean_entropy": 3.6388,
+      "mean_max_prob": 0.3733,
+      "calibration_gap_maxp_minus_top1": 0.0147,
+      "h_norms_mean": [
+        8.321,
+        9.465,
+        10.244,
+        10.783
+      ],
+      "delta_norms_mean": [
+        3.4195,
+        0.2884,
+        0.1473,
+        0.0903
+      ],
+      "buckets": {
+        "pos_0_63": {
+          "nll": 4.9425,
+          "count": 3158
+        },
+        "pos_64_255": {
+          "nll": 3.5873,
+          "count": 7424
+        },
+        "pos_256_511": {
+          "nll": 3.2155,
+          "count": 4264
+        },
+        "pos_512_1023": {
+          "nll": 2.6384,
+          "count": 1480
+        },
+        "in_ctx_repeat_tok": {
+          "nll": 2.233,
+          "count": 8736
+        },
+        "in_ctx_new_tok": {
+          "nll": 5.3161,
+          "count": 7590
+        },
+        "digit_tok": {
+          "nll": 1.7318,
+          "count": 1580
+        },
+        "code_sym_tok": {
+          "nll": 3.3898,
+          "count": 728
+        },
+        "eos_tok": {
+          "nll": 5.4598,
+          "count": 42
+        },
+        "rare_id_gt15k": {
+          "nll": 7.0971,
+          "count": 1670
+        }
+      }
+    },
+    "6": {
+      "loss": 3.68445,
+      "ppl": 39.823,
+      "scored_tokens": 16326,
+      "top1_acc": 0.3542,
+      "top5_acc": 0.5762,
+      "mean_entropy": 3.6513,
+      "mean_max_prob": 0.3708,
+      "calibration_gap_maxp_minus_top1": 0.0167,
+      "h_norms_mean": [
+        8.321,
+        9.465,
+        10.244,
+        10.783,
+        11.161,
+        11.439
+      ],
+      "delta_norms_mean": [
+        3.4195,
+        0.2884,
+        0.1473,
+        0.0903,
+        0.0604,
+        0.0437
+      ],
+      "buckets": {
+        "pos_0_63": {
+          "nll": 4.9509,
+          "count": 3158
+        },
+        "pos_64_255": {
+          "nll": 3.6081,
+          "count": 7424
+        },
+        "pos_256_511": {
+          "nll": 3.2347,
+          "count": 4264
+        },
+        "pos_512_1023": {
+          "nll": 2.6607,
+          "count": 1480
+        },
+        "in_ctx_repeat_tok": {
+          "nll": 2.2521,
+          "count": 8736
+        },
+        "in_ctx_new_tok": {
+          "nll": 5.3331,
+          "count": 7590
+        },
+        "digit_tok": {
+          "nll": 1.7234,
+          "count": 1580
+        },
+        "code_sym_tok": {
+          "nll": 3.3772,
+          "count": 728
+        },
+        "eos_tok": {
+          "nll": 5.5793,
+          "count": 42
+        },
+        "rare_id_gt15k": {
+          "nll": 7.138,
+          "count": 1670
+        }
+      }
+    },
+    "8": {
+      "loss": 3.7067,
+      "ppl": 40.719,
+      "scored_tokens": 16326,
+      "top1_acc": 0.3514,
+      "top5_acc": 0.5737,
+      "mean_entropy": 3.6701,
+      "mean_max_prob": 0.3678,
+      "calibration_gap_maxp_minus_top1": 0.0164,
+      "h_norms_mean": [
+        8.321,
+        9.465,
+        10.244,
+        10.783,
+        11.161,
+        11.439,
+        11.653,
+        11.821
+      ],
+      "delta_norms_mean": [
+        3.4195,
+        0.2884,
+        0.1473,
+        0.0903,
+        0.0604,
+        0.0437,
+        0.034,
+        0.0278
+      ],
+      "buckets": {
+        "pos_0_63": {
+          "nll": 4.9716,
+          "count": 3158
+        },
+        "pos_64_255": {
+          "nll": 3.6317,
+          "count": 7424
+        },
+        "pos_256_511": {
+          "nll": 3.2555,
+          "count": 4264
+        },
+        "pos_512_1023": {
+          "nll": 2.6839,
+          "count": 1480
+        },
+        "in_ctx_repeat_tok": {
+          "nll": 2.2764,
+          "count": 8736
+        },
+        "in_ctx_new_tok": {
+          "nll": 5.353,
+          "count": 7590
+        },
+        "digit_tok": {
+          "nll": 1.7197,
+          "count": 1580
+        },
+        "code_sym_tok": {
+          "nll": 3.3993,
+          "count": 728
+        },
+        "eos_tok": {
+          "nll": 5.6842,
+          "count": 42
+        },
+        "rare_id_gt15k": {
+          "nll": 7.182,
+          "count": 1670
+        }
+      }
+    }
+  },
+  "elapsed_s": 1241.6
+}

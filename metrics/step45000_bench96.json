@@ -1,0 +1,30 @@
+{
+  "ckpt": "/home/hxsundr/molab-results-20261230/looped_137m_3b_step45000/checkpoints/looped_137m_3b/best",
+  "step": 45000,
+  "device": "cpu",
+  "bench_96_T3": {
+    "entity_binding": {
+      "exact_match": 1,
+      "forced_choice_4way": 12,
+      "total": 32,
+      "acc": 0.0312,
+      "forced_choice_acc": 0.375
+    },
+    "algebra_step": {
+      "exact_match": 0,
+      "total": 32,
+      "acc": 0.0
+    },
+    "python_prefix": {
+      "exact_match": 6,
+      "total": 32,
+      "acc": 0.1875
+    },
+    "aggregate": {
+      "exact_match": 7,
+      "total": 96,
+      "acc": 0.0729
+    }
+  },
+  "elapsed_s": 71.8
+}

@@ -1,0 +1,2637 @@
+{
+  "step": 45000,
+  "prompts": [
+    {
+      "name": "science_fact",
+      "prompt": "Photosynthesis is the biological process by which green plants convert sunlight into",
+      "n_prompt_tokens": 13,
+      "depths": {
+        "1": {
+          "entropy": 3.5832,
+          "top5": [
+            {
+              "token": " chemical",
+              "id": 2819,
+              "prob": 0.1444
+            },
+            {
+              "token": " sugars",
+              "id": 13925,
+              "prob": 0.1338
+            },
+            {
+              "token": " food",
+              "id": 1114,
+              "prob": 0.1222
+            },
+            {
+              "token": " energy",
+              "id": 1439,
+              "prob": 0.1205
+            },
+            {
+              "token": " carbon",
+              "id": 3118,
+              "prob": 0.039
+            }
+          ],
+          "h_norms": [
+            24.764
+          ],
+          "delta_norms": [
+            8.9268
+          ],
+          "greedy_32": " chemical energy. The process is called photosynthesis.\nThe process of photosynthesis is a process that converts sunlight into chemical energy. The process is called photosynthesis.\nThe",
+          "rep4": 0.2759,
+          "hit_eos": false
+        },
+        "2": {
+          "entropy": 3.4194,
+          "top5": [
+            {
+              "token": " food",
+              "id": 1114,
+              "prob": 0.1629
+            },
+            {
+              "token": " chemical",
+              "id": 2819,
+              "prob": 0.1498
+            },
+            {
+              "token": " sugars",
+              "id": 13925,
+              "prob": 0.128
+            },
+            {
+              "token": " energy",
+              "id": 1439,
+              "prob": 0.1159
+            },
+            {
+              "token": " carbohydrates",
+              "id": 12389,
+              "prob": 0.0312
+            }
+          ],
+          "h_norms": [
+            24.764,
+            24.54
+          ],
+          "delta_norms": [
+            8.9268,
+            0.1136
+          ]
+        },
+        "3": {
+          "entropy": 3.3198,
+          "top5": [
+            {
+              "token": " food",
+              "id": 1114,
+              "prob": 0.1826
+            },
+            {
+              "token": " chemical",
+              "id": 2819,
+              "prob": 0.1603
+            },
+            {
+              "token": " energy",
+              "id": 1439,
+              "prob": 0.1192
+            },
+            {
+              "token": " sugars",
+              "id": 13925,
+              "prob": 0.1082
+            },
+            {
+              "token": " their",
+              "id": 480,
+              "prob": 0.0297
+            }
+          ],
+          "h_norms": [
+            24.764,
+            24.54,
+            24.293
+          ],
+          "delta_norms": [
+            8.9268,
+            0.1136,
+            0.0763
+          ],
+          "greedy_32": " food for their roots. The process is called photosynthesis.\nThe process of photosynthesis is a chemical reaction that converts sunlight into chemical energy.\nThe process of photosynthesis",
+          "rep4": 0.1034,
+          "hit_eos": false
+        },
+        "4": {
+          "entropy": 3.2847,
+          "top5": [
+            {
+              "token": " food",
+              "id": 1114,
+              "prob": 0.1805
+            },
+            {
+              "token": " chemical",
+              "id": 2819,
+              "prob": 0.1721
+            },
+            {
+              "token": " energy",
+              "id": 1439,
+              "prob": 0.1249
+            },
+            {
+              "token": " sugars",
+              "id": 13925,
+              "prob": 0.0942
+            },
+            {
+              "token": " their",
+              "id": 480,
+              "prob": 0.0324
+            }
+          ],
+          "h_norms": [
+            24.764,
+            24.54,
+            24.293,
+            24.026
+          ],
+          "delta_norms": [
+            8.9268,
+            0.1136,
+            0.0763,
+            0.0545
+          ],
+          "greedy_32": " food for their roots. The process is called photosynthesis.\nThe process of photosynthesis is a chemical reaction that converts sunlight into chemical energy.\nThe process of photosynthesis",
+          "rep4": 0.1034,
+          "hit_eos": false
+        },
+        "6": {
+          "entropy": 3.2663,
+          "top5": [
+            {
+              "token": " chemical",
+              "id": 2819,
+              "prob": 0.1909
+            },
+            {
+              "token": " food",
+              "id": 1114,
+              "prob": 0.1621
+            },
+            {
+              "token": " energy",
+              "id": 1439,
+              "prob": 0.1396
+            },
+            {
+              "token": " sugars",
+              "id": 13925,
+              "prob": 0.078
+            },
+            {
+              "token": " oxygen",
+              "id": 4983,
+              "prob": 0.0358
+            }
+          ],
+          "h_norms": [
+            24.764,
+            24.54,
+            24.293,
+            24.026,
+            23.784,
+            23.6
+          ],
+          "delta_norms": [
+            8.9268,
+            0.1136,
+            0.0763,
+            0.0545,
+            0.0401,
+            0.03
+          ]
+        },
+        "8": {
+          "entropy": 3.2354,
+          "top5": [
+            {
+              "token": " chemical",
+              "id": 2819,
+              "prob": 0.203
+            },
+            {
+              "token": " food",
+              "id": 1114,
+              "prob": 0.1541
+            },
+            {
+              "token": " energy",
+              "id": 1439,
+              "prob": 0.1498
+            },
+            {
+              "token": " sugars",
+              "id": 13925,
+              "prob": 0.0694
+            },
+            {
+              "token": " oxygen",
+              "id": 4983,
+              "prob": 0.0399
+            }
+          ],
+          "h_norms": [
+            24.764,
+            24.54,
+            24.293,
+            24.026,
+            23.784,
+            23.6,
+            23.475,
+            23.402
+          ],
+          "delta_norms": [
+            8.9268,
+            0.1136,
+            0.0763,
+            0.0545,
+            0.0401,
+            0.03,
+            0.0223,
+            0.0164
+          ],
+          "greedy_32": " chemical energy. Photosynthesis is the process by which plants convert sunlight into chemical energy. Photosynthesis is the process by which plants convert sunlight into chemical energy.\n",
+          "rep4": 0.4828,
+          "hit_eos": false
+        },
+        "12": {
+          "entropy": 3.1972,
+          "top5": [
+            {
+              "token": " chemical",
+              "id": 2819,
+              "prob": 0.2185
+            },
+            {
+              "token": " energy",
+              "id": 1439,
+              "prob": 0.1561
+            },
+            {
+              "token": " food",
+              "id": 1114,
+              "prob": 0.1451
+            },
+            {
+              "token": " sugars",
+              "id": 13925,
+              "prob": 0.0605
+            },
+            {
+              "token": " oxygen",
+              "id": 4983,
+              "prob": 0.0442
+            }
+          ],
+          "h_norms": [
+            24.764,
+            24.54,
+            24.293,
+            24.026,
+            23.784,
+            23.6,
+            23.475,
+            23.402,
+            23.37,
+            23.367,
+            23.383,
+            23.411
+          ],
+          "delta_norms": [
+            8.9268,
+            0.1136,
+            0.0763,
+            0.0545,
+            0.0401,
+            0.03,
+            0.0223,
+            0.0164,
+            0.012,
+            0.009,
+            0.007,
+            0.0057
+          ]
+        }
+      }
+    },
+    {
+      "name": "physics",
+      "prompt": "According to Newton's second law of motion, the acceleration of an object depends on",
+      "n_prompt_tokens": 16,
+      "depths": {
+        "1": {
+          "entropy": 1.8286,
+          "top5": [
+            {
+              "token": " the",
+              "id": 260,
+              "prob": 0.4866
+            },
+            {
+              "token": " its",
+              "id": 624,
+              "prob": 0.3311
+            },
+            {
+              "token": " how",
+              "id": 638,
+              "prob": 0.0318
+            },
+            {
+              "token": " both",
+              "id": 1062,
+              "prob": 0.0173
+            },
+            {
+              "token": " a",
+              "id": 253,
+              "prob": 0.015
+            }
+          ],
+          "h_norms": [
+            21.994
+          ],
+          "delta_norms": [
+            8.6587
+          ],
+          "greedy_32": " the speed of the object. The speed of the object depends on the speed of the object. The speed of the object depends on the speed of the object.",
+          "rep4": 0.5862,
+          "hit_eos": false
+        },
+        "2": {
+          "entropy": 1.5709,
+          "top5": [
+            {
+              "token": " the",
+              "id": 260,
+              "prob": 0.4958
+            },
+            {
+              "token": " its",
+              "id": 624,
+              "prob": 0.3606
+            },
+            {
+              "token": " how",
+              "id": 638,
+              "prob": 0.0314
+            },
+            {
+              "token": " both",
+              "id": 1062,
+              "prob": 0.0178
+            },
+            {
+              "token": " time",
+              "id": 655,
+              "prob": 0.0131
+            }
+          ],
+          "h_norms": [
+            21.994,
+            21.922
+          ],
+          "delta_norms": [
+            8.6587,
+            0.109
+          ]
+        },
+        "3": {
+          "entropy": 1.4548,
+          "top5": [
+            {
+              "token": " the",
+              "id": 260,
+              "prob": 0.4935
+            },
+            {
+              "token": " its",
+              "id": 624,
+              "prob": 0.3846
+            },
+            {
+              "token": " how",
+              "id": 638,
+              "prob": 0.023
+            },
+            {
+              "token": " time",
+              "id": 655,
+              "prob": 0.0152
+            },
+            {
+              "token": " both",
+              "id": 1062,
+              "prob": 0.015
+            }
+          ],
+          "h_norms": [
+            21.994,
+            21.922,
+            21.753
+          ],
+          "delta_norms": [
+            8.6587,
+            0.109,
+            0.0758
+          ],
+          "greedy_32": " the mass of the object. The mass of the object is the sum of the mass of the object and the mass of the observer.\nThe mass of the",
+          "rep4": 0.1379,
+          "hit_eos": false
+        },
+        "4": {
+          "entropy": 1.4176,
+          "top5": [
+            {
+              "token": " the",
+              "id": 260,
+              "prob": 0.4879
+            },
+            {
+              "token": " its",
+              "id": 624,
+              "prob": 0.3976
+            },
+            {
+              "token": " how",
+              "id": 638,
+              "prob": 0.0193
+            },
+            {
+              "token": " time",
+              "id": 655,
+              "prob": 0.0154
+            },
+            {
+              "token": " both",
+              "id": 1062,
+              "prob": 0.0135
+            }
+          ],
+          "h_norms": [
+            21.994,
+            21.922,
+            21.753,
+            21.52
+          ],
+          "delta_norms": [
+            8.6587,
+            0.109,
+            0.0758,
+            0.055
+          ],
+          "greedy_32": " the mass of the object. The mass of the object is the sum of the mass of the object and the mass of the observer.\nThe mass of the",
+          "rep4": 0.1379,
+          "hit_eos": false
+        },
+        "6": {
+          "entropy": 1.4149,
+          "top5": [
+            {
+              "token": " the",
+              "id": 260,
+              "prob": 0.4869
+            },
+            {
+              "token": " its",
+              "id": 624,
+              "prob": 0.4
+            },
+            {
+              "token": " how",
+              "id": 638,
+              "prob": 0.0171
+            },
+            {
+              "token": " time",
+              "id": 655,
+              "prob": 0.0133
+            },
+            {
+              "token": " both",
+              "id": 1062,
+              "prob": 0.0121
+            }
+          ],
+          "h_norms": [
+            21.994,
+            21.922,
+            21.753,
+            21.52,
+            21.288,
+            21.1
+          ],
+          "delta_norms": [
+            8.6587,
+            0.109,
+            0.0758,
+            0.055,
+            0.0413,
+            0.032
+          ]
+        },
+        "8": {
+          "entropy": 1.4315,
+          "top5": [
+            {
+              "token": " the",
+              "id": 260,
+              "prob": 0.4877
+            },
+            {
+              "token": " its",
+              "id": 624,
+              "prob": 0.3966
+            },
+            {
+              "token": " how",
+              "id": 638,
+              "prob": 0.0161
+            },
+            {
+              "token": " a",
+              "id": 253,
+              "prob": 0.0117
+            },
+            {
+              "token": " time",
+              "id": 655,
+              "prob": 0.0117
+            }
+          ],
+          "h_norms": [
+            21.994,
+            21.922,
+            21.753,
+            21.52,
+            21.288,
+            21.1,
+            20.967,
+            20.879
+          ],
+          "delta_norms": [
+            8.6587,
+            0.109,
+            0.0758,
+            0.055,
+            0.0413,
+            0.032,
+            0.0251,
+            0.0196
+          ],
+          "greedy_32": " the mass of the object. The acceleration of an object depends on the mass of the object.\nThe mass of an object depends on the mass of the object",
+          "rep4": 0.3448,
+          "hit_eos": false
+        },
+        "12": {
+          "entropy": 1.4703,
+          "top5": [
+            {
+              "token": " the",
+              "id": 260,
+              "prob": 0.4801
+            },
+            {
+              "token": " its",
+              "id": 624,
+              "prob": 0.3969
+            },
+            {
+              "token": " how",
+              "id": 638,
+              "prob": 0.0158
+            },
+            {
+              "token": " a",
+              "id": 253,
+              "prob": 0.0151
+            },
+            {
+              "token": " both",
+              "id": 1062,
+              "prob": 0.0121
+            }
+          ],
+          "h_norms": [
+            21.994,
+            21.922,
+            21.753,
+            21.52,
+            21.288,
+            21.1,
+            20.967,
+            20.879,
+            20.823,
+            20.789,
+            20.769,
+            20.757
+          ],
+          "delta_norms": [
+            8.6587,
+            0.109,
+            0.0758,
+            0.055,
+            0.0413,
+            0.032,
+            0.0251,
+            0.0196,
+            0.0153,
+            0.012,
+            0.0095,
+            0.0077
+          ]
+        }
+      }
+    },
+    {
+      "name": "history",
+      "prompt": "The Industrial Revolution began in Great Britain in the late eighteenth century because",
+      "n_prompt_tokens": 13,
+      "depths": {
+        "1": {
+          "entropy": 2.8936,
+          "top5": [
+            {
+              "token": " of",
+              "id": 282,
+              "prob": 0.4691
+            },
+            {
+              "token": " the",
+              "id": 260,
+              "prob": 0.1393
+            },
+            {
+              "token": " it",
+              "id": 357,
+              "prob": 0.0585
+            },
+            {
+              "token": " Britain",
+              "id": 5679,
+              "prob": 0.0476
+            },
+            {
+              "token": " a",
+              "id": 253,
+              "prob": 0.0194
+            }
+          ],
+          "h_norms": [
+            20.187
+          ],
+          "delta_norms": [
+            7.3692
+          ],
+          "greedy_32": " of the need to produce more goods and services. The Industrial Revolution was a period of rapid growth in the United States, which was a major manufacturing center. The",
+          "rep4": 0.0,
+          "hit_eos": false
+        },
+        "2": {
+          "entropy": 2.9084,
+          "top5": [
+            {
+              "token": " of",
+              "id": 282,
+              "prob": 0.4825
+            },
+            {
+              "token": " the",
+              "id": 260,
+              "prob": 0.1352
+            },
+            {
+              "token": " it",
+              "id": 357,
+              "prob": 0.0429
+            },
+            {
+              "token": " Britain",
+              "id": 5679,
+              "prob": 0.0378
+            },
+            {
+              "token": " a",
+              "id": 253,
+              "prob": 0.021
+            }
+          ],
+          "h_norms": [
+            20.187,
+            20.474
+          ],
+          "delta_norms": [
+            7.3692,
+            0.1216
+          ]
+        },
+        "3": {
+          "entropy": 2.9431,
+          "top5": [
+            {
+              "token": " of",
+              "id": 282,
+              "prob": 0.4801
+            },
+            {
+              "token": " the",
+              "id": 260,
+              "prob": 0.1345
+            },
+            {
+              "token": " it",
+              "id": 357,
+              "prob": 0.0459
+            },
+            {
+              "token": " Britain",
+              "id": 5679,
+              "prob": 0.0325
+            },
+            {
+              "token": " there",
+              "id": 665,
+              "prob": 0.0212
+            }
+          ],
+          "h_norms": [
+            20.187,
+            20.474,
+            20.791
+          ],
+          "delta_norms": [
+            7.3692,
+            0.1216,
+            0.078
+          ],
+          "greedy_32": " of the need to produce more goods and services. The Industrial Revolution was a time of rapid growth and development. It was a time of great change and growth.",
+          "rep4": 0.0345,
+          "hit_eos": false
+        },
+        "4": {
+          "entropy": 3.0281,
+          "top5": [
+            {
+              "token": " of",
+              "id": 282,
+              "prob": 0.4639
+            },
+            {
+              "token": " the",
+              "id": 260,
+              "prob": 0.137
+            },
+            {
+              "token": " it",
+              "id": 357,
+              "prob": 0.0507
+            },
+            {
+              "token": " Britain",
+              "id": 5679,
+              "prob": 0.03
+            },
+            {
+              "token": " there",
+              "id": 665,
+              "prob": 0.0219
+            }
+          ],
+          "h_norms": [
+            20.187,
+            20.474,
+            20.791,
+            21.057
+          ],
+          "delta_norms": [
+            7.3692,
+            0.1216,
+            0.078,
+            0.0493
+          ],
+          "greedy_32": " of the need for cheap labor and the need for a more efficient way of producing goods. The Industrial Revolution was a time of great change in the way people worked",
+          "rep4": 0.0,
+          "hit_eos": false
+        },
+        "6": {
+          "entropy": 3.1582,
+          "top5": [
+            {
+              "token": " of",
+              "id": 282,
+              "prob": 0.436
+            },
+            {
+              "token": " the",
+              "id": 260,
+              "prob": 0.1418
+            },
+            {
+              "token": " it",
+              "id": 357,
+              "prob": 0.0604
+            },
+            {
+              "token": " Britain",
+              "id": 5679,
+              "prob": 0.0257
+            },
+            {
+              "token": " there",
+              "id": 665,
+              "prob": 0.0226
+            }
+          ],
+          "h_norms": [
+            20.187,
+            20.474,
+            20.791,
+            21.057,
+            21.272,
+            21.457
+          ],
+          "delta_norms": [
+            7.3692,
+            0.1216,
+            0.078,
+            0.0493,
+            0.0317,
+            0.0218
+          ]
+        },
+        "8": {
+          "entropy": 3.2223,
+          "top5": [
+            {
+              "token": " of",
+              "id": 282,
+              "prob": 0.4186
+            },
+            {
+              "token": " the",
+              "id": 260,
+              "prob": 0.1454
+            },
+            {
+              "token": " it",
+              "id": 357,
+              "prob": 0.0684
+            },
+            {
+              "token": " there",
+              "id": 665,
+              "prob": 0.0227
+            },
+            {
+              "token": " Britain",
+              "id": 5679,
+              "prob": 0.0227
+            }
+          ],
+          "h_norms": [
+            20.187,
+            20.474,
+            20.791,
+            21.057,
+            21.272,
+            21.457,
+            21.621,
+            21.765
+          ],
+          "delta_norms": [
+            7.3692,
+            0.1216,
+            0.078,
+            0.0493,
+            0.0317,
+            0.0218,
+            0.016,
+            0.0123
+          ],
+          "greedy_32": " of the Industrial Revolution. The Industrial Revolution was a major turning point in the history of the world. It was a major turning point in the history of the world",
+          "rep4": 0.2759,
+          "hit_eos": false
+        },
+        "12": {
+          "entropy": 3.2515,
+          "top5": [
+            {
+              "token": " of",
+              "id": 282,
+              "prob": 0.4053
+            },
+            {
+              "token": " the",
+              "id": 260,
+              "prob": 0.1486
+            },
+            {
+              "token": " it",
+              "id": 357,
+              "prob": 0.0779
+            },
+            {
+              "token": " there",
+              "id": 665,
+              "prob": 0.0222
+            },
+            {
+              "token": " Britain",
+              "id": 5679,
+              "prob": 0.0194
+            }
+          ],
+          "h_norms": [
+            20.187,
+            20.474,
+            20.791,
+            21.057,
+            21.272,
+            21.457,
+            21.621,
+            21.765,
+            21.888,
+            21.991,
+            22.074,
+            22.141
+          ],
+          "delta_norms": [
+            7.3692,
+            0.1216,
+            0.078,
+            0.0493,
+            0.0317,
+            0.0218,
+            0.016,
+            0.0123,
+            0.0097,
+            0.0077,
+            0.0062,
+            0.0051
+          ]
+        }
+      }
+    },
+    {
+      "name": "math_step",
+      "prompt": "To solve the linear equation 3x + 7 = 22, we first subtract 7 from both sides to get",
+      "n_prompt_tokens": 26,
+      "depths": {
+        "1": {
+          "entropy": 2.3992,
+          "top5": [
+            {
+              "token": " ",
+              "id": 216,
+              "prob": 0.3857
+            },
+            {
+              "token": " the",
+              "id": 260,
+              "prob": 0.325
+            },
+            {
+              "token": " a",
+              "id": 253,
+              "prob": 0.0506
+            },
+            {
+              "token": "\n",
+              "id": 198,
+              "prob": 0.0228
+            },
+            {
+              "token": " x",
+              "id": 1792,
+              "prob": 0.0222
+            }
+          ],
+          "h_norms": [
+            16.493
+          ],
+          "delta_norms": [
+            6.5407
+          ],
+          "greedy_32": " 3.\nThe equation 3x + 7 = 22 is the linear equation 3x + 7 = 22.\n",
+          "rep4": 0.2759,
+          "hit_eos": false
+        },
+        "2": {
+          "entropy": 2.3243,
+          "top5": [
+            {
+              "token": " ",
+              "id": 216,
+              "prob": 0.4062
+            },
+            {
+              "token": " the",
+              "id": 260,
+              "prob": 0.2991
+            },
+            {
+              "token": " a",
+              "id": 253,
+              "prob": 0.0553
+            },
+            {
+              "token": "\n",
+              "id": 198,
+              "prob": 0.0271
+            },
+            {
+              "token": " x",
+              "id": 1792,
+              "prob": 0.0242
+            }
+          ],
+          "h_norms": [
+            16.493,
+            16.652
+          ],
+          "delta_norms": [
+            6.5407,
+            0.1372
+          ]
+        },
+        "3": {
+          "entropy": 2.249,
+          "top5": [
+            {
+              "token": " ",
+              "id": 216,
+              "prob": 0.4361
+            },
+            {
+              "token": " the",
+              "id": 260,
+              "prob": 0.2847
+            },
+            {
+              "token": " a",
+              "id": 253,
+              "prob": 0.052
+            },
+            {
+              "token": "\n",
+              "id": 198,
+              "prob": 0.0271
+            },
+            {
+              "token": " x",
+              "id": 1792,
+              "prob": 0.0199
+            }
+          ],
+          "h_norms": [
+            16.493,
+            16.652,
+            16.788
+          ],
+          "delta_norms": [
+            6.5407,
+            0.1372,
+            0.0887
+          ],
+          "greedy_32": " 3.\nThe equation 3x + 7 = 22 is the linear equation of the line 3x + 7 = 2",
+          "rep4": 0.2069,
+          "hit_eos": false
+        },
+        "4": {
+          "entropy": 2.1937,
+          "top5": [
+            {
+              "token": " ",
+              "id": 216,
+              "prob": 0.4583
+            },
+            {
+              "token": " the",
+              "id": 260,
+              "prob": 0.2726
+            },
+            {
+              "token": " a",
+              "id": 253,
+              "prob": 0.0498
+            },
+            {
+              "token": "\n",
+              "id": 198,
+              "prob": 0.0263
+            },
+            {
+              "token": " x",
+              "id": 1792,
+              "prob": 0.0175
+            }
+          ],
+          "h_norms": [
+            16.493,
+            16.652,
+            16.788,
+            16.847
+          ],
+          "delta_norms": [
+            6.5407,
+            0.1372,
+            0.0887,
+            0.0595
+          ],
+          "greedy_32": " 3x + 7.\nThe equation 3x + 7 = 22 is the linear equation of the line 3x + ",
+          "rep4": 0.1724,
+          "hit_eos": false
+        },
+        "6": {
+          "entropy": 2.1626,
+          "top5": [
+            {
+              "token": " ",
+              "id": 216,
+              "prob": 0.4749
+            },
+            {
+              "token": " the",
+              "id": 260,
+              "prob": 0.2598
+            },
+            {
+              "token": " a",
+              "id": 253,
+              "prob": 0.0499
+            },
+            {
+              "token": "\n",
+              "id": 198,
+              "prob": 0.0247
+            },
+            {
+              "token": ":",
+              "id": 42,
+              "prob": 0.0172
+            }
+          ],
+          "h_norms": [
+            16.493,
+            16.652,
+            16.788,
+            16.847,
+            16.859,
+            16.858
+          ],
+          "delta_norms": [
+            6.5407,
+            0.1372,
+            0.0887,
+            0.0595,
+            0.0414,
+            0.0304
+          ]
+        },
+        "8": {
+          "entropy": 2.1423,
+          "top5": [
+            {
+              "token": " ",
+              "id": 216,
+              "prob": 0.4828
+            },
+            {
+              "token": " the",
+              "id": 260,
+              "prob": 0.2537
+            },
+            {
+              "token": " a",
+              "id": 253,
+              "prob": 0.05
+            },
+            {
+              "token": "\n",
+              "id": 198,
+              "prob": 0.0237
+            },
+            {
+              "token": ":",
+              "id": 42,
+              "prob": 0.0184
+            }
+          ],
+          "h_norms": [
+            16.493,
+            16.652,
+            16.788,
+            16.847,
+            16.859,
+            16.858,
+            16.858,
+            16.861
+          ],
+          "delta_norms": [
+            6.5407,
+            0.1372,
+            0.0887,
+            0.0595,
+            0.0414,
+            0.0304,
+            0.0231,
+            0.0179
+          ],
+          "greedy_32": " 3x + 7.\nThe equation 3x + 7 = 22 is the linear equation of the line 3x + ",
+          "rep4": 0.1724,
+          "hit_eos": false
+        },
+        "12": {
+          "entropy": 2.1108,
+          "top5": [
+            {
+              "token": " ",
+              "id": 216,
+              "prob": 0.4938
+            },
+            {
+              "token": " the",
+              "id": 260,
+              "prob": 0.2465
+            },
+            {
+              "token": " a",
+              "id": 253,
+              "prob": 0.049
+            },
+            {
+              "token": "\n",
+              "id": 198,
+              "prob": 0.0221
+            },
+            {
+              "token": ":",
+              "id": 42,
+              "prob": 0.0203
+            }
+          ],
+          "h_norms": [
+            16.493,
+            16.652,
+            16.788,
+            16.847,
+            16.859,
+            16.858,
+            16.858,
+            16.861,
+            16.866,
+            16.872,
+            16.877,
+            16.882
+          ],
+          "delta_norms": [
+            6.5407,
+            0.1372,
+            0.0887,
+            0.0595,
+            0.0414,
+            0.0304,
+            0.0231,
+            0.0179,
+            0.0143,
+            0.0117,
+            0.0099,
+            0.0087
+          ]
+        }
+      }
+    },
+    {
+      "name": "code_py",
+      "prompt": "def fibonacci(n):\n    \"\"\"Return the n-th Fibonacci number.\"\"\"\n    if n <= 1:\n        return",
+      "n_prompt_tokens": 26,
+      "depths": {
+        "1": {
+          "entropy": 5.1101,
+          "top5": [
+            {
+              "token": " n",
+              "id": 304,
+              "prob": 0.1977
+            },
+            {
+              "token": " ",
+              "id": 216,
+              "prob": 0.1524
+            },
+            {
+              "token": " (",
+              "id": 365,
+              "prob": 0.049
+            },
+            {
+              "token": " true",
+              "id": 2629,
+              "prob": 0.0376
+            },
+            {
+              "token": " the",
+              "id": 260,
+              "prob": 0.0288
+            }
+          ],
+          "h_norms": [
+            17.157
+          ],
+          "delta_norms": [
+            5.8588
+          ],
+          "greedy_32": " n-th Fibonacci number: 0 return n-th Fibonacci number: 0 return n-th Fibonacci number: 0 return n-",
+          "rep4": 0.6552,
+          "hit_eos": false
+        },
+        "2": {
+          "entropy": 4.5278,
+          "top5": [
+            {
+              "token": " n",
+              "id": 304,
+              "prob": 0.3282
+            },
+            {
+              "token": " ",
+              "id": 216,
+              "prob": 0.128
+            },
+            {
+              "token": " (",
+              "id": 365,
+              "prob": 0.0387
+            },
+            {
+              "token": " true",
+              "id": 2629,
+              "prob": 0.0238
+            },
+            {
+              "token": " True",
+              "id": 3635,
+              "prob": 0.0223
+            }
+          ],
+          "h_norms": [
+            17.157,
+            17.268
+          ],
+          "delta_norms": [
+            5.8588,
+            0.1365
+          ]
+        },
+        "3": {
+          "entropy": 4.2444,
+          "top5": [
+            {
+              "token": " n",
+              "id": 304,
+              "prob": 0.4206
+            },
+            {
+              "token": " ",
+              "id": 216,
+              "prob": 0.1029
+            },
+            {
+              "token": " (",
+              "id": 365,
+              "prob": 0.0315
+            },
+            {
+              "token": " False",
+              "id": 4178,
+              "prob": 0.0163
+            },
+            {
+              "token": " True",
+              "id": 3635,
+              "prob": 0.0161
+            }
+          ],
+          "h_norms": [
+            17.157,
+            17.268,
+            17.216
+          ],
+          "delta_norms": [
+            5.8588,
+            0.1365,
+            0.084
+          ],
+          "greedy_32": " n-1:ampus(n)\n- n = 1\n- n = 1\n- n = 1\n- n = 1",
+          "rep4": 0.5172,
+          "hit_eos": false
+        },
+        "4": {
+          "entropy": 3.9381,
+          "top5": [
+            {
+              "token": " n",
+              "id": 304,
+              "prob": 0.495
+            },
+            {
+              "token": " ",
+              "id": 216,
+              "prob": 0.0789
+            },
+            {
+              "token": " (",
+              "id": 365,
+              "prob": 0.0254
+            },
+            {
+              "token": " True",
+              "id": 3635,
+              "prob": 0.0137
+            },
+            {
+              "token": " False",
+              "id": 4178,
+              "prob": 0.0136
+            }
+          ],
+          "h_norms": [
+            17.157,
+            17.268,
+            17.216,
+            17.084
+          ],
+          "delta_norms": [
+            5.8588,
+            0.1365,
+            0.084,
+            0.0607
+          ],
+          "greedy_32": " n-1:ampus(n)\n- n = 1\n- n = 1\n- n = 1\n- n = 1",
+          "rep4": 0.5172,
+          "hit_eos": false
+        },
+        "6": {
+          "entropy": 3.4636,
+          "top5": [
+            {
+              "token": " n",
+              "id": 304,
+              "prob": 0.574
+            },
+            {
+              "token": " ",
+              "id": 216,
+              "prob": 0.0575
+            },
+            {
+              "token": " (",
+              "id": 365,
+              "prob": 0.0182
+            },
+            {
+              "token": " N",
+              "id": 442,
+              "prob": 0.0147
+            },
+            {
+              "token": " True",
+              "id": 3635,
+              "prob": 0.0136
+            }
+          ],
+          "h_norms": [
+            17.157,
+            17.268,
+            17.216,
+            17.084,
+            16.94,
+            16.831
+          ],
+          "delta_norms": [
+            5.8588,
+            0.1365,
+            0.084,
+            0.0607,
+            0.0467,
+            0.037
+          ]
+        },
+        "8": {
+          "entropy": 3.2253,
+          "top5": [
+            {
+              "token": " n",
+              "id": 304,
+              "prob": 0.6039
+            },
+            {
+              "token": " ",
+              "id": 216,
+              "prob": 0.053
+            },
+            {
+              "token": " N",
+              "id": 442,
+              "prob": 0.0158
+            },
+            {
+              "token": " (",
+              "id": 365,
+              "prob": 0.0153
+            },
+            {
+              "token": " True",
+              "id": 3635,
+              "prob": 0.014
+            }
+          ],
+          "h_norms": [
+            17.157,
+            17.268,
+            17.216,
+            17.084,
+            16.94,
+            16.831,
+            16.765,
+            16.737
+          ],
+          "delta_norms": [
+            5.8588,
+            0.1365,
+            0.084,
+            0.0607,
+            0.0467,
+            0.037,
+            0.0296,
+            0.0238
+          ],
+          "greedy_32": " n-1:ampus(n)\n- n = 1\n- n = 1\n- n = 1\n- n = 1",
+          "rep4": 0.5172,
+          "hit_eos": false
+        },
+        "12": {
+          "entropy": 3.2266,
+          "top5": [
+            {
+              "token": " n",
+              "id": 304,
+              "prob": 0.5991
+            },
+            {
+              "token": " ",
+              "id": 216,
+              "prob": 0.0538
+            },
+            {
+              "token": " the",
+              "id": 260,
+              "prob": 0.0183
+            },
+            {
+              "token": " True",
+              "id": 3635,
+              "prob": 0.0157
+            },
+            {
+              "token": " false",
+              "id": 7065,
+              "prob": 0.0142
+            }
+          ],
+          "h_norms": [
+            17.157,
+            17.268,
+            17.216,
+            17.084,
+            16.94,
+            16.831,
+            16.765,
+            16.737,
+            16.733,
+            16.745,
+            16.766,
+            16.79
+          ],
+          "delta_norms": [
+            5.8588,
+            0.1365,
+            0.084,
+            0.0607,
+            0.0467,
+            0.037,
+            0.0296,
+            0.0238,
+            0.0191,
+            0.0154,
+            0.0126,
+            0.0105
+          ]
+        }
+      }
+    },
+    {
+      "name": "world_geo",
+      "prompt": "The capital city of France is Paris, while the capital city of Japan is",
+      "n_prompt_tokens": 15,
+      "depths": {
+        "1": {
+          "entropy": 3.9092,
+          "top5": [
+            {
+              "token": " Tokyo",
+              "id": 19081,
+              "prob": 0.3487
+            },
+            {
+              "token": " Kyoto",
+              "id": 28995,
+              "prob": 0.1522
+            },
+            {
+              "token": " Hiroshima",
+              "id": 35459,
+              "prob": 0.0463
+            },
+            {
+              "token": " Nan",
+              "id": 15983,
+              "prob": 0.036
+            },
+            {
+              "token": " Os",
+              "id": 13956,
+              "prob": 0.0331
+            }
+          ],
+          "h_norms": [
+            18.792
+          ],
+          "delta_norms": [
+            6.9675
+          ],
+          "greedy_32": " Tokyo.\nThe city of Paris is located in the heart of Paris, and it is the capital of the French Republic.\nThe city of Paris is located",
+          "rep4": 0.1724,
+          "hit_eos": false
+        },
+        "2": {
+          "entropy": 3.7676,
+          "top5": [
+            {
+              "token": " Tokyo",
+              "id": 19081,
+              "prob": 0.3864
+            },
+            {
+              "token": " Kyoto",
+              "id": 28995,
+              "prob": 0.1259
+            },
+            {
+              "token": " Nan",
+              "id": 15983,
+              "prob": 0.0529
+            },
+            {
+              "token": " Hiroshima",
+              "id": 35459,
+              "prob": 0.0491
+            },
+            {
+              "token": " Os",
+              "id": 13956,
+              "prob": 0.0388
+            }
+          ],
+          "h_norms": [
+            18.792,
+            19.049
+          ],
+          "delta_norms": [
+            6.9675,
+            0.1281
+          ]
+        },
+        "3": {
+          "entropy": 4.0653,
+          "top5": [
+            {
+              "token": " Tokyo",
+              "id": 19081,
+              "prob": 0.3586
+            },
+            {
+              "token": " Kyoto",
+              "id": 28995,
+              "prob": 0.0999
+            },
+            {
+              "token": " Nan",
+              "id": 15983,
+              "prob": 0.0566
+            },
+            {
+              "token": " Hiroshima",
+              "id": 35459,
+              "prob": 0.0506
+            },
+            {
+              "token": " Os",
+              "id": 13956,
+              "prob": 0.033
+            }
+          ],
+          "h_norms": [
+            18.792,
+            19.049,
+            19.287
+          ],
+          "delta_norms": [
+            6.9675,
+            0.1281,
+            0.0778
+          ],
+          "greedy_32": " Tokyo. The city of Paris is the largest city in France and the capital of the French Republic. The city of Paris is located in the heart of the city",
+          "rep4": 0.1034,
+          "hit_eos": false
+        },
+        "4": {
+          "entropy": 3.9411,
+          "top5": [
+            {
+              "token": " Tokyo",
+              "id": 19081,
+              "prob": 0.3891
+            },
+            {
+              "token": " Kyoto",
+              "id": 28995,
+              "prob": 0.0825
+            },
+            {
+              "token": " Nan",
+              "id": 15983,
+              "prob": 0.0559
+            },
+            {
+              "token": " Hiroshima",
+              "id": 35459,
+              "prob": 0.0437
+            },
+            {
+              "token": " Os",
+              "id": 13956,
+              "prob": 0.0266
+            }
+          ],
+          "h_norms": [
+            18.792,
+            19.049,
+            19.287,
+            19.507
+          ],
+          "delta_norms": [
+            6.9675,
+            0.1281,
+            0.0778,
+            0.0518
+          ],
+          "greedy_32": " Tokyo. The city of Paris is the largest city in France and the capital of the French Republic. The city of Paris is the largest city in France and the",
+          "rep4": 0.3448,
+          "hit_eos": false
+        },
+        "6": {
+          "entropy": 3.4562,
+          "top5": [
+            {
+              "token": " Tokyo",
+              "id": 19081,
+              "prob": 0.4782
+            },
+            {
+              "token": " Nan",
+              "id": 15983,
+              "prob": 0.059
+            },
+            {
+              "token": " Kyoto",
+              "id": 28995,
+              "prob": 0.0584
+            },
+            {
+              "token": " Hiroshima",
+              "id": 35459,
+              "prob": 0.0403
+            },
+            {
+              "token": " Japan",
+              "id": 3085,
+              "prob": 0.0209
+            }
+          ],
+          "h_norms": [
+            18.792,
+            19.049,
+            19.287,
+            19.507,
+            19.706,
+            19.884
+          ],
+          "delta_norms": [
+            6.9675,
+            0.1281,
+            0.0778,
+            0.0518,
+            0.0367,
+            0.0278
+          ]
+        },
+        "8": {
+          "entropy": 3.2723,
+          "top5": [
+            {
+              "token": " Tokyo",
+              "id": 19081,
+              "prob": 0.5127
+            },
+            {
+              "token": " Nan",
+              "id": 15983,
+              "prob": 0.0553
+            },
+            {
+              "token": " Kyoto",
+              "id": 28995,
+              "prob": 0.043
+            },
+            {
+              "token": " Hiroshima",
+              "id": 35459,
+              "prob": 0.0386
+            },
+            {
+              "token": " Japan",
+              "id": 3085,
+              "prob": 0.0255
+            }
+          ],
+          "h_norms": [
+            18.792,
+            19.049,
+            19.287,
+            19.507,
+            19.706,
+            19.884,
+            20.038,
+            20.171
+          ],
+          "delta_norms": [
+            6.9675,
+            0.1281,
+            0.0778,
+            0.0518,
+            0.0367,
+            0.0278,
+            0.0223,
+            0.0188
+          ],
+          "greedy_32": " Tokyo. The city of Tokyo is the largest city in Japan, and the capital city of Japan is Tokyo. The city of Tokyo is the largest city in Japan",
+          "rep4": 0.3103,
+          "hit_eos": false
+        },
+        "12": {
+          "entropy": 3.3206,
+          "top5": [
+            {
+              "token": " Tokyo",
+              "id": 19081,
+              "prob": 0.5078
+            },
+            {
+              "token": " Nan",
+              "id": 15983,
+              "prob": 0.0465
+            },
+            {
+              "token": " Hiroshima",
+              "id": 35459,
+              "prob": 0.0358
+            },
+            {
+              "token": " the",
+              "id": 260,
+              "prob": 0.0334
+            },
+            {
+              "token": " Japan",
+              "id": 3085,
+              "prob": 0.0289
+            }
+          ],
+          "h_norms": [
+            18.792,
+            19.049,
+            19.287,
+            19.507,
+            19.706,
+            19.884,
+            20.038,
+            20.171,
+            20.282,
+            20.372,
+            20.442,
+            20.495
+          ],
+          "delta_norms": [
+            6.9675,
+            0.1281,
+            0.0778,
+            0.0518,
+            0.0367,
+            0.0278,
+            0.0223,
+            0.0188,
+            0.0163,
+            0.0143,
+            0.0126,
+            0.0112
+          ]
+        }
+      }
+    },
+    {
+      "name": "multi_hop",
+      "prompt": "Alice handed the blue key to Bob. Bob placed the blue key inside the wooden box. Later, Carol opened the wooden box and found the",
+      "n_prompt_tokens": 28,
+      "depths": {
+        "1": {
+          "entropy": 3.7682,
+          "top5": [
+            {
+              "token": " key",
+              "id": 1646,
+              "prob": 0.3809
+            },
+            {
+              "token": " keys",
+              "id": 8889,
+              "prob": 0.1644
+            },
+            {
+              "token": " blue",
+              "id": 4461,
+              "prob": 0.0534
+            },
+            {
+              "token": " letter",
+              "id": 4386,
+              "prob": 0.0245
+            },
+            {
+              "token": " box",
+              "id": 3985,
+              "prob": 0.0204
+            }
+          ],
+          "h_norms": [
+            17.339
+          ],
+          "delta_norms": [
+            6.4945
+          ],
+          "greedy_32": " key.\nThe key was a wooden box with a wooden handle. The key was a wooden box with a wooden handle. The wooden box was made of wood",
+          "rep4": 0.2759,
+          "hit_eos": false
+        },
+        "2": {
+          "entropy": 4.5646,
+          "top5": [
+            {
+              "token": " key",
+              "id": 1646,
+              "prob": 0.2233
+            },
+            {
+              "token": " blue",
+              "id": 4461,
+              "prob": 0.1286
+            },
+            {
+              "token": " keys",
+              "id": 8889,
+              "prob": 0.1113
+            },
+            {
+              "token": " letter",
+              "id": 4386,
+              "prob": 0.0283
+            },
+            {
+              "token": " box",
+              "id": 3985,
+              "prob": 0.0266
+            }
+          ],
+          "h_norms": [
+            17.339,
+            17.878
+          ],
+          "delta_norms": [
+            6.4945,
+            0.1442
+          ]
+        },
+        "3": {
+          "entropy": 4.6632,
+          "top5": [
+            {
+              "token": " key",
+              "id": 1646,
+              "prob": 0.1878
+            },
+            {
+              "token": " blue",
+              "id": 4461,
+              "prob": 0.1439
+            },
+            {
+              "token": " keys",
+              "id": 8889,
+              "prob": 0.1101
+            },
+            {
+              "token": " letter",
+              "id": 4386,
+              "prob": 0.0336
+            },
+            {
+              "token": " box",
+              "id": 3985,
+              "prob": 0.0277
+            }
+          ],
+          "h_norms": [
+            17.339,
+            17.878,
+            18.103
+          ],
+          "delta_norms": [
+            6.4945,
+            0.1442,
+            0.0814
+          ],
+          "greedy_32": " key inside.\nThe key was placed inside the wooden box.\nThe key was placed inside the wooden box.\nThe key was placed inside the wooden box",
+          "rep4": 0.5862,
+          "hit_eos": false
+        },
+        "4": {
+          "entropy": 4.6168,
+          "top5": [
+            {
+              "token": " key",
+              "id": 1646,
+              "prob": 0.1866
+            },
+            {
+              "token": " blue",
+              "id": 4461,
+              "prob": 0.152
+            },
+            {
+              "token": " keys",
+              "id": 8889,
+              "prob": 0.1113
+            },
+            {
+              "token": " letter",
+              "id": 4386,
+              "prob": 0.0366
+            },
+            {
+              "token": " box",
+              "id": 3985,
+              "prob": 0.025
+            }
+          ],
+          "h_norms": [
+            17.339,
+            17.878,
+            18.103,
+            18.208
+          ],
+          "delta_norms": [
+            6.4945,
+            0.1442,
+            0.0814,
+            0.0562
+          ],
+          "greedy_32": " key inside. Bob then placed the key inside the wooden box.\nThe key was placed inside the wooden box.\nThe key was placed inside the wooden box",
+          "rep4": 0.3793,
+          "hit_eos": false
+        },
+        "6": {
+          "entropy": 4.5341,
+          "top5": [
+            {
+              "token": " key",
+              "id": 1646,
+              "prob": 0.1993
+            },
+            {
+              "token": " blue",
+              "id": 4461,
+              "prob": 0.1506
+            },
+            {
+              "token": " keys",
+              "id": 8889,
+              "prob": 0.1171
+            },
+            {
+              "token": " letter",
+              "id": 4386,
+              "prob": 0.0413
+            },
+            {
+              "token": " box",
+              "id": 3985,
+              "prob": 0.0191
+            }
+          ],
+          "h_norms": [
+            17.339,
+            17.878,
+            18.103,
+            18.208,
+            18.244,
+            18.258
+          ],
+          "delta_norms": [
+            6.4945,
+            0.1442,
+            0.0814,
+            0.0562,
+            0.0391,
+            0.0277
+          ]
+        },
+        "8": {
+          "entropy": 4.5181,
+          "top5": [
+            {
+              "token": " key",
+              "id": 1646,
+              "prob": 0.2107
+            },
+            {
+              "token": " blue",
+              "id": 4461,
+              "prob": 0.1367
+            },
+            {
+              "token": " keys",
+              "id": 8889,
+              "prob": 0.1232
+            },
+            {
+              "token": " letter",
+              "id": 4386,
+              "prob": 0.0442
+            },
+            {
+              "token": " secret",
+              "id": 4911,
+              "prob": 0.0195
+            }
+          ],
+          "h_norms": [
+            17.339,
+            17.878,
+            18.103,
+            18.208,
+            18.244,
+            18.258,
+            18.277,
+            18.309
+          ],
+          "delta_norms": [
+            6.4945,
+            0.1442,
+            0.0814,
+            0.0562,
+            0.0391,
+            0.0277,
+            0.0201,
+            0.0149
+          ],
+          "greedy_32": " key. Bob then placed the key inside the box.\nThe key was placed inside the box.\nThe box was opened and the key was placed inside the",
+          "rep4": 0.1724,
+          "hit_eos": false
+        },
+        "12": {
+          "entropy": 4.5862,
+          "top5": [
+            {
+              "token": " key",
+              "id": 1646,
+              "prob": 0.2121
+            },
+            {
+              "token": " keys",
+              "id": 8889,
+              "prob": 0.1284
+            },
+            {
+              "token": " blue",
+              "id": 4461,
+              "prob": 0.1171
+            },
+            {
+              "token": " letter",
+              "id": 4386,
+              "prob": 0.0478
+            },
+            {
+              "token": " secret",
+              "id": 4911,
+              "prob": 0.0222
+            }
+          ],
+          "h_norms": [
+            17.339,
+            17.878,
+            18.103,
+            18.208,
+            18.244,
+            18.258,
+            18.277,
+            18.309,
+            18.352,
+            18.403,
+            18.456,
+            18.508
+          ],
+          "delta_norms": [
+            6.4945,
+            0.1442,
+            0.0814,
+            0.0562,
+            0.0391,
+            0.0277,
+            0.0201,
+            0.0149,
+            0.0115,
+            0.0093,
+            0.0078,
+            0.0067
+          ]
+        }
+      }
+    },
+    {
+      "name": "long_ctx_list",
+      "prompt": "In a small town, there are four students: Mia studies biology, Liam studies chemistry, Noah studies physics, and Emma studies astronomy. When asked what Liam studies, the teacher answered that Liam studies",
+      "n_prompt_tokens": 42,
+      "depths": {
+        "1": {
+          "entropy": 4.4808,
+          "top5": [
+            {
+              "token": " physics",
+              "id": 6944,
+              "prob": 0.211
+            },
+            {
+              "token": " chemistry",
+              "id": 8856,
+              "prob": 0.0997
+            },
+            {
+              "token": " the",
+              "id": 260,
+              "prob": 0.0948
+            },
+            {
+              "token": " astronomy",
+              "id": 16508,
+              "prob": 0.0777
+            },
+            {
+              "token": " biology",
+              "id": 7505,
+              "prob": 0.0617
+            }
+          ],
+          "h_norms": [
+            13.239
+          ],
+          "delta_norms": [
+            5.199
+          ],
+          "greedy_32": " physics, chemistry, and biology.\nThe teacher asked the class to discuss the following questions:\n- What is Liam\u2019s name?\n- What",
+          "rep4": 0.0,
+          "hit_eos": false
+        },
+        "2": {
+          "entropy": 4.9045,
+          "top5": [
+            {
+              "token": " physics",
+              "id": 6944,
+              "prob": 0.1361
+            },
+            {
+              "token": " the",
+              "id": 260,
+              "prob": 0.1228
+            },
+            {
+              "token": " astronomy",
+              "id": 16508,
+              "prob": 0.1059
+            },
+            {
+              "token": " chemistry",
+              "id": 8856,
+              "prob": 0.0613
+            },
+            {
+              "token": " biology",
+              "id": 7505,
+              "prob": 0.0511
+            }
+          ],
+          "h_norms": [
+            13.239,
+            13.872
+          ],
+          "delta_norms": [
+            5.199,
+            0.1968
+          ]
+        },
+        "3": {
+          "entropy": 4.8955,
+          "top5": [
+            {
+              "token": " the",
+              "id": 260,
+              "prob": 0.1647
+            },
+            {
+              "token": " physics",
+              "id": 6944,
+              "prob": 0.13
+            },
+            {
+              "token": " chemistry",
+              "id": 8856,
+              "prob": 0.068
+            },
+            {
+              "token": " astronomy",
+              "id": 16508,
+              "prob": 0.0602
+            },
+            {
+              "token": " biology",
+              "id": 7505,
+              "prob": 0.0533
+            }
+          ],
+          "h_norms": [
+            13.239,
+            13.872,
+            14.23
+          ],
+          "delta_norms": [
+            5.199,
+            0.1968,
+            0.1053
+          ],
+          "greedy_32": " the Earth\u2019s atmosphere.\nLiam is a student in the class of 10-12. She is studying the Earth\u2019s atmosphere.",
+          "rep4": 0.1034,
+          "hit_eos": false
+        },
+        "4": {
+          "entropy": 4.8092,
+          "top5": [
+            {
+              "token": " the",
+              "id": 260,
+              "prob": 0.1952
+            },
+            {
+              "token": " physics",
+              "id": 6944,
+              "prob": 0.1289
+            },
+            {
+              "token": " chemistry",
+              "id": 8856,
+              "prob": 0.0688
+            },
+            {
+              "token": " biology",
+              "id": 7505,
+              "prob": 0.0486
+            },
+            {
+              "token": " astronomy",
+              "id": 16508,
+              "prob": 0.044
+            }
+          ],
+          "h_norms": [
+            13.239,
+            13.872,
+            14.23,
+            14.495
+          ],
+          "delta_norms": [
+            5.199,
+            0.1968,
+            0.1053,
+            0.0682
+          ],
+          "greedy_32": " the physics of the sun.\nLiam is a student in the class of 12. She is studying the physics of the sun. She is studying",
+          "rep4": 0.1379,
+          "hit_eos": false
+        },
+        "6": {
+          "entropy": 4.816,
+          "top5": [
+            {
+              "token": " the",
+              "id": 260,
+              "prob": 0.2327
+            },
+            {
+              "token": " physics",
+              "id": 6944,
+              "prob": 0.1082
+            },
+            {
+              "token": " chemistry",
+              "id": 8856,
+              "prob": 0.0622
+            },
+            {
+              "token": " biology",
+              "id": 7505,
+              "prob": 0.0418
+            },
+            {
+              "token": " astronomy",
+              "id": 16508,
+              "prob": 0.028
+            }
+          ],
+          "h_norms": [
+            13.239,
+            13.872,
+            14.23,
+            14.495,
+            14.703,
+            14.866
+          ],
+          "delta_norms": [
+            5.199,
+            0.1968,
+            0.1053,
+            0.0682,
+            0.0478,
+            0.0346
+          ]
+        },
+        "8": {
+          "entropy": 4.8952,
+          "top5": [
+            {
+              "token": " the",
+              "id": 260,
+              "prob": 0.2548
+            },
+            {
+              "token": " physics",
+              "id": 6944,
+              "prob": 0.0806
+            },
+            {
+              "token": " chemistry",
+              "id": 8856,
+              "prob": 0.0526
+            },
+            {
+              "token": " biology",
+              "id": 7505,
+              "prob": 0.038
+            },
+            {
+              "token": " how",
+              "id": 638,
+              "prob": 0.0326
+            }
+          ],
+          "h_norms": [
+            13.239,
+            13.872,
+            14.23,
+            14.495,
+            14.703,
+            14.866,
+            14.998,
+            15.109
+          ],
+          "delta_norms": [
+            5.199,
+            0.1968,
+            0.1053,
+            0.0682,
+            0.0478,
+            0.0346,
+            0.026,
+            0.0201
+          ],
+          "greedy_32": " the physics of the sun.\nThe teacher asked the students to answer the questions.\nThe teacher asked the students to answer the questions.\nThe teacher asked",
+          "rep4": 0.4483,
+          "hit_eos": false
+        },
+        "12": {
+          "entropy": 5.0969,
+          "top5": [
+            {
+              "token": " the",
+              "id": 260,
+              "prob": 0.2755
+            },
+            {
+              "token": " how",
+              "id": 638,
+              "prob": 0.0421
+            },
+            {
+              "token": " physics",
+              "id": 6944,
+              "prob": 0.0416
+            },
+            {
+              "token": " chemistry",
+              "id": 8856,
+              "prob": 0.033
+            },
+            {
+              "token": " biology",
+              "id": 7505,
+              "prob": 0.027
+            }
+          ],
+          "h_norms": [
+            13.239,
+            13.872,
+            14.23,
+            14.495,
+            14.703,
+            14.866,
+            14.998,
+            15.109,
+            15.204,
+            15.283,
+            15.348,
+            15.4
+          ],
+          "delta_norms": [
+            5.199,
+            0.1968,
+            0.1053,
+            0.0682,
+            0.0478,
+            0.0346,
+            0.026,
+            0.0201,
+            0.016,
+            0.0129,
+            0.0106,
+            0.0087
+          ]
+        }
+      }
+    }
+  ]
+}
