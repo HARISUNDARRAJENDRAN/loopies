@@ -146,35 +146,50 @@ def _(F, compare_t1, depth_t, device, max_tokens, mo, model, prompt_box, rep_pen
         g = torch.Generator(device=device).manual_seed(42)
         ids = tok.encode(prompt, add_special_tokens=False)
         x = torch.tensor([ids], dtype=torch.long, device=device)
+        L = x.shape[1]
+        kv_cache = {}
         out = list(ids)
         t0 = time.perf_counter()
-        first_top5 = None
-        for step_i in range(int(max_tokens.value)):
-            with torch.amp.autocast("cuda", dtype=torch.bfloat16, enabled=(device == "cuda")):
-                hidden, _ = model.forward_hidden(x, num_passes=T)
-                logits = F.linear(hidden[:, -1], model.embed.weight)[0].float()
-            if step_i == 0:
-                probs0 = F.softmax(logits, dim=-1)
-                tp, ti = torch.topk(probs0, 6)
-                first_top5 = [(tok.decode([int(i)]), round(float(p) * 100, 2)) for p, i in zip(tp.tolist(), ti.tolist())]
+
+        def pick(logits):
             rp = float(rep_penalty.value)
             if rp > 1.0:
                 for tid in set(out[-64:]):
                     logits[tid] = logits[tid] / rp if logits[tid] > 0 else logits[tid] * rp
             temp = float(temperature.value)
             if temp <= 0.0:
-                nxt = int(logits.argmax().item())
-            else:
-                probs = F.softmax(logits / temp, dim=-1)
-                sp, si = torch.sort(probs, descending=True)
-                csum = torch.cumsum(sp, dim=-1)
-                sp[(csum - sp) > float(top_p.value)] = 0.0
-                sp = sp / sp.sum()
-                nxt = int(si[torch.multinomial(sp, 1, generator=g)].item())
+                return int(logits.argmax().item())
+            probs = F.softmax(logits / temp, dim=-1)
+            sp, si = torch.sort(probs, descending=True)
+            csum = torch.cumsum(sp, dim=-1)
+            sp[(csum - sp) > float(top_p.value)] = 0.0
+            sp = sp / sp.sum()
+            return int(si[torch.multinomial(sp, 1, generator=g)].item())
+
+        pos = torch.arange(L, device=device).unsqueeze(0)
+        doc = torch.zeros(1, L, device=device, dtype=torch.int32)
+        with torch.amp.autocast("cuda", dtype=torch.bfloat16, enabled=(device == "cuda")):
+            hidden, _ = model._run(x, pos, None, doc, T, 1024, kv_cache=kv_cache, return_diagnostics=False)
+            logits = F.linear(hidden[:, -1], model.embed.weight)[0].float()
+        probs0 = F.softmax(logits, dim=-1)
+        tp, ti = torch.topk(probs0, 6)
+        first_top5 = [(tok.decode([int(i)]), round(float(p) * 100, 2)) for p, i in zip(tp.tolist(), ti.tolist())]
+        nxt = pick(logits)
+
+        n_max = int(max_tokens.value)
+        for step_i in range(n_max):
             if nxt == tok.eos_token_id:
                 break
             out.append(nxt)
-            x = torch.tensor([out], dtype=torch.long, device=device)
+            if step_i == n_max - 1:
+                break
+            p1 = torch.full((1, 1), L + step_i, device=device, dtype=torch.long)
+            d1 = torch.zeros(1, 1, device=device, dtype=torch.int32)
+            t1 = torch.tensor([[nxt]], dtype=torch.long, device=device)
+            with torch.amp.autocast("cuda", dtype=torch.bfloat16, enabled=(device == "cuda")):
+                hidden, _ = model._run(t1, p1, None, d1, T, 1024, kv_cache=kv_cache, return_diagnostics=False)
+                logits = F.linear(hidden[:, -1], model.embed.weight)[0].float()
+            nxt = pick(logits)
         dt = time.perf_counter() - t0
         n_gen = len(out) - len(ids)
         return tok.decode(out[len(ids):]), n_gen / max(1e-6, dt), first_top5
