@@ -9,14 +9,16 @@ from __future__ import annotations
 
 import gc
 import json
+import math
 import os
 import pathlib
 import re
 import shutil
-import time
-from typing import Any, Callable, Dict
+from typing import Any, Callable, Dict, Sequence, Tuple
 
+import numpy as np
 import torch
+import torch.nn.functional as F
 import torch._inductor.config as inductor_cfg
 from huggingface_hub import HfApi
 from transformers import AutoTokenizer
@@ -27,10 +29,9 @@ from looped137m.eval import evaluate_latency_and_cache
 from looped137m.model import LoopedDecoderLM
 from looped137m.trainer import Trainer
 from scripts.eval_base_suite import (
-    eval_corpus_depths,
+    evaluate_8_probes,
+    evaluate_96_benchmark,
     paired_block_bootstrap,
-    run_base_bench96,
-    run_probes,
 )
 from scripts.prep_stage2_mix import prepare_stage2_mix
 from scripts.stage2_cooldown import (
@@ -62,6 +63,106 @@ def find_wt103_dir(data_root: pathlib.Path) -> pathlib.Path:
         if cand.exists() and list(cand.glob("tokens_*.bin")):
             return cand
     raise RuntimeError(f"WikiText-103 tokens_*.bin not found under {data_root}")
+
+
+@torch.no_grad()
+def eval_corpus_depths(
+    model: LoopedDecoderLM,
+    loader: PackedDataLoader,
+    depths: Sequence[int],
+    device: str = "cuda",
+    label: str = "eval",
+    log: Callable[[str], None] = print,
+) -> Tuple[Dict[str, Any], Dict[str, Dict[str, Any]]]:
+    """Evaluate exact token-weighted NLL, PPL, top-1, top-5, cal_gap + per-sequence (nll, count) blocks."""
+    model.eval()
+    summary: Dict[str, Any] = {}
+    blocks: Dict[str, Dict[str, Any]] = {}
+    dev = torch.device(device)
+
+    for T in depths:
+        loader.reset()
+        tot_nll = 0.0
+        tot_n = 0
+        tot_top1 = 0
+        tot_top5 = 0
+        tot_maxp = 0.0
+        seq_nlls = []
+        seq_counts = []
+
+        for batch in loader:
+            b = batch.to(dev)
+            with torch.amp.autocast("cuda", dtype=torch.bfloat16, enabled=(dev.type == "cuda")):
+                hidden, _ = model.forward_hidden(
+                    b.tokens,
+                    num_passes=int(T),
+                    cu_seqlens=b.cu_seqlens,
+                    max_seqlen=b.max_seqlen,
+                    doc_ids=b.doc_ids,
+                    position_ids=b.position_ids,
+                )
+            # Chunk over sequence dimension to avoid huge [B, L, V] float32 allocation
+            B, L, D = hidden.shape
+            targets = b.targets  # [B, L], -100 ignored
+            seq_nll_b = torch.zeros(B, device=dev, dtype=torch.float64)
+            seq_cnt_b = torch.zeros(B, device=dev, dtype=torch.int64)
+            for s0 in range(0, L, 256):
+                s1 = min(L, s0 + 256)
+                with torch.amp.autocast("cuda", dtype=torch.bfloat16, enabled=(dev.type == "cuda")):
+                    logits = F.linear(hidden[:, s0:s1, :], model.embed.weight)
+                logits_f = logits.float()
+                tgt = targets[:, s0:s1]
+                valid = tgt != -100
+                if not valid.any():
+                    continue
+                nll_tok = F.cross_entropy(
+                    logits_f.reshape(-1, logits_f.size(-1)),
+                    tgt.reshape(-1),
+                    ignore_index=-100,
+                    reduction="none",
+                ).view(B, s1 - s0)
+                seq_nll_b += nll_tok.double().sum(dim=1)
+                seq_cnt_b += valid.long().sum(dim=1)
+
+                v_logits = logits_f[valid]
+                v_tgt = tgt[valid]
+                top5 = v_logits.topk(5, dim=-1)
+                tot_top1 += int((top5.indices[:, 0] == v_tgt).sum().item())
+                tot_top5 += int((top5.indices == v_tgt.unsqueeze(-1)).any(dim=-1).sum().item())
+                lse = torch.logsumexp(v_logits, dim=-1)
+                max_p = torch.exp(top5.values[:, 0] - lse)
+                tot_maxp += float(max_p.double().sum().item())
+
+            sn = seq_nll_b.cpu().tolist()
+            sc = seq_cnt_b.cpu().tolist()
+            seq_nlls.extend(sn)
+            seq_counts.extend(sc)
+            tot_nll += sum(sn)
+            tot_n += sum(sc)
+
+        loss = tot_nll / max(1, tot_n)
+        top1 = tot_top1 / max(1, tot_n)
+        top5 = tot_top5 / max(1, tot_n)
+        mean_maxp = tot_maxp / max(1, tot_n)
+        cal_gap = mean_maxp - top1
+        ppl = math.exp(loss) if loss < 50 else float("inf")
+        k = str(T)
+        summary[k] = {
+            "T": int(T),
+            "loss": round(loss, 6),
+            "ppl": round(ppl, 4),
+            "valid_targets": int(tot_n),
+            "top1_acc": round(top1, 6),
+            "top5_acc": round(top5, 6),
+            "mean_max_prob": round(mean_maxp, 6),
+            "cal_gap": round(cal_gap, 6),
+        }
+        blocks[k] = {"nll": seq_nlls, "counts": seq_counts}
+        log(
+            f"  [{label}] T={T:2d} loss={loss:.5f} ppl={ppl:.3f} n={tot_n} "
+            f"top1={top1:.4f} top5={top5:.4f} cal_gap={cal_gap:+.4f}"
+        )
+    return summary, blocks
 
 
 def run_p0_eval_and_p1_stage2(log: Callable[[str], None] = print) -> Dict[str, Any]:
@@ -128,19 +229,22 @@ def run_p0_eval_and_p1_stage2(log: Callable[[str], None] = print) -> Dict[str, A
 
         base_model, mcfg, base_cfg_d = load_model_from_ckpt(baseline_ckpt, compile_it=False)
         b_val, b_val_blocks = eval_corpus_depths(
-            base_model, val_loader_eval, block_depths, device="cuda", label="base_val", return_blocks=True, log=log
+            base_model, val_loader_eval, block_depths, device="cuda", label="base_val", log=log
         )
         b_wt, b_wt_blocks = eval_corpus_depths(
-            base_model, wt_loader_eval, all_depths, device="cuda", label="base_wt103", return_blocks=True, log=log
+            base_model, wt_loader_eval, all_depths, device="cuda", label="base_wt103", log=log
         )
         val_merged = dict(parsed_val_t1_16)
         val_merged.update(b_val)
 
         log("Running frozen 8 probes (T=1,2,3,4,8) & 96-item base benchmark (T=3) on baseline step-45,777...")
-        b_probes = run_probes(base_model, tok, depths=(1, 2, 3, 4, 8), device="cuda")
-        b_bench96 = run_base_bench96(base_model, tok, depth=3, device="cuda")
-        fam_acc = {k: v["acc"] for k, v in b_bench96["families"].items()}
-        log(f"Baseline step-45777 96-bench (T=3): {b_bench96['overall']} | families: {fam_acc}")
+        b_probes = evaluate_8_probes(base_model, tok, depths=(1, 2, 3, 4, 8), device="cuda")
+        b_bench96 = evaluate_96_benchmark(base_model, tok, depth=3, device="cuda")
+        log(
+            f"Baseline step-45777 96-bench (T=3): agg={b_bench96['aggregate']} | "
+            f"ent={b_bench96['entity_binding']['acc']} math={b_bench96['algebra_step']['acc']} "
+            f"py={b_bench96['python_prefix']['acc']} | mean_rep4={b_probes['mean_rep4']}"
+        )
         b_lat = evaluate_latency_and_cache(
             base_model,
             device=torch.device("cuda"),
@@ -340,41 +444,57 @@ def run_p0_eval_and_p1_stage2(log: Callable[[str], None] = print) -> Dict[str, A
         "stage2_500m_swa": swa_out,
     }
     eval_results: Dict[str, Any] = {"baseline_45777": baseline_eval, "candidates": {}}
+    fam_keys = ("entity_binding", "algebra_step", "python_prefix")
 
     for cname, cpath in candidates.items():
         log(f"--- Evaluating {cname} ({cpath}) ---")
         c_model, _, _ = load_model_from_ckpt(cpath, compile_it=False)
         c_val, c_val_blocks = eval_corpus_depths(
-            c_model, val_loader_eval, block_depths, device="cuda", label=f"{cname}_val", return_blocks=True, log=log
+            c_model, val_loader_eval, block_depths, device="cuda", label=f"{cname}_val", log=log
         )
         c_wt, c_wt_blocks = eval_corpus_depths(
-            c_model, wt_loader_eval, all_depths, device="cuda", label=f"{cname}_wt103", return_blocks=True, log=log
+            c_model, wt_loader_eval, all_depths, device="cuda", label=f"{cname}_wt103", log=log
         )
-        c_probes = run_probes(c_model, tok, depths=(1, 2, 3, 4, 8), device="cuda")
-        c_bench96 = run_base_bench96(c_model, tok, depth=3, device="cuda")
-        c_fam_acc = {k: v["acc"] for k, v in c_bench96["families"].items()}
-        log(f"{cname} 96-bench (T=3): {c_bench96['overall']} | families: {c_fam_acc}")
+        c_probes = evaluate_8_probes(c_model, tok, depths=(1, 2, 3, 4, 8), device="cuda")
+        c_bench96 = evaluate_96_benchmark(c_model, tok, depth=3, device="cuda")
+        log(
+            f"{cname} 96-bench (T=3): agg={c_bench96['aggregate']} | "
+            f"ent={c_bench96['entity_binding']['acc']} math={c_bench96['algebra_step']['acc']} "
+            f"py={c_bench96['python_prefix']['acc']} | mean_rep4={c_probes['mean_rep4']}"
+        )
 
         ci_val: Dict[str, Any] = {}
         ci_wt: Dict[str, Any] = {}
         for d in block_depths:
             k = str(d)
-            ci_val[k] = paired_block_bootstrap(b_val_blocks[k], c_val_blocks[k], n_boot=10000, seed=42 + d)
-            ci_wt[k] = paired_block_bootstrap(b_wt_blocks[k], c_wt_blocks[k], n_boot=10000, seed=142 + d)
+            ci_val[k] = paired_block_bootstrap(
+                np.asarray(c_val_blocks[k]["nll"], dtype=np.float64),
+                np.asarray(b_val_blocks[k]["nll"], dtype=np.float64),
+                np.asarray(b_val_blocks[k]["counts"], dtype=np.float64),
+                n_resamples=10000,
+                seed=42 + d,
+            )
+            ci_wt[k] = paired_block_bootstrap(
+                np.asarray(c_wt_blocks[k]["nll"], dtype=np.float64),
+                np.asarray(b_wt_blocks[k]["nll"], dtype=np.float64),
+                np.asarray(b_wt_blocks[k]["counts"], dtype=np.float64),
+                n_resamples=10000,
+                seed=142 + d,
+            )
 
-        d_val_t3 = ci_val["3"]["delta_mean"]
-        d_wt_t3 = ci_wt["3"]["delta_mean"]
-        mean_val_14 = sum(ci_val[str(d)]["delta_mean"] for d in (1, 2, 3, 4)) / 4.0
-        mean_wt_14 = sum(ci_wt[str(d)]["delta_mean"] for d in (1, 2, 3, 4)) / 4.0
-        b_rep4_t3 = b_probes["summary_by_T"]["3"]["mean_rep4"]
-        c_rep4_t3 = c_probes["summary_by_T"]["3"]["mean_rep4"]
+        d_val_t3 = ci_val["3"]["delta_nll"]
+        d_wt_t3 = ci_wt["3"]["delta_nll"]
+        mean_val_14 = sum(ci_val[str(d)]["delta_nll"] for d in (1, 2, 3, 4)) / 4.0
+        mean_wt_14 = sum(ci_wt[str(d)]["delta_nll"] for d in (1, 2, 3, 4)) / 4.0
+        b_rep4_t3 = float(b_probes["mean_rep4"]["3"])
+        c_rep4_t3 = float(c_probes["mean_rep4"]["3"])
         rep4_rel_drop = (b_rep4_t3 - c_rep4_t3) / max(1e-9, b_rep4_t3)
 
         gates = {
             "val_T3_le_-0.010_and_CI_neg": bool(d_val_t3 <= -0.0100 and ci_val["3"]["ci95_hi"] < 0.0),
             "wt103_T3_le_-0.010_and_CI_neg": bool(d_wt_t3 <= -0.0100 and ci_wt["3"]["ci95_hi"] < 0.0),
             "all_T1_4_neg_both_corpora": bool(
-                all(ci_val[str(d)]["delta_mean"] < 0 and ci_wt[str(d)]["delta_mean"] < 0 for d in (1, 2, 3, 4))
+                all(ci_val[str(d)]["delta_nll"] < 0 and ci_wt[str(d)]["delta_nll"] < 0 for d in (1, 2, 3, 4))
             ),
             "mean_T1_4_le_-0.008_both": bool(mean_val_14 <= -0.0080 and mean_wt_14 <= -0.0080),
             "top1_top5_non_decreasing_val_T3": bool(
@@ -386,11 +506,8 @@ def run_p0_eval_and_p1_stage2(log: Callable[[str], None] = print) -> Dict[str, A
             ),
             "rep4_T3_rel_drop_ge_20pct": bool(rep4_rel_drop >= 0.20),
             "bench96_improved_no_family_regress": bool(
-                c_bench96["overall"]["acc"] > b_bench96["overall"]["acc"]
-                and all(
-                    c_bench96["families"][f]["acc"] >= b_bench96["families"][f]["acc"]
-                    for f in b_bench96["families"]
-                )
+                c_bench96["aggregate"]["acc"] > b_bench96["aggregate"]["acc"]
+                and all(c_bench96[f]["acc"] >= b_bench96[f]["acc"] for f in fam_keys)
             ),
             "summary_numbers": {
                 "delta_val_T3": d_val_t3,
@@ -401,9 +518,9 @@ def run_p0_eval_and_p1_stage2(log: Callable[[str], None] = print) -> Dict[str, A
                 "mean_delta_wt103_T1_4": mean_wt_14,
                 "b_rep4_T3": b_rep4_t3,
                 "c_rep4_T3": c_rep4_t3,
-                "rep4_rel_drop": rep4_rel_drop,
-                "b_bench96_acc": b_bench96["overall"]["acc"],
-                "c_bench96_acc": c_bench96["overall"]["acc"],
+                "rep4_rel_drop": round(rep4_rel_drop, 4),
+                "b_bench96_acc": b_bench96["aggregate"]["acc"],
+                "c_bench96_acc": c_bench96["aggregate"]["acc"],
             },
         }
         log(f"GO/NO-GO GATES [{cname}]: {json.dumps(gates, indent=2)}")
